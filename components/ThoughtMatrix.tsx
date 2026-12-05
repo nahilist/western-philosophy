@@ -104,7 +104,7 @@ const INITIAL_NODES: MatrixNode[] = [
   },
   {
     id: "machiavelli",
-    name: "Nicolau Maquiavel",
+    name: "Niccolò Machiavelli",
     sub: "1469–1527 • Political Realism",
     category: "ethics",
     type: "thinker",
@@ -342,6 +342,26 @@ export default function ThoughtMatrix() {
   const [activeCategory, setActiveCategory] = useState<NodeCategory>("all");
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [isInspectorOpen, setIsInspectorOpen] = useState(true);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [isMobileMapInteractive, setIsMobileMapInteractive] = useState(false);
+
+  // Track < 768px viewports so mobile page scrolling is never trapped by canvas touch handlers
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const syncViewport = (matches: boolean, initial = false) => {
+      setIsMobileViewport(matches);
+      if (matches) {
+        if (initial) setIsInspectorOpen(false);
+      } else {
+        setIsMobileMapInteractive(false);
+      }
+    };
+
+    syncViewport(mq.matches, true);
+    const onChange = (e: MediaQueryListEvent) => syncViewport(e.matches, false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   // Interaction and animation tracking
   const hasUserInteractedRef = useRef(false);
@@ -727,8 +747,9 @@ export default function ThoughtMatrix() {
     dragNodeRef.current = null;
   };
 
-  // Full Mobile Touch Gestures
+  // Full Mobile Touch Gestures (Active only after explicit mobile map unlock)
   const handleTouchStart = (e: React.TouchEvent<HTMLCanvasElement>) => {
+    if (isMobileViewport && !isMobileMapInteractive) return;
     hasUserInteractedRef.current = true;
     if (e.touches.length === 1) {
       const touch = e.touches[0];
@@ -755,6 +776,7 @@ export default function ThoughtMatrix() {
   };
 
   const handleTouchMove = (e: React.TouchEvent<HTMLCanvasElement>) => {
+    if (isMobileViewport && !isMobileMapInteractive) return;
     if (e.touches.length === 1) {
       const touch = e.touches[0];
       const dx = touch.clientX - lastMousePosRef.current.x;
@@ -783,10 +805,13 @@ export default function ThoughtMatrix() {
   };
 
   const handleTouchEnd = () => {
+    if (isMobileViewport && !isMobileMapInteractive) return;
     isDraggingRef.current = false;
     isPanningRef.current = false;
     dragNodeRef.current = null;
   };
+
+  const mobileScrollSafeMode = isMobileViewport && !isMobileMapInteractive;
 
   const activeSelectedNode = nodes.find((n) => n.id === selectedNodeId) || nodes[0];
 
@@ -815,10 +840,10 @@ export default function ThoughtMatrix() {
               </span>
             </div>
             <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.12em] text-white uppercase">
-              The Thought Matrix
+              Cosmic Matrix &bull; Mind Map
             </h2>
-            <p className="font-garamond text-base sm:text-lg text-neutral-300 max-w-2xl font-light">
-              An interactive celestial chart mapping 2,500 years of Western philosophy. Drag nodes, trace dialectical conflicts, and uncover the intellectual lineage connecting great minds.
+            <p className="font-garamond text-base sm:text-lg text-neutral-300 max-w-prose leading-relaxed font-light">
+              An interactive celestial chart mapping 2,500 years of Western philosophy. Drag nodes, trace connections, and uncover how big ideas build on or challenge each other.
             </p>
           </div>
 
@@ -871,19 +896,49 @@ export default function ThoughtMatrix() {
         {/* Matrix Canvas Container */}
         <div
           ref={containerRef}
-          className="relative w-full h-[520px] sm:h-[620px] lg:h-[700px] border border-neutral-900 bg-black overflow-hidden group shadow-2xl cursor-grab active:cursor-grabbing touch-none"
+          className={`relative w-full h-[520px] sm:h-[620px] lg:h-[700px] border border-neutral-900 bg-black overflow-hidden group shadow-2xl ${
+            mobileScrollSafeMode
+              ? "touch-pan-y cursor-default"
+              : "touch-none cursor-grab active:cursor-grabbing"
+          }`}
         >
           {/* Subtle Astrolabe Ambient Coordinate Legend */}
-          <div className="absolute top-3 left-4 sm:top-4 sm:left-6 pointer-events-none flex items-center gap-2 sm:gap-3 text-[9px] sm:text-[10px] font-mono text-neutral-600 tracking-widest">
+          <div className="hidden md:flex absolute top-4 left-6 pointer-events-none items-center gap-3 text-[10px] font-mono text-neutral-600 tracking-widest">
             <Compass className="w-3.5 h-3.5 text-neutral-600" />
-            <span className="hidden sm:inline">ORIGIN: ATHENS • LAT: 37.98° N</span>
-            <span className="sm:hidden">COSMIC MATRIX</span>
+            <span>ORIGIN: ATHENS • LAT: 37.98° N</span>
           </div>
 
-          <div className="absolute top-3 right-4 sm:top-4 sm:right-6 pointer-events-none text-[9px] sm:text-[10px] font-mono text-neutral-600 tracking-widest">
-            <span className="hidden sm:inline">DRAG NODES • PAN VOID</span>
-            <span className="sm:hidden">TOUCH &amp; DRAG NODES</span>
+          <div className="hidden md:block absolute top-4 right-6 pointer-events-none text-[10px] font-mono text-neutral-600 tracking-widest">
+            <span>DRAG NODES • PAN VOID</span>
           </div>
+
+          {/* Mobile Interaction Guard: Glassmorphism Pill Overlay */}
+          {mobileScrollSafeMode ? (
+            <div className="md:hidden absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-b from-black/15 via-transparent to-black/35 pointer-events-none">
+              <button
+                type="button"
+                onClick={() => setIsMobileMapInteractive(true)}
+                className="pointer-events-auto inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-black/65 hover:bg-black/80 backdrop-blur-md border border-white/25 text-white text-xs font-serif-classic tracking-[0.14em] uppercase shadow-[0_8px_32px_rgba(0,0,0,0.65)] transition-all active:scale-95 cursor-pointer"
+              >
+                <Compass className="w-4 h-4 text-white" />
+                <span>Tap to Interact with Map</span>
+              </button>
+            </div>
+          ) : (
+            <div className="md:hidden absolute top-3 left-1/2 -translate-x-1/2 z-30">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMapInteractive(false);
+                  setIsInspectorOpen(false);
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/75 hover:bg-black/90 backdrop-blur-md border border-white/30 text-white text-xs font-mono tracking-wider uppercase shadow-[0_8px_24px_rgba(0,0,0,0.7)] transition-all active:scale-95 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Exit Map</span>
+              </button>
+            </div>
+          )}
 
           {/* HTML5 Dynamic Matrix Canvas */}
           <canvas
@@ -895,12 +950,18 @@ export default function ThoughtMatrix() {
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
             onTouchCancel={handleTouchEnd}
-            className="w-full h-full block touch-none"
+            className={`w-full h-full block ${
+              mobileScrollSafeMode ? "touch-pan-y pointer-events-none" : "touch-none"
+            }`}
           />
 
           {/* Slide-over HUD Inspection Monograph Drawer */}
           {isInspectorOpen && activeSelectedNode && (
-            <div className="absolute inset-x-3 bottom-3 sm:inset-x-auto sm:bottom-auto sm:top-6 sm:right-6 w-auto sm:w-96 max-h-[50vh] sm:max-h-[90%] overflow-y-auto bg-black/95 border border-neutral-800 p-4 sm:p-6 text-white shadow-2xl space-y-4 sm:space-y-5 backdrop-blur-xl animate-fade-in z-20">
+            <div
+              className={`${
+                isMobileMapInteractive ? "block" : "hidden md:block"
+              } absolute inset-x-3 bottom-3 sm:inset-x-auto sm:bottom-auto sm:top-6 sm:right-6 w-auto sm:w-96 max-h-[50vh] sm:max-h-[90%] overflow-y-auto bg-black/95 border border-neutral-800 p-4 sm:p-6 text-white shadow-2xl space-y-4 sm:space-y-5 backdrop-blur-xl animate-fade-in z-20`}
+            >
               {/* Drawer Top Header */}
               <div className="flex items-center justify-between pb-3 border-b border-neutral-900">
                 <div className="flex items-center gap-2">

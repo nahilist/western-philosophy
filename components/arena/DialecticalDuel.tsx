@@ -125,7 +125,7 @@ const DUEL_TOPICS: DuelTopic[] = [
     },
     duelistB: {
       id: "machiavelli",
-      name: "Nicolau Maquiavel",
+      name: "Niccolò Machiavelli",
       era: "1469–1527",
       school: "Political Realism",
       axiom: "La Verità Effettuale",

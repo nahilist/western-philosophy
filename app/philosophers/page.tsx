@@ -62,10 +62,10 @@ export default function PhilosophersPage() {
                     <Image src={course.image} alt={`Portrait of ${cleanPhilosopherName(course.name)}`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover grayscale group-hover:grayscale-0 transition duration-500" />
                   </div>
                   <div className="p-6">
-                    <h2 className="font-serif-classic text-xl font-bold tracking-wider uppercase">{cleanPhilosopherName(course.name)}</h2>
-                    <p className="font-mono text-[11px] tracking-wider text-neutral-500 mt-2">{course.era}</p>
-                    <p className="font-garamond text-base text-neutral-300 leading-relaxed mt-4 line-clamp-3">{course.overview}</p>
-                    <span className="inline-block mt-5 text-xs uppercase tracking-[0.2em] text-neutral-300 group-hover:text-white">Read the guide →</span>
+                    <h2 className="font-serif-classic text-xl font-bold tracking-wider">{cleanPhilosopherName(course.name)}</h2>
+                    <p className="font-mono text-[11px] tracking-wider text-neutral-400 mt-2">{course.era}</p>
+                    <p className="text-base text-neutral-200 leading-relaxed max-w-prose mt-4">{course.tagline}</p>
+                    <span className="inline-block mt-5 text-xs uppercase tracking-[0.2em] text-neutral-300 group-hover:text-white">Read guide →</span>
                   </div>
                 </Link>
               </li>

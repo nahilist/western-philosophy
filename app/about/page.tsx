@@ -193,7 +193,7 @@ function AboutPageContent() {
         { name: "Baruch Spinoza", id: "spinoza", role: "Substance Monism & Ethics" },
         { name: "David Hume", id: "hume", role: "Empiricism & Skepticism" },
         { name: "Immanuel Kant", id: "kant", role: "Critical Philosophy & Deontology" },
-        { name: "Nicolò Machiavelli", id: "machiavelli", role: "Political Realism" },
+        { name: "Niccolò Machiavelli", id: "machiavelli", role: "Political Realism" },
       ],
     },
     {
@@ -486,7 +486,7 @@ function AboutPageContent() {
     { id: "socrates", name: "Socrates", dates: "470 – 399 BCE", era: "Classical Antiquity", school: "Virtue Ethics & Elenchus" },
     { id: "plato", name: "Plato", dates: "428 – 348 BCE", era: "Classical Antiquity", school: "Theory of Forms & Ideal State" },
     { id: "aristotle", name: "Aristotle", dates: "384 – 322 BCE", era: "Classical Antiquity", school: "Classical Logic & Teleology" },
-    { id: "machiavelli", name: "Nicolò Machiavelli", dates: "1469 – 1527 CE", era: "Renaissance", school: "Political Realism & Virtù" },
+    { id: "machiavelli", name: "Niccolò Machiavelli", dates: "1469 – 1527 CE", era: "Renaissance", school: "Political Realism & Virtù" },
     { id: "descartes", name: "René Descartes", dates: "1596 – 1650 CE", era: "Early Modernity", school: "Rationalism & Cartesian Doubt" },
     { id: "spinoza", name: "Baruch Spinoza", dates: "1632 – 1677 CE", era: "Early Modernity", school: "Substance Monism & Pantheism" },
     { id: "hume", name: "David Hume", dates: "1711 – 1776 CE", era: "Enlightenment", school: "Radical Empiricism & Skepticism" },

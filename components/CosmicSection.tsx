@@ -55,7 +55,7 @@ export default function CosmicSection() {
               <h2 className="font-serif-classic text-xl sm:text-2xl lg:text-3xl font-bold tracking-[0.2em] text-white uppercase group-hover:text-neutral-300 transition-colors">
                 {t.cosmic.nietzscheQuote}
               </h2>
-              <p className="font-serif-classic text-xs sm:text-sm tracking-[0.32em] text-neutral-300 uppercase mt-1">
+              <p className="font-serif-classic text-xs sm:text-sm tracking-[0.22em] text-neutral-300 mt-1">
                 {t.cosmic.nietzscheAuthor} →
               </p>
             </Link>
@@ -73,10 +73,10 @@ export default function CosmicSection() {
             {/* Left: Quote matching Screenshot 3 */}
             <div className="md:col-span-6 text-center md:text-right space-y-3 md:pr-10">
               <Link href="/course/machiavelli" className="group inline-block">
-                <h2 className="font-serif-classic text-base sm:text-xl lg:text-2xl font-bold tracking-[0.14em] text-white uppercase leading-snug group-hover:text-neutral-300 transition-colors">
-                  {t.cosmic.machiavelliQuote}
+                <h2 className="font-serif-classic text-base sm:text-xl lg:text-2xl font-bold tracking-[0.08em] text-white leading-snug group-hover:text-neutral-300 transition-colors">
+                  &ldquo;{t.cosmic.machiavelliQuote}&rdquo;
                 </h2>
-                <p className="font-serif-classic text-xs sm:text-sm tracking-[0.32em] text-neutral-300 uppercase mt-1">
+                <p className="font-serif-classic text-xs sm:text-sm tracking-[0.22em] text-neutral-300 mt-1">
                   ← {t.cosmic.machiavelliAuthor}
                 </p>
               </Link>
@@ -87,11 +87,11 @@ export default function CosmicSection() {
               <Link
                 href="/course/machiavelli"
                 className="relative w-[240px] sm:w-[280px] md:w-[320px] aspect-[1.15/1] block group cursor-pointer"
-                title="Open full Nicolau Maquiavel page"
+                title="Open full Niccolò Machiavelli page"
               >
                 <Image
                   src="/design_assets/machiavelli_pill_clear.webp"
-                  alt="Nicolau Maquiavel Capsule Composition"
+                  alt="Niccolò Machiavelli Capsule Composition"
                   fill
                   quality={100}
                   sizes="(max-width: 640px) 240px, (max-width: 768px) 280px, 320px"
