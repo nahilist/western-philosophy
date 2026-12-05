@@ -2,11 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, Volume2, VolumeX, User as UserIcon, LogOut } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
+import { Menu, X, Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { NavbarLanguageTranslator } from "@/components/LanguageTranslator";
-import AccountModal from "@/components/AccountModal";
 import ScrollGauge from "@/components/ScrollGauge";
 
 interface NavbarProps {
@@ -15,20 +13,26 @@ interface NavbarProps {
   onOpenDilemma?: () => void;
 }
 
-export default function Navbar({ onOpenAbout, onOpenDailyWisdom, onOpenDilemma }: NavbarProps) {
-  const { user, openAuthModal, logout } = useAuth();
+export default function Navbar({
+  onOpenAbout: _onOpenAbout,
+  onOpenDailyWisdom: _onOpenDailyWisdom,
+  onOpenDilemma: _onOpenDilemma,
+}: NavbarProps) {
+  void _onOpenAbout;
+  void _onOpenDailyWisdom;
+  void _onOpenDilemma;
+
   const { t, language } = useLanguage();
   const isHi = language === "hi";
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [accountModalOpen, setAccountModalOpen] = useState(false);
   const [audioPlaying, setAudioPlaying] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -37,7 +41,8 @@ export default function Navbar({ onOpenAbout, onOpenDailyWisdom, onOpenDilemma }
       setAudioPlaying(false);
     } else {
       try {
-        const audioCtx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+        const audioCtx = new (window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = "sine";
@@ -53,22 +58,30 @@ export default function Navbar({ onOpenAbout, onOpenDailyWisdom, onOpenDilemma }
     }
   };
 
+  const navItems = [
+    { href: "/#home", label: t.nav.home },
+    { href: "/philosophers", label: t.nav.thinkers },
+    { href: "/#matrix", label: t.nav.mindMap },
+    { href: "/about", label: t.nav.about },
+    { href: "/contact", label: t.nav.contact },
+  ];
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 w-full ${
         scrolled
           ? "bg-black/95 backdrop-blur-md border-b border-neutral-900/90 py-3.5 shadow-2xl"
-          : "bg-transparent py-6"
+          : "bg-black/75 backdrop-blur-sm py-5"
       }`}
     >
       <ScrollGauge />
-      <div className="w-full px-6 sm:px-12 lg:px-20 xl:px-28 2xl:px-36 flex items-center justify-between">
+      <div className="w-full px-4 sm:px-10 lg:px-20 xl:px-28 2xl:px-36 flex items-center justify-between gap-3">
         {/* Brand Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2 tracking-[0.25em] text-sm sm:text-base font-semibold text-white transition-opacity hover:opacity-80"
+          className="group flex items-center gap-1.5 sm:gap-2 tracking-[0.2em] sm:tracking-[0.25em] text-sm sm:text-base font-semibold text-white transition-opacity hover:opacity-80 shrink-0"
         >
-          <span className="font-serif-classic font-bold tracking-[0.3em]">
+          <span className="font-serif-classic font-bold tracking-[0.22em] sm:tracking-[0.3em]">
             PHILOSOPHY
           </span>
           <span className="text-neutral-400 group-hover:text-white transition-colors text-lg font-light">
@@ -76,46 +89,27 @@ export default function Navbar({ onOpenAbout, onOpenDailyWisdom, onOpenDilemma }
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 lg:gap-12">
-          <Link
-            href="/#home"
-            className="text-xs font-medium tracking-[0.25em] text-neutral-300 hover:text-white transition-colors uppercase"
-          >
-            {t.nav.home}
-          </Link>
-          <Link
-            href="/about"
-            className="text-xs font-medium tracking-[0.25em] text-neutral-300 hover:text-white transition-colors uppercase"
-          >
-            {t.nav.about}
-          </Link>
-          <Link
-            href="/philosophers"
-            className="text-xs font-medium tracking-[0.25em] text-neutral-300 hover:text-white transition-colors uppercase"
-          >
-            {isHi ? "दार्शनिक" : "Philosophers"}
-          </Link>
-          <Link
-            href="/#matrix"
-            className="text-xs font-medium tracking-[0.25em] text-neutral-300 hover:text-white transition-colors uppercase"
-          >
-            {isHi ? "नक्षत्र जाल" : "Matrix"}
-          </Link>
-          <Link
-            href="/contact"
-            className="text-xs font-medium tracking-[0.25em] text-neutral-300 hover:text-white transition-colors uppercase"
-          >
-            {t.nav.contact}
-          </Link>
+        {/* Desktop Navigation — Title Case */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 lg:gap-10">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-sm font-medium tracking-[0.06em] text-neutral-300 hover:text-white transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
-
-
-          {/* Sound Ambience */}
+        {/* Right Controls: Single Language Switcher + Ambience + Mobile Drawer Trigger */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
+            type="button"
             onClick={toggleSound}
             title={audioPlaying ? "Silence Ambience" : "Enable Ambient Resonance"}
-            className="p-1.5 rounded-full border border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-600 transition-colors cursor-pointer"
+            aria-label={audioPlaying ? "Silence Ambience" : "Enable Ambient Resonance"}
+            className="hidden sm:inline-flex p-2 rounded-full border border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-600 transition-colors cursor-pointer"
           >
             {audioPlaying ? (
               <Volume2 className="w-3.5 h-3.5 text-neutral-200" />
@@ -124,171 +118,60 @@ export default function Navbar({ onOpenAbout, onOpenDailyWisdom, onOpenDilemma }
             )}
           </button>
 
-          {/* Hindi / English Language Translator */}
+          {/* Single EN | हिंदी Switcher shared across Desktop & Mobile */}
           <NavbarLanguageTranslator />
 
-          {/* Auth Button: Sign In or User Profile */}
-          {user ? (
-            <div className="flex items-center gap-2 pl-2 border-l border-neutral-800">
-              <button
-                onClick={() => setAccountModalOpen(true)}
-                title={isHi ? "खाता एवं दार्शनिक डायरी देखें" : "View Scholar Account & Codex"}
-                className="flex items-center gap-2 px-3 py-1.5 border border-neutral-800 hover:border-neutral-500 bg-neutral-950/80 hover:bg-neutral-900 transition-all font-serif-classic cursor-pointer group"
-              >
-                <div className="w-5 h-5 rounded-full bg-neutral-800 border border-neutral-600 flex items-center justify-center text-xs text-white font-bold group-hover:border-white transition-colors">
-                  {user.name.charAt(0).toUpperCase()}
-                </div>
-                <span className="text-xs font-medium tracking-wide text-neutral-200 group-hover:text-white transition-colors max-w-[120px] truncate">
-                  {user.name}
-                </span>
-              </button>
-              <button
-                onClick={logout}
-                title={isHi ? "लॉग आउट करें" : "Sign Out"}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 border border-red-900/60 hover:border-red-500 bg-red-950/20 hover:bg-red-950/50 text-red-300 hover:text-white text-xs uppercase tracking-wider font-mono transition-all cursor-pointer rounded shadow-sm"
-              >
-                <LogOut className="w-3.5 h-3.5 text-red-400" />
-                <span className="font-semibold">{isHi ? "लॉग आउट" : "Sign Out"}</span>
-              </button>
-            </div>
-          ) : (
-            <button
-              onClick={() => openAuthModal()}
-              className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] px-4 py-1.5 border border-white/70 text-white hover:bg-white hover:text-black transition-all duration-300 font-serif-classic font-semibold cursor-pointer"
-            >
-              <UserIcon className="w-3.5 h-3.5" />
-              <span>{t.nav.signIn}</span>
-            </button>
-          )}
-        </nav>
-
-        {/* Mobile Menu Trigger & Auth */}
-        <div className="flex md:hidden items-center gap-2.5">
-          {/* Mobile Hindi Translator Pill */}
-          <NavbarLanguageTranslator />
-
-          {user ? (
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={() => setAccountModalOpen(true)}
-                title={isHi ? "मेरा खाता" : "My Account"}
-                className="flex items-center gap-1 text-xs text-neutral-200 py-1.5 px-2 border border-neutral-800 bg-neutral-950/90 rounded"
-              >
-                <UserIcon className="w-3.5 h-3.5 text-white" />
-                <span className="text-xs font-serif-classic font-medium tracking-wide max-w-[65px] truncate">
-                  {user.name.split(" ")[0]}
-                </span>
-              </button>
-              <button
-                onClick={logout}
-                className="flex items-center gap-1 text-xs text-red-300 py-1.5 px-2 border border-red-900/60 bg-red-950/30 hover:bg-red-950/60 rounded cursor-pointer font-mono font-medium"
-                title={isHi ? "लॉग आउट" : "Sign Out"}
-              >
-                <LogOut className="w-3.5 h-3.5 text-red-400" />
-                <span>{isHi ? "बाहर" : "Exit"}</span>
-              </button>
-            </div>
-          ) : (
-            <button
-              onClick={() => openAuthModal()}
-              className="text-xs tracking-wider uppercase text-neutral-300 p-1"
-            >
-              <UserIcon className="w-4 h-4" />
-            </button>
-          )}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-neutral-300 hover:text-white focus:outline-none"
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden p-2 text-neutral-300 hover:text-white focus:outline-none cursor-pointer"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer — Title Case, No Duplicate Language Switcher or Sign In */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-[65px] bg-black/95 backdrop-blur-xl border-b border-neutral-900 px-8 py-8 flex flex-col gap-6 animate-in fade-in slide-in-from-top-4 duration-300">
-          <Link
-            href="/#home"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm tracking-[0.25em] text-neutral-300 hover:text-white uppercase transition-colors"
-          >
-            {t.nav.home}
-          </Link>
-          <Link
-            href="/about"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-left text-sm tracking-[0.25em] text-neutral-300 hover:text-white uppercase transition-colors"
-          >
-            {t.nav.about}
-          </Link>
-          <Link
-            href="/philosophers"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm tracking-[0.25em] text-neutral-300 hover:text-white uppercase transition-colors"
-          >
-            {isHi ? "दार्शनिक" : "Philosophers"}
-          </Link>
-          <Link
-            href="/#matrix"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm tracking-[0.25em] text-neutral-300 hover:text-white uppercase transition-colors"
-          >
-            {isHi ? "नक्षत्र जाल (Matrix)" : "Thought Matrix"}
-          </Link>
-          <Link
-            href="/contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-sm tracking-[0.25em] text-neutral-300 hover:text-white uppercase transition-colors"
-          >
-            {t.nav.contact}
-          </Link>
-
-
-          {user && (
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setAccountModalOpen(true);
-              }}
-              className="w-full py-2.5 bg-neutral-900 border border-neutral-700 text-center text-xs uppercase tracking-[0.25em] text-white hover:bg-white hover:text-black transition-colors font-serif-classic flex items-center justify-center gap-2 cursor-pointer"
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden absolute inset-x-0 top-full bg-black/95 backdrop-blur-xl border-b border-neutral-900 px-6 py-6 flex flex-col gap-4 shadow-2xl"
+        >
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-base font-medium tracking-[0.06em] text-neutral-200 hover:text-white py-1.5 border-b border-neutral-900/70 last:border-b-0 transition-colors"
             >
-              <UserIcon className="w-3.5 h-3.5" />
-              <span>{isHi ? "मेरा खाता एवं डायरी" : "My Account & Codex"}</span>
-            </button>
-          )}
+              {item.label}
+            </Link>
+          ))}
 
-          {!user ? (
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openAuthModal();
-              }}
-              className="w-full py-2.5 border border-white text-center text-xs uppercase tracking-[0.25em] text-white hover:bg-white hover:text-black transition-colors font-serif-classic cursor-pointer"
-            >
-              {t.nav.signIn}
-            </button>
-          ) : (
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                logout();
-              }}
-              className="w-full py-2.5 border border-red-900/80 hover:border-red-500 bg-red-950/30 hover:bg-red-950/60 text-center text-xs uppercase tracking-[0.2em] text-red-300 hover:text-white transition-colors font-mono flex items-center justify-center gap-2 cursor-pointer rounded"
-            >
-              <LogOut className="w-4 h-4 text-red-400" />
-              <span className="font-semibold">{isHi ? "लॉग आउट (Sign Out)" : "Sign Out"}</span>
-            </button>
-          )}
-        </div>
+          <button
+            type="button"
+            onClick={toggleSound}
+            className="mt-2 flex items-center gap-2.5 text-sm text-neutral-300 hover:text-white py-2 cursor-pointer"
+          >
+            {audioPlaying ? (
+              <Volume2 className="w-4 h-4 text-neutral-200" />
+            ) : (
+              <VolumeX className="w-4 h-4 text-neutral-400" />
+            )}
+            <span>
+              {isHi
+                ? audioPlaying
+                  ? "पार्श्व ध्वनि बंद करें"
+                  : "शांत परिवेश ध्वनि चालू करें"
+                : audioPlaying
+                ? "Mute Ambient Sound"
+                : "Play Ambient Sound"}
+            </span>
+          </button>
+        </nav>
       )}
-
-      {/* Account Modal accessible from everywhere */}
-      <AccountModal
-        isOpen={accountModalOpen}
-        onClose={() => setAccountModalOpen(false)}
-      />
     </header>
   );
 }

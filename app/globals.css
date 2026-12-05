@@ -18,7 +18,8 @@
   body {
     background-color: #000000;
     color: #ffffff;
-    font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+    font-family: var(--font-inter), var(--font-noto-devanagari), "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Nirmala UI", sans-serif;
+    line-height: 1.7;
     overflow-x: hidden;
     selection-background-color: #ffffff;
     selection-color: #000000;
@@ -35,20 +36,22 @@
 
 /* Custom Serif Typography with Devanagari & high-legibility fallbacks */
 .font-serif-classic {
-  font-family: var(--font-cinzel), "Cormorant Garamond", "Nirmala UI", Georgia, serif;
+  font-family: var(--font-cinzel), var(--font-noto-devanagari), "Noto Sans Devanagari", "Cormorant Garamond", "Nirmala UI", Georgia, serif;
 }
 
 .font-garamond {
-  font-family: var(--font-cormorant), "Nirmala UI", "Times New Roman", serif;
+  font-family: var(--font-cormorant), var(--font-noto-devanagari), "Noto Sans Devanagari", "Nirmala UI", "Times New Roman", serif;
 }
 
-/* Ensure Devanagari / Hindi script preserves unbroken shirorekha (top headline) */
+/* Ensure Devanagari / Hindi script preserves unbroken shirorekha (top headline) & clean readability */
 :lang(hi),
 [lang="hi"],
 .translated-ltr,
 .translated-rtl {
+  font-family: var(--font-noto-devanagari), "Noto Sans Devanagari", var(--font-inter), "Nirmala UI", sans-serif;
   letter-spacing: normal !important;
   word-spacing: normal !important;
+  line-height: 1.75;
 }
 
 /* Premium readability for micro text and badges across platforms */

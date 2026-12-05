@@ -34,6 +34,7 @@ import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { PhilosopherCourse, PHILOSOPHER_COURSES } from "@/data/philosophers";
 import { PHILOSOPHER_REFERENCES } from "@/lib/seo/references";
+import { cleanPhilosopherName } from "@/lib/seo/site";
 import { 
   getCourseProgress, 
   saveCourseProgress, 
@@ -42,9 +43,11 @@ import {
 } from "@/lib/supabase/queries";
 
 function CoursePageContent({ course }: { course: PhilosopherCourse }) {
-  const { t, getPhilosopherData } = useLanguage();
+  const { t, language, getPhilosopherData } = useLanguage();
+  const isHi = language === "hi";
   const { user, openAuthModal } = useAuth();
 
+  const [activeLayer, setActiveLayer] = useState<"simple" | "deep">("simple");
   const [joinModalOpen, setJoinModalOpen] = useState(false);
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [dailyWisdomOpen, setDailyWisdomOpen] = useState(false);
@@ -69,6 +72,15 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
   >([]);
 
   const pData = getPhilosopherData(course);
+  const displayName = isHi ? pData.name : cleanPhilosopherName(pData.name);
+
+  const switchToLayer = (layer: "simple" | "deep", scrollToId?: string) => {
+    setActiveLayer(layer);
+    window.setTimeout(() => {
+      const target = document.getElementById(scrollToId || "course-layers");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 30);
+  };
 
   // Total lessons for progress tracking
   const allLessons = course.modules.flatMap((m) => m.lessons);
@@ -214,70 +226,65 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
       />
 
       {/* Top Full-Bleed Breadcrumb Bar */}
-      <div className="pt-28 pb-6 px-6 sm:px-12 lg:px-20 xl:px-28 2xl:px-36 w-full flex items-center justify-between border-b border-neutral-900">
+      <div className="pt-28 pb-6 px-6 sm:px-12 lg:px-20 xl:px-28 2xl:px-36 w-full flex flex-wrap items-center justify-between gap-3 border-b border-neutral-900">
         <Breadcrumbs
           items={[
             { name: t.coursePage.homeLink || "Home", path: "/" },
-            { name: "Philosophers", path: "/philosophers" },
-            { name: pData.name, path: `/course/${course.id}` },
+            { name: t.nav.thinkers || "Thinkers", path: "/philosophers" },
+            { name: displayName, path: `/course/${course.id}` },
           ]}
         />
-        <div className="flex items-center gap-4 text-xs tracking-widest text-neutral-400 uppercase">
+        <div className="flex flex-wrap items-center gap-3 text-xs tracking-wider text-neutral-400">
           <span>{pData.school.split(",")[0]}</span>
           <span className="text-neutral-600">•</span>
           <span>{pData.era}</span>
         </div>
       </div>
 
-      {/* Floating Monastic Section Tracker (01 – 07) */}
-      <aside
-        aria-label="Treatise Section Index"
-        className="hidden 2xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2.5 py-4 px-2 border border-neutral-900 bg-black/85 backdrop-blur-md shadow-2xl"
-      >
-        <span className="font-mono text-[8px] text-neutral-400 uppercase tracking-widest mb-1 select-none">
-          INDEX
-        </span>
-        {monographSections.map((s) => (
-          <a
-            key={s.id}
-            href={`#${s.id}`}
-            title={s.label}
-            className="group relative flex items-center justify-center p-1 cursor-pointer"
-          >
-            <span className="font-mono text-[10px] text-neutral-400 group-hover:text-white transition-colors">
-              {s.num}
-            </span>
-            {/* Minimalist Hover Tooltip */}
-            <span className="absolute right-9 px-2.5 py-1 bg-black border border-neutral-800 text-[10px] uppercase font-mono tracking-widest text-neutral-200 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg">
-              {s.num} • {s.label}
-            </span>
-          </a>
-        ))}
-      </aside>
+      {/* Floating Monastic Section Tracker (01 – 07) in Deep Dive */}
+      {activeLayer === "deep" && (
+        <aside
+          aria-label="Treatise Section Index"
+          className="hidden 2xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2.5 py-4 px-2 border border-neutral-900 bg-black/85 backdrop-blur-md shadow-2xl"
+        >
+          <span className="font-mono text-[8px] text-neutral-400 uppercase tracking-widest mb-1 select-none">
+            INDEX
+          </span>
+          {monographSections.map((s) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              title={s.label}
+              className="group relative flex items-center justify-center p-1 cursor-pointer"
+            >
+              <span className="font-mono text-[10px] text-neutral-400 group-hover:text-white transition-colors">
+                {s.num}
+              </span>
+              <span className="absolute right-9 px-2.5 py-1 bg-black border border-neutral-800 text-[10px] uppercase font-mono tracking-widest text-neutral-200 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg">
+                {s.num} • {s.label}
+              </span>
+            </a>
+          ))}
+        </aside>
+      )}
 
       {/* ========================================================
-          1. FULL-BLEED 100% WIDTH HERO SECTION
+          1. THINKER HERO SECTION
          ======================================================== */}
-      <section className="w-full py-16 sm:py-24 lg:py-32 px-6 sm:px-12 lg:px-20 xl:px-28 2xl:px-36 border-b border-neutral-900 bg-black relative">
-        {/* Precision Corner Crosshairs */}
+      <section className="w-full py-14 sm:py-20 lg:py-24 px-6 sm:px-12 lg:px-20 xl:px-28 2xl:px-36 border-b border-neutral-900 bg-black relative">
         <span className="absolute top-4 left-6 sm:left-12 font-mono text-neutral-400 text-xs select-none pointer-events-none">+</span>
         <span className="absolute top-4 right-6 sm:right-12 font-mono text-neutral-400 text-xs select-none pointer-events-none">+</span>
 
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 xl:gap-28 items-center">
-          {/* Left: Framed High-Res Portrait with Signature White Offset Frame */}
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 xl:gap-24 items-center">
+          {/* Left: Portrait with White Offset Frame */}
           <div className="lg:col-span-5 flex justify-center lg:justify-start">
             <div className="relative group">
-              {/* White modern geometric frame offset behind */}
-              <div className="absolute -top-4 -left-4 sm:-top-6 sm:-left-6 w-64 sm:w-80 lg:w-96 xl:w-[420px] h-80 sm:h-100 lg:h-116 xl:h-[500px] border-2 border-white/80 z-0 transition-transform duration-700 ease-out group-hover:-translate-x-2 group-hover:-translate-y-2 pointer-events-none" />
-
-              {/* Ambient backdrop glow */}
+              <div className="absolute -top-3 -left-3 sm:-top-5 sm:-left-5 w-56 sm:w-72 lg:w-88 h-72 sm:h-96 lg:h-[430px] border-2 border-white/80 z-0 transition-transform duration-700 ease-out group-hover:-translate-x-2 group-hover:-translate-y-2 pointer-events-none" />
               <div className="absolute inset-0 bg-neutral-900/40 z-0 blur-xl" />
-
-              {/* Portrait Image Container */}
-              <div className="relative z-10 w-64 sm:w-80 lg:w-96 xl:w-[420px] h-80 sm:h-100 lg:h-116 xl:h-[500px] overflow-hidden bg-neutral-950 border border-neutral-800 shadow-[0_20px_60px_rgba(0,0,0,0.95)]">
+              <div className="relative z-10 w-56 sm:w-72 lg:w-88 h-72 sm:h-96 lg:h-[430px] overflow-hidden bg-neutral-950 border border-neutral-800 shadow-[0_20px_60px_rgba(0,0,0,0.95)]">
                 <Image
                   src={course.image}
-                  alt={pData.name}
+                  alt={displayName}
                   fill
                   priority
                   className="object-cover object-top grayscale-0 md:grayscale contrast-115 transition-all duration-700 group-hover:scale-105 md:group-hover:grayscale-0"
@@ -287,95 +294,77 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
             </div>
           </div>
 
-          {/* Right: Giant Serif Titles & Quotations Stretching Across Widescreen */}
-          <div className="lg:col-span-7 flex flex-col justify-center text-center lg:text-left space-y-6">
+          {/* Right: Clear Name, Real-World Hook, Quote & Two-Layer Actions */}
+          <div className="lg:col-span-7 flex flex-col justify-center text-center lg:text-left space-y-5">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                <span className="text-xs sm:text-sm uppercase tracking-[0.18em] text-neutral-200 font-medium px-3.5 py-1.5 border border-neutral-800 bg-neutral-950">
-                  {pData.school}
+                <span className="text-xs uppercase tracking-[0.16em] text-neutral-200 font-medium px-3 py-1 border border-neutral-800 bg-neutral-950">
+                  {pData.school.split(",")[0]}
                 </span>
-                <span className="text-xs sm:text-sm uppercase tracking-[0.18em] text-neutral-300 font-mono font-medium">
+                <span className="text-xs tracking-[0.12em] text-neutral-400 font-mono">
                   {pData.era}
                 </span>
               </div>
 
-              <h1 className="font-serif-classic text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-[0.14em] text-white leading-tight uppercase">
-                {pData.name}
+              <h1 className="font-serif-classic text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[0.06em] text-white leading-tight">
+                {displayName}
               </h1>
 
-              <p className="font-serif-classic text-base sm:text-xl xl:text-2xl tracking-[0.3em] text-neutral-300 uppercase font-semibold">
-                {course.title}
+              <p className="text-lg sm:text-xl text-neutral-200 leading-relaxed max-w-prose mx-auto lg:mx-0">
+                {pData.tagline}
               </p>
             </div>
 
-            <div className="w-20 h-px bg-neutral-800 mx-auto lg:mx-0" />
+            <div className="w-16 h-px bg-neutral-800 mx-auto lg:mx-0" />
 
-            <blockquote className="font-garamond text-lg sm:text-2xl xl:text-3xl italic text-neutral-200 leading-relaxed font-light">
+            <blockquote className="font-garamond text-lg sm:text-2xl italic text-neutral-300 leading-relaxed max-w-prose mx-auto lg:mx-0">
               &ldquo;{pData.quote}&rdquo;
             </blockquote>
 
-            <p className="font-garamond text-lg text-neutral-300 leading-relaxed max-w-3xl">
-              {pData.overview}
+            <p className="text-xs sm:text-sm text-neutral-400 font-mono">
+              {isHi ? "स्रोत:" : "Source:"} {course.quoteSource}
             </p>
 
-            <p className="font-garamond text-sm text-neutral-400">
-              Primary Source: {course.quoteSource}
-            </p>
-
-            {course.coreQuestion && (
-              <div className="p-4 sm:p-5 border-l-2 border-white/80 bg-neutral-950/90 border border-neutral-900 space-y-1.5 text-left">
-                <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-neutral-400 font-semibold block">
-                  {t.coursePage.fundamentalInquiry || "The Fundamental Inquiry"}
-                </span>
-                <p className="font-serif-classic text-sm sm:text-base text-neutral-100 italic leading-relaxed">
-                  &ldquo;{course.coreQuestion}&rdquo;
-                </p>
+            {/* Quick Metrics Bar */}
+            <div className="pt-3 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-neutral-900 py-3 text-xs">
+              <div className="flex items-center justify-center lg:justify-start gap-2 text-neutral-300">
+                <Clock className="w-4 h-4 text-white shrink-0" />
+                <span>{pData.simpleWords.readTime}</span>
               </div>
-            )}
-
-            {/* Quick Metrics Bar across full width */}
-            <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-neutral-900 py-4 text-xs">
-              <div className="flex items-center gap-2 text-neutral-300">
-                <Clock className="w-4 h-4 text-white" />
-                <span>{course.duration}</span>
-              </div>
-              <div className="flex items-center gap-2 text-neutral-300">
-                <Award className="w-4 h-4 text-white" />
+              <div className="flex items-center justify-center lg:justify-start gap-2 text-neutral-300">
+                <Award className="w-4 h-4 text-white shrink-0" />
                 <span>{course.level}</span>
               </div>
-              <div className="flex items-center gap-2 text-neutral-300">
-                <Library className="w-4 h-4 text-white" />
+              <div className="flex items-center justify-center lg:justify-start gap-2 text-neutral-300">
+                <Library className="w-4 h-4 text-white shrink-0" />
                 <span>{course.seminalWorks.length} Primary Texts</span>
               </div>
-              <div className="flex items-center gap-2 text-neutral-300">
-                <ScrollText className="w-4 h-4 text-white" />
+              <div className="flex items-center justify-center lg:justify-start gap-2 text-neutral-300">
+                <ScrollText className="w-4 h-4 text-white shrink-0" />
                 <span>{course.modules.length} Modules</span>
               </div>
             </div>
 
             {/* CTAs */}
-            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
-              <a
-                href="#biography"
-                className="px-7 py-3.5 bg-white text-black font-serif-classic text-xs uppercase tracking-[0.25em] font-bold hover:bg-neutral-200 transition-colors shadow-lg"
-              >
-                Read Odyssey
-              </a>
-              <a
-                href="#pure-wisdom"
-                className="px-7 py-3.5 border border-white/80 hover:bg-white hover:text-black text-white text-xs uppercase tracking-[0.25em] transition-all font-semibold"
-              >
-                {t.coursePage.section02b || "Pure Wisdom"}
-              </a>
-              <a
-                href="#syllabus"
-                className="px-7 py-3.5 border border-neutral-700 hover:border-white text-neutral-300 hover:text-white text-xs uppercase tracking-[0.25em] transition-colors"
-              >
-                View Syllabus
-              </a>
+            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <button
+                type="button"
+                onClick={() => switchToLayer("simple")}
+                className="px-6 py-3 bg-white text-black font-serif-classic text-xs uppercase tracking-[0.18em] font-bold hover:bg-neutral-200 transition-colors shadow-lg cursor-pointer"
+              >
+                {isHi ? "1. सरल शब्दों में पढ़ें" : "1. Read in Simple Words"}
+              </button>
+              <button
+                type="button"
+                onClick={() => switchToLayer("deep")}
+                className="px-6 py-3 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white text-xs uppercase tracking-[0.18em] transition-colors cursor-pointer"
+              >
+                {isHi ? "2. गहन अध्ययन व मूल ग्रंथ" : "2. Deep Dive & Original Texts"}
+              </button>
+              <button
+                type="button"
                 onClick={handleToggleBookmark}
-                className={`px-6 py-3.5 border text-xs uppercase tracking-[0.2em] transition-all flex items-center gap-2 cursor-pointer ${
+                className={`px-5 py-3 border text-xs uppercase tracking-[0.16em] transition-all flex items-center gap-2 cursor-pointer ${
                   isBookmarked
                     ? "bg-neutral-900 border-white text-white shadow-[0_0_15px_rgba(255,255,255,0.15)]"
                     : "border-neutral-800 hover:border-neutral-500 text-neutral-400 hover:text-white"
@@ -384,12 +373,12 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
                 {isBookmarked ? (
                   <>
                     <BookmarkCheck className="w-4 h-4 text-white" />
-                    <span>Saved to Codex</span>
+                    <span>{isHi ? "सहेजा गया" : "Saved"}</span>
                   </>
                 ) : (
                   <>
                     <Bookmark className="w-4 h-4 text-neutral-400" />
-                    <span>Bookmark Thinker</span>
+                    <span>{isHi ? "सहेजें" : "Bookmark"}</span>
                   </>
                 )}
               </button>
@@ -398,11 +387,198 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
         </div>
       </section>
 
+      {/* ========================================================
+          TWO-LAYER READING MODE SWITCHER
+         ======================================================== */}
+      <div
+        id="course-layers"
+        className="sticky top-[62px] sm:top-[68px] z-30 w-full bg-black/95 backdrop-blur-md border-b border-neutral-800 px-4 sm:px-12 lg:px-20 xl:px-28 py-3"
+      >
+        <div
+          role="tablist"
+          aria-label="Reading depth selector"
+          className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="tab-simple"
+            aria-selected={activeLayer === "simple"}
+            aria-controls="panel-simple"
+            onClick={() => setActiveLayer("simple")}
+            className={`px-4 py-3 text-left border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+              activeLayer === "simple"
+                ? "bg-white text-black border-white shadow-lg"
+                : "bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-neutral-600 hover:text-white"
+            }`}
+          >
+            <div>
+              <span className="font-serif-classic text-xs sm:text-sm font-bold tracking-wide block">
+                {isHi
+                  ? "1. सरल शब्दों में (3-मिनट पठन)"
+                  : "1. In Simple Words (3-Min Read & Modern Relevance)"}
+              </span>
+              <span
+                className={`text-[11px] block mt-0.5 ${
+                  activeLayer === "simple" ? "text-neutral-700" : "text-neutral-400"
+                }`}
+              >
+                {isHi
+                  ? "बिना कठिन शब्दों के मुख्य विचार और दैनिक जीवन में उपयोग"
+                  : "Plain-English takeaways & why it matters today"}
+              </span>
+            </div>
+            <Sparkles className="w-4 h-4 shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            id="tab-deep"
+            aria-selected={activeLayer === "deep"}
+            aria-controls="panel-deep"
+            onClick={() => setActiveLayer("deep")}
+            className={`px-4 py-3 text-left border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+              activeLayer === "deep"
+                ? "bg-white text-black border-white shadow-lg"
+                : "bg-neutral-950 text-neutral-300 border-neutral-800 hover:border-neutral-600 hover:text-white"
+            }`}
+          >
+            <div>
+              <span className="font-serif-classic text-xs sm:text-sm font-bold tracking-wide block">
+                {isHi ? "2. गहन अध्ययन और मूल ग्रंथ" : "2. Deep Dive & Original Texts"}
+              </span>
+              <span
+                className={`text-[11px] block mt-0.5 ${
+                  activeLayer === "deep" ? "text-neutral-700" : "text-neutral-400"
+                }`}
+              >
+                {isHi
+                  ? "जीवनी, मूल सिद्धांत, पाठ्यक्रम, स्रोत व विचार डायरी"
+                  : "Full monograph, core concepts, primary texts & syllabus"}
+              </span>
+            </div>
+            <Library className="w-4 h-4 shrink-0" />
+          </button>
+        </div>
+      </div>
+
+      {/* ========================================================
+          LAYER 1: IN SIMPLE WORDS (3-MIN READ & MODERN RELEVANCE)
+         ======================================================== */}
+      <section
+        id="panel-simple"
+        role="tabpanel"
+        aria-labelledby="tab-simple"
+        className={activeLayer === "simple" ? "block" : "hidden"}
+      >
+        <div className="w-full py-16 sm:py-24 px-6 sm:px-12 lg:px-20 bg-black border-b border-neutral-900">
+          <div className="max-w-prose mx-auto space-y-12">
+            {/* Layer Header & Hook */}
+            <div className="space-y-4 pb-8 border-b border-neutral-900">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-neutral-400">
+                <span className="px-2.5 py-1 border border-neutral-800 bg-neutral-950 text-white">
+                  {pData.simpleWords.readTime}
+                </span>
+                <span>{isHi ? "सरल भाषा मार्गदर्शिका" : "Beginner-Friendly Guide"}</span>
+              </div>
+
+              <h2 className="font-serif-classic text-2xl sm:text-4xl font-bold text-white leading-snug">
+                {pData.simpleWords.hook}
+              </h2>
+            </div>
+
+            {/* Plain-Language Core Explanation */}
+            <div className="space-y-3">
+              <span className="font-mono text-xs uppercase tracking-[0.22em] text-neutral-400 block">
+                {isHi ? "सरल शब्दों में मुख्य विचार" : "The Big Idea in Simple Words"}
+              </span>
+              <p className="text-base sm:text-lg text-neutral-200 leading-relaxed">
+                {pData.simpleWords.simpleSummary}
+              </p>
+            </div>
+
+            {/* Modern Relevance */}
+            <div className="p-6 sm:p-8 border border-neutral-800 bg-neutral-950/90 space-y-3">
+              <span className="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400 block">
+                {isHi ? "आज के जीवन में प्रासंगिकता" : "Why It Matters Today"}
+              </span>
+              <p className="text-base sm:text-lg text-neutral-100 leading-relaxed">
+                {pData.simpleWords.modernRelevance}
+              </p>
+            </div>
+
+            {/* 3 Practical Takeaways */}
+            <div className="space-y-5">
+              <span className="font-mono text-xs uppercase tracking-[0.22em] text-neutral-400 block">
+                {isHi ? "तीन व्यावहारिक सीख" : "3 Key Takeaways"}
+              </span>
+              <div className="space-y-4">
+                {pData.simpleWords.takeaways.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="p-5 sm:p-6 border border-neutral-900 bg-neutral-950/50 space-y-2"
+                  >
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-xs text-neutral-400 font-semibold">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="font-serif-classic text-lg sm:text-xl font-semibold text-white">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="text-sm sm:text-base text-neutral-300 leading-relaxed pl-7">
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Daily Practice */}
+            <div className="p-6 sm:p-7 border-l-2 border-white bg-neutral-950 space-y-2">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 block">
+                {isHi ? "आज का छोटा अभ्यास" : "Try This Today"}
+              </span>
+              <p className="font-garamond italic text-lg sm:text-xl text-neutral-100 leading-relaxed">
+                &ldquo;{pData.simpleWords.dailyPractice}&rdquo;
+              </p>
+            </div>
+
+            {/* Next Step CTA into Deep Dive */}
+            <div className="pt-6 border-t border-neutral-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="text-sm text-neutral-400 leading-relaxed max-w-md">
+                {isHi
+                  ? "अब मूल ग्रंथ, ऐतिहासिक पृष्ठभूमि और सम्पूर्ण पाठ्यक्रम देखने के लिए तैयार हैं?"
+                  : "Ready for the historical biography, primary texts, and complete syllabus?"}
+              </p>
+              <button
+                type="button"
+                onClick={() => switchToLayer("deep")}
+                className="px-6 py-3.5 bg-white text-black font-serif-classic text-xs uppercase tracking-[0.18em] font-bold hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              >
+                <span>{isHi ? "2. गहन अध्ययन खोलें" : "Open 2. Deep Dive & Original Texts"}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================
+          LAYER 2: DEEP DIVE & ORIGINAL TEXTS
+         ======================================================== */}
+      <div
+        id="panel-deep"
+        role="tabpanel"
+        aria-labelledby="tab-deep"
+        className={activeLayer === "deep" ? "block" : "hidden"}
+      >
       <section aria-labelledby="sources-heading" className="w-full py-16 px-6 sm:px-12 lg:px-20 xl:px-28 2xl:px-36 border-b border-neutral-900 bg-neutral-950/35">
         <div className="max-w-5xl">
           <p className="font-mono text-[10px] tracking-[0.3em] text-neutral-500 uppercase">Evidence trail</p>
           <h2 id="sources-heading" className="font-serif-classic text-2xl sm:text-3xl font-bold uppercase tracking-wider mt-3">Sources &amp; Further Reading</h2>
-          <p className="font-garamond text-lg text-neutral-300 mt-4 leading-relaxed">
+          <p className="font-garamond text-lg text-neutral-300 mt-4 leading-relaxed max-w-prose">
             Begin with the primary works listed in this guide, then consult the academic reference below for scholarly context and bibliography.
           </p>
           <ul className="mt-6 space-y-3 text-sm text-neutral-300">
@@ -471,8 +647,8 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
             </div>
           </div>
 
-          {/* Right Column: Full-Scale Longform Reading Text Stretching to Margin */}
-          <div className="lg:col-span-7 space-y-10 font-garamond text-lg sm:text-xl lg:text-2xl xl:text-3xl text-neutral-200 leading-[1.9] font-light">
+          {/* Right Column: Full-Scale Longform Reading Text */}
+          <div className="lg:col-span-7 space-y-10 font-garamond text-lg sm:text-xl text-neutral-200 leading-[1.75] max-w-prose font-light">
             <div className="space-y-4 pb-8 border-b border-neutral-900">
               <span className="text-xs uppercase tracking-[0.3em] text-neutral-400 font-serif-classic block font-semibold">
                 {t.coursePage.section01}
@@ -486,7 +662,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
               <span className="text-xs uppercase tracking-[0.3em] text-neutral-400 font-serif-classic block font-semibold">
                 Historical Life &amp; Context
               </span>
-              <p className="text-neutral-300">
+              <p className="text-neutral-300 leading-[1.75]">
                 {course.biography}
               </p>
             </div>
@@ -1071,29 +1247,30 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
       {/* ========================================================
           7. FULL-WIDTH BILATERAL NAVIGATION
          ======================================================== */}
+      </div>
       <nav className="w-full py-16 px-6 sm:px-12 lg:px-20 xl:px-28 2xl:px-36 bg-neutral-950 border-b border-neutral-900">
         <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-8">
           <Link
             href={`/course/${prevPhilosopher.id}`}
-            className="group flex items-center gap-4 text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors"
+            className="group flex items-center gap-4 text-xs tracking-[0.14em] text-neutral-300 hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             <div>
-              <span className="text-xs text-neutral-400 block font-mono">{t.coursePage.prevThinker}</span>
+              <span className="text-xs uppercase text-neutral-400 block font-mono">{t.coursePage.prevThinker}</span>
               <span className="font-serif-classic text-sm sm:text-base font-semibold text-neutral-200 group-hover:text-white">
-                {prevPData.name}
+                {isHi ? prevPData.name : cleanPhilosopherName(prevPData.name)}
               </span>
             </div>
           </Link>
 
           <Link
             href={`/course/${nextPhilosopher.id}`}
-            className="group flex items-center gap-4 text-xs uppercase tracking-[0.2em] text-neutral-300 hover:text-white transition-colors text-right"
+            className="group flex items-center gap-4 text-xs tracking-[0.14em] text-neutral-300 hover:text-white transition-colors text-right"
           >
             <div>
-              <span className="text-xs text-neutral-400 block font-mono">{t.coursePage.nextThinker}</span>
+              <span className="text-xs uppercase text-neutral-400 block font-mono">{t.coursePage.nextThinker}</span>
               <span className="font-serif-classic text-sm sm:text-base font-semibold text-white">
-                {nextPData.name}
+                {isHi ? nextPData.name : cleanPhilosopherName(nextPData.name)}
               </span>
             </div>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

@@ -29,20 +29,38 @@ export default function Footer({ onOpenAbout }: FooterProps) {
           <h4 className="font-serif-classic text-base sm:text-lg font-bold tracking-[0.3em] text-white uppercase">
             PHILOSOPHY
           </h4>
-          <p className="font-garamond text-sm text-neutral-300 leading-relaxed">
-            Preserving classical inquiries into truth, reality, and morality.
+          <p className="font-garamond text-sm sm:text-base text-neutral-300 leading-relaxed max-w-prose">
+            Clear, accessible explorations of history&apos;s sharpest questions about truth, meaning, and how to live.
           </p>
         </div>
 
-        {/* Column 2: Philosophy links */}
+        {/* Column 2: Explore links (Title Case, no unbuilt policy links) */}
         <div className="md:col-span-2 space-y-3">
           <h5 className="font-serif-classic text-xs font-semibold tracking-[0.2em] text-neutral-200 uppercase">
-            Philosophy
+            Explore
           </h5>
-          <ul className="space-y-2.5 text-xs tracking-wider text-neutral-300">
+          <ul className="space-y-2.5 text-sm tracking-wide text-neutral-300">
             <li>
               <Link href="/#home" className="hover:text-white transition-colors">
                 Home
+              </Link>
+            </li>
+            <li>
+              <Link href="/philosophers" className="hover:text-white transition-colors">
+                Thinkers
+              </Link>
+            </li>
+            <li>
+              <Link href="/#matrix" className="hover:text-white transition-colors">
+                Mind Map
+              </Link>
+            </li>
+            <li>
+              <Link href="/arena" className="hover:text-white transition-colors flex items-center gap-1.5 group">
+                <span className="group-hover:text-white">Dialectical Arena</span>
+                <span className="text-[9px] font-mono px-1 py-0.5 border border-zinc-700 bg-zinc-900 text-zinc-300">
+                  NEW
+                </span>
               </Link>
             </li>
             <li>
@@ -51,36 +69,8 @@ export default function Footer({ onOpenAbout }: FooterProps) {
               </Link>
             </li>
             <li>
-              <Link href="/philosophers" className="hover:text-white transition-colors">
-                Philosophers
-              </Link>
-            </li>
-            <li>
-              <Link href="/arena" className="hover:text-white transition-colors flex items-center gap-1.5 group">
-                <span className="group-hover:text-white">The Dialectical Arena</span>
-                <span className="text-[9px] font-mono px-1 py-0.5 border border-zinc-700 bg-zinc-900 text-zinc-300">
-                  NEW
-                </span>
-              </Link>
-            </li>
-            <li>
               <Link href="/contact" className="hover:text-white transition-colors">
-                Contact &amp; Inquiries
-              </Link>
-            </li>
-            <li>
-              <Link href="/editorial-policy" className="hover:text-white transition-colors">
-                Editorial Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/methodology" className="hover:text-white transition-colors">
-                Methodology
-              </Link>
-            </li>
-            <li>
-              <Link href="/sources" className="hover:text-white transition-colors">
-                Sources
+                Contact
               </Link>
             </li>
           </ul>

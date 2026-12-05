@@ -60,50 +60,50 @@ export default function HeroDescartes() {
           </Link>
         </div>
 
-        {/* Right Side: Stark Monastic Typography */}
-        <div className="lg:col-span-7 flex flex-col justify-center text-center lg:text-left space-y-7">
+        {/* Right Side: Thought-Provoking Hook + Plain-Language Relevance */}
+        <div className="lg:col-span-7 flex flex-col justify-center text-center lg:text-left space-y-6">
           <div className="space-y-4">
-            {/* Archival Classification Badge */}
+            {/* Beginner-Friendly Classification Badge */}
             <div className="flex items-center justify-center lg:justify-start gap-3">
-              <span className="w-6 h-px bg-neutral-800" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-neutral-400 font-medium">
+              <span className="w-6 h-px bg-neutral-700" />
+              <span className="font-mono text-xs uppercase tracking-[0.22em] text-neutral-400 font-medium">
                 {t.heroDescartes.tag}
               </span>
             </div>
 
-            {/* Grand Classical Title */}
-            <h1 className="font-serif-classic text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[0.12em] text-white leading-[1.08] uppercase">
+            {/* Thought-Provoking Hook */}
+            <h1 className="font-serif-classic text-3xl sm:text-5xl lg:text-6xl font-bold tracking-[0.03em] text-white leading-[1.15]">
               {t.heroDescartes.quote}
             </h1>
 
-            {/* Author Title with Monospace Accent */}
-            <p className="font-serif-classic text-sm sm:text-lg tracking-[0.35em] text-neutral-300 uppercase font-semibold">
-              {t.heroDescartes.author}
+            {/* Iconic Axiom & Thinker Attribution */}
+            <p className="font-garamond text-base sm:text-xl italic text-neutral-300">
+              {t.heroDescartes.quoteMeaning}
             </p>
           </div>
 
           <div className="w-12 h-px bg-neutral-800 mx-auto lg:mx-0" />
 
-          {/* Garamond Body Text */}
-          <blockquote className="font-garamond text-neutral-200 text-lg sm:text-2xl italic leading-relaxed max-w-xl mx-auto lg:mx-0 font-light">
-            &ldquo;{t.heroDescartes.body}&rdquo;
-          </blockquote>
+          {/* 1-Sentence Plain-Language Daily-Life Explanation */}
+          <p className="text-neutral-200 text-base sm:text-lg leading-relaxed max-w-prose mx-auto lg:mx-0">
+            {t.heroDescartes.body}
+          </p>
 
-          {/* Precision CTAs */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-            <a
-              href="#courses"
-              className="w-full sm:w-auto px-8 py-3.5 bg-white text-black font-serif-classic text-xs uppercase tracking-[0.25em] font-bold hover:bg-neutral-200 transition-all duration-300 shadow-md text-center cursor-pointer"
-            >
-              {t.heroDescartes.btnBrowse}
-            </a>
+          {/* Two Clean CTAs: Primary Button + Subtle Secondary Link */}
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5 sm:gap-7">
             <Link
               href="/course/descartes"
-              className="w-full sm:w-auto px-8 py-3.5 border border-neutral-800 hover:border-white text-neutral-300 hover:text-white text-xs uppercase tracking-[0.25em] font-serif-classic transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 group bg-neutral-950/60"
+              className="w-full sm:w-auto px-8 py-3.5 bg-white text-black font-serif-classic text-xs sm:text-sm uppercase tracking-[0.18em] font-bold hover:bg-neutral-200 transition-all duration-300 shadow-md text-center cursor-pointer"
             >
-              <span>{t.heroDescartes.btnTreatise}</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+              {t.heroDescartes.btnRead}
             </Link>
+            <a
+              href="#courses"
+              className="inline-flex items-center gap-2 text-sm text-neutral-300 hover:text-white underline underline-offset-4 decoration-neutral-700 hover:decoration-white transition-colors cursor-pointer group"
+            >
+              <span>{t.heroDescartes.btnExplore}</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </a>
           </div>
         </div>
       </div>

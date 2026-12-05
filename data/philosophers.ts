@@ -17,16 +17,30 @@ export interface PureWisdomPrinciple {
   contemplation: string;
 }
 
+export interface SimpleWordsGuide {
+  readTime: string;
+  hook: string;
+  simpleSummary: string;
+  modernRelevance: string;
+  takeaways: {
+    title: string;
+    detail: string;
+  }[];
+  dailyPractice: string;
+}
+
 export interface PhilosopherCourse {
   id: string;
   name: string;
   title: string;
+  tagline: string;
   image: string;
   era: string;
   school: string;
   quote: string;
   quoteSource: string;
   overview: string;
+  simpleWords: SimpleWordsGuide;
   biography: string;
   coreQuestion: string;
   epistemicParadox: string;
@@ -49,6 +63,7 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     id: "descartes",
     name: "RENÉ DESCARTES",
     title: "Cartesian Doubt & Foundations of Modern Rationalism",
+    tagline: "How to question what you were taught until you find what is undeniably true.",
     image: "/images/descartes.webp",
     era: "1596 – 1650 (Early Modern • France)",
     school: "Rationalism, Epistemology & Dualism",
@@ -56,6 +71,30 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     quoteSource: "Discourse on the Method (1637) & Meditations on First Philosophy (1641)",
     overview:
       "Regarded as the Father of Modern Western Philosophy, René Descartes fundamentally disrupted Scholastic traditions by refusing to accept any belief that could possibly be doubted. Through radical doubt, he reconstructed knowledge on the bedrock of self-conscious thought.",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "What if everything you see, hear, and believe could be an illusion?",
+      simpleSummary:
+        "In 1637, Descartes wiped his mental slate clean and decided to doubt every belief that wasn't 100% certain—even his own senses. He realized that even if everything around him were a dream, one thing could never be faked: the fact that he was thinking and doubting right now. That single spark of awareness became his solid ground for rebuilding truth.",
+      modernRelevance:
+        "In an age of viral misinformation, deepfakes, and algorithm-driven opinions, Descartes gives us a practical filter: pause, question inherited assumptions, and examine the evidence yourself before trusting it.",
+      takeaways: [
+        {
+          title: "Audit inherited beliefs",
+          detail: "Most opinions we hold were absorbed passively from others. Test them before treating them as facts.",
+        },
+        {
+          title: "Doubt is a tool, not despair",
+          detail: "Questioning doesn't mean giving up on truth—it clears away false noise so real clarity remains.",
+        },
+        {
+          title: "Break big problems small",
+          detail: "Split overwhelming life decisions into clear, manageable pieces until the next honest step is obvious.",
+        },
+      ],
+      dailyPractice:
+        "Pick one strong assumption you hold today—about success, news, or yourself—and ask: do I know this firsthand, or did I simply inherit it?",
+    },
     biography:
       "Born in La Haye en Touraine, France, in 1596, Descartes was educated by the Jesuits at Collège Henri IV, studying mathematics, physics, and classical philosophy. Dissatisfied with dogmatic tradition, he enlisted in the military to travel and study the 'book of the world'. In a heated stove-room in Germany in 1619, he experienced a series of dreams that revealed to him a universal mathematical science of nature. Later settling in the Dutch Republic, he composed his epochal works on optics, geometry, epistemology, and the passions of the soul, before passing away in Stockholm, Sweden in 1650.",
     coreQuestion: "Can the human intellect, through radical and relentless doubt, discover a foundational truth that is utterly immune to skepticism?",
@@ -160,6 +199,7 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     id: "nietzsche",
     name: "FRIEDRICH NIETZSCHE",
     title: "The Will to Power, Nihilism & The Overman (Übermensch)",
+    tagline: "How to create your own meaning when traditional beliefs collapse.",
     image: "/images/nietzsche.webp",
     era: "1844 – 1900 (Late Modern • Germany)",
     school: "Existentialism, Perspectivism, Vitalism & Cultural Critique",
@@ -167,6 +207,30 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     quoteSource: "Thus Spoke Zarathustra (1883) & The Gay Science (1882)",
     overview:
       "Confronting the supreme existential crisis of Western civilization—the collapse of traditional religious metaphysics—Nietzsche waged intellectual war on dogmatic morality, championing life affirmation, creative overcoming, and the revaluation of all values.",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "If no one hands you a rulebook for life, who decides what makes your life worth living?",
+      simpleSummary:
+        "Nietzsche saw that modern society was losing faith in inherited rules and religion—and warned that this could leave people feeling empty and directionless. Instead of giving up, he challenged individuals to stop borrowing second-hand values, author their own purpose, and treat hardship as fuel for personal growth.",
+      modernRelevance:
+        "When career paths, social scripts, or old expectations fall apart, Nietzsche reminds you not to drift into cynicism or crowd conformity—use the open canvas to live by values you actually believe in.",
+      takeaways: [
+        {
+          title: "Author your own values",
+          detail: "Don't live on autopilot chasing status or approval defined by everyone else.",
+        },
+        {
+          title: "Use resistance as fuel",
+          detail: "Growth comes from leaning into meaningful difficulty, not avoiding every discomfort.",
+        },
+        {
+          title: "Love your fate (Amor Fati)",
+          detail: "Even painful chapters shaped who you are—own your entire story without bitterness.",
+        },
+      ],
+      dailyPractice:
+        "Before a tough decision today, ask: if I had to repeat this exact choice forever, would I be proud of how I showed up?",
+    },
     biography:
       "Born in Röcken, Saxony, in 1844, Friedrich Wilhelm Nietzsche was appointed full professor at Basel at just 24 years old. Resigning ten years later due to health afflictions, he lived as an itinerant wanderer between the Swiss Alps of Sils Maria, Turin, Genoa, and Nice, penning monumental philosophical aphorisms with lyrical fury before his collapse in Turin in 1889.",
     coreQuestion: "When all metaphysical and religious illusions crumble, how can humanity affirm life with unconditional joy, beauty, and creative strength?",
@@ -269,8 +333,9 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
   // 3. SOCRATES
   {
     id: "socrates",
-    name: "SÓCRATES",
+    name: "Socrates",
     title: "The Socratic Elenchus: Virtue, Dialectic & Self-Knowledge",
+    tagline: "Why admitting what you don't know is the real secret to clear thinking.",
     image: "/images/socrates_bust.webp",
     era: "c. 470 – 399 BCE (Classical Antiquity • Athens)",
     school: "Classical Greek Philosophy & Virtue Ethics",
@@ -278,6 +343,30 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     quoteSource: "Plato's Apology & The Socratic Dialogues",
     overview:
       "Socrates revolutionized human thought by bringing philosophy down from the stars into the Agora of Athens. Rather than studying cosmology, he interrogated human ethics: What is justice? What is courage? What makes life truly worthwhile?",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "Why do the loudest, most confident voices in the room often understand the least?",
+      simpleSummary:
+        "Socrates never wrote a book or charged for lectures—he simply walked through Athens asking sharp, honest questions. By gently uncovering contradictions in people's confident claims, he showed that genuine wisdom begins the moment you admit 'I don't actually know,' opening your mind to real clarity.",
+      modernRelevance:
+        "In heated arguments, workplace meetings, or personal doubts, asking calm, curious questions defuses ego and uncovers blind spots that rushed certainty misses.",
+      takeaways: [
+        {
+          title: "Question certainty",
+          detail: "Pretending to know shuts down learning; honest curiosity keeps your thinking sharp.",
+        },
+        {
+          title: "Examine your life",
+          detail: "A busy calendar isn't a meaningful life unless you pause to ask where you're heading.",
+        },
+        {
+          title: "Character over applause",
+          detail: "Doing what is right matters far more than winning popularity in the crowd.",
+        },
+      ],
+      dailyPractice:
+        "In your next conversation, ask two calm follow-up questions ('What makes you think that?') before jumping in with your own opinion.",
+    },
     biography:
       "Born in Alopece near Athens around 470 BCE, Socrates was the son of a stonemason and a midwife. He served with heroic valor as a hoplite soldier in the Peloponnesian War. Choosing poverty over paid rhetoric, he spent his life questioning politicians, poets, and craftsmen in Athens. In 399 BCE, accused of corrupting the youth and impiety, he defended himself with defiant integrity before an Athenian jury of 501 citizens, drinking hemlock poison in serene philosophical dignity.",
     coreQuestion: "What is the true nature of virtue, and how does a human being cultivate a soul worthy of existence?",
@@ -380,15 +469,40 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
   // 4. MACHIAVELLI
   {
     id: "machiavelli",
-    name: "NICOLAU MAQUIAVEL",
+    name: "Niccolò Machiavelli",
     title: "Realpolitik: Power Dynamics, Fortuna & Civic Republicanism",
+    tagline: "How power actually works in the real world—not how we wish it worked.",
     image: "/images/machiavelli.webp",
     era: "1469 – 1527 (Italian Renaissance • Florence)",
     school: "Political Realism, Classical Republicanism & Statecraft",
-    quote: "Everyone sees what you appear to be, few experience what you really are.",
+    quote: "It is better to be feared than loved, if you cannot be both.",
     quoteSource: "The Prince (Il Principe, 1513)",
     overview:
       "Niccolò Machiavelli decoupled politics from theological moralism, pioneering modern political science through the cold-eyed observation of how leaders actually govern rather than how they ought to govern. His philosophy balances audacious human agency (Virtù) against the unpredictable floods of fate (Fortuna).",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "Why do well-meaning leaders so often get outmaneuvered by ruthless operators?",
+      simpleSummary:
+        "After years as a Florentine diplomat, Machiavelli grew tired of advice books written for imaginary saints. In *The Prince*, he looked honestly at history and showed that politics runs on incentives, reputation, preparation, and decisive timing—not wishful thinking.",
+      modernRelevance:
+        "From workplace dynamics to negotiations and public leadership, Machiavelli teaches practical realism: read people's true incentives, prepare while times are calm, and never rely solely on good intentions for protection.",
+      takeaways: [
+        {
+          title: "See reality clearly",
+          detail: "Wishful thinking leaves you unprepared when others are playing by practical rules.",
+        },
+        {
+          title: "Prepare before the storm",
+          detail: "Luck (Fortuna) favors people who build safeguards during quiet seasons.",
+        },
+        {
+          title: "Combine strength and tact",
+          detail: "Know when to stand firm with courage and when to spot traps early with foresight.",
+        },
+      ],
+      dailyPractice:
+        "Look at one tense situation at work or in public life through incentives rather than ideals: what does each side actually stand to gain or lose?",
+    },
     biography:
       "Born in Florence in 1469, Machiavelli served as senior secretary to the Second Chancery of the Florentine Republic for fourteen years, undertaking diplomatic missions to Cesare Borgia, France, and Rome. When the Medici returned in 1512, he was imprisoned, tortured, and exiled to his country estate, where he channeled his genius into writing The Prince and Discourses on Livy.",
     coreQuestion: "How does political and moral power actually operate in the treacherous, shifting reality of the human condition?",
@@ -493,6 +607,7 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     id: "plato",
     name: "PLATO",
     title: "The Theory of Forms, The Allegory of the Cave & The Ideal State",
+    tagline: "How to tell the difference between viral illusions and lasting truth.",
     image: "/images/plato.webp",
     era: "c. 428 – 348 BCE (Classical Antiquity • Athens)",
     school: "Classical Greek Philosophy, Idealism & Political Theory",
@@ -500,6 +615,30 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     quoteSource: "The Republic & The Socratic Dialogues",
     overview:
       "Student of Socrates and teacher of Aristotle, Plato founded the Academy in Athens, the Western world's first institution of higher learning. His dialogues laid the metaphysical, epistemological, and political foundations of Western civilization, postulating an eternal realm of transcendent Forms beyond sensory illusions.",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "What if most of what people call 'normal' is just shadows projected on a cave wall?",
+      simpleSummary:
+        "Plato imagined humanity sitting inside a dark cave, mistaking flickering wall shadows for the real world. Education, he wrote, is turning around toward the sunlight—training your mind to look past surface hype and trends toward enduring ideals like justice, truth, and inner balance.",
+      modernRelevance:
+        "Social media feeds, status symbols, and echo chambers work just like Plato's Cave. Stepping back to think independently helps you separate real value from curated noise.",
+      takeaways: [
+        {
+          title: "Question the consensus",
+          detail: "Just because an idea or trend is loud and popular doesn't make it true.",
+        },
+        {
+          title: "Keep reason at the wheel",
+          detail: "Inner peace happens when thoughtful judgment guides your impulses, not the reverse.",
+        },
+        {
+          title: "Seek what endures",
+          detail: "Invest in integrity, knowledge, and deep character rather than fleeting applause.",
+        },
+      ],
+      dailyPractice:
+        "Notice one distracting 'shadow' you spend hours watching each week, and swap 20 minutes of it for quiet reflection or deep reading.",
+    },
     biography:
       "Born to an aristocratic Athenian family during the Peloponnesian War, Plato's youth was transformed by encountering Socrates. Following Socrates' execution in 399 BCE, Plato traveled through Egypt, Italy, and Sicily before returning to Athens around 387 BCE to establish the Academy. His immortal dialogues span ethics, metaphysics, love, mathematics, and the nature of the just republic.",
     coreQuestion: "What is the eternal, unchanging reality that transcends the fleeting shadows of sensory experience?",
@@ -604,6 +743,7 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     id: "aristotle",
     name: "ARISTOTLE",
     title: "Teleology, Nicomachean Ethics & The Golden Mean",
+    tagline: "Why daily habits—not big intentions—build a genuinely fulfilling life.",
     image: "/images/aristotle.webp",
     era: "384 – 322 BCE (Classical Antiquity • Greece)",
     school: "Classical Greek Philosophy, Empirical Inquiry & Virtue Ethics",
@@ -611,6 +751,30 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     quoteSource: "Nicomachean Ethics (Book II)",
     overview:
       "Known throughout the Middle Ages simply as 'The Philosopher', Aristotle was the master of those who know. Tutored by Plato for twenty years and later tutor to Alexander the Great, Aristotle founded the Lyceum, pioneering formal logic, biology, physics, metaphysics, poetics, and virtue ethics.",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "Is happiness a lucky mood, or a practical skill you train like playing an instrument?",
+      simpleSummary:
+        "Aristotle grounded philosophy in real life. Fulfilling happiness (Eudaimonia), he argued, isn't a burst of luck or pleasure—it is built through steady daily habits and aiming for the 'Golden Mean,' the wise balance between too little and too much.",
+      modernRelevance:
+        "Aristotle laid the foundation for modern habit psychology: small, repeated choices shape your character far more than dramatic New Year's resolutions.",
+      takeaways: [
+        {
+          title: "Habits build character",
+          detail: "You become calm, courageous, or reliable by practicing those actions daily.",
+        },
+        {
+          title: "Find the Golden Mean",
+          detail: "Courage lives in the middle—between cowardice on one side and recklessness on the other.",
+        },
+        {
+          title: "Value true friendships",
+          detail: "Deep friendships built on mutual respect are essential to a thriving life.",
+        },
+      ],
+      dailyPractice:
+        "Spot one habit where you swing into excess or avoidance, and take one steady, balanced step toward the middle today.",
+    },
     biography:
       "Born in Stagira in northern Greece, Aristotle entered Plato's Academy at age seventeen. Following Plato's death, he traveled across Asia Minor and Macedonia, tutoring young Alexander the Great. In 335 BCE, he returned to Athens to establish the Lyceum, lecturing while walking along the colonnades (the Peripatetic school). Following Alexander's death, facing Athenian anti-Macedonian hostility, he retreated to Chalcis, famously stating he would not allow Athens to sin twice against philosophy.",
     coreQuestion: "What constitutes the supreme, flourishing realization (Telos) of a human life?",
@@ -715,6 +879,7 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     id: "spinoza",
     name: "BARUCH SPINOZA",
     title: "Substance Monism, Deus Sive Natura & Intellectual Freedom",
+    tagline: "Finding calm freedom by understanding why reality unfolds the way it does.",
     image: "/images/spinoza.webp",
     era: "1632 – 1677 (Early Modern • Dutch Republic)",
     school: "Rationalism, Substance Monism & Pantheism",
@@ -722,6 +887,30 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     quoteSource: "Ethics (Ethica, 1677)",
     overview:
       "Baruch Spinoza was one of the boldest minds in human history. Excommunicated from the Jewish community of Amsterdam for his radical heresies, Spinoza lived a quiet life grinding optical lenses while composing his geometric masterpiece, 'Ethics'—demonstrating that God and Nature are one single infinite substance.",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "What happens to stress when you stop fighting reality and start understanding it?",
+      simpleSummary:
+        "Lens-grinder Baruch Spinoza argued that God and Nature are one interconnected whole operating by clear, consistent laws. Instead of wasting life in anger or superstition, real freedom comes from zooming out, understanding why things happen, and meeting the world with calm clarity.",
+      modernRelevance:
+        "When plans collapse or people frustrate you, Spinoza's big-picture mindset replaces reactive rage with emotional resilience and perspective.",
+      takeaways: [
+        {
+          title: "Zoom out to the big picture",
+          detail: "Personal setbacks shrink when seen as small moments inside a vast, connected world.",
+        },
+        {
+          title: "Understand, don't rage",
+          detail: "Seeing the causes behind human behavior cools anger faster than blame ever can.",
+        },
+        {
+          title: "Mind and body are one",
+          detail: "Physical health and mental clarity are two sides of the same living system.",
+        },
+      ],
+      dailyPractice:
+        "Next time irritation flares up, pause for 30 seconds and trace the chain of causes behind the situation instead of reacting impulsively.",
+    },
     biography:
       "Born in Amsterdam in 1632 to Sephardic Portuguese refugees, Spinoza received rigorous rabbinic education before absorbing Cartesian philosophy and Latin scholarship. In 1656, the synagogue issued against him the harshest cherem (excommunication) in its history. Refusing prestigious university chairs to safeguard his complete intellectual freedom, he died in The Hague in 1677 from lung illness exacerbated by glass dust.",
     coreQuestion: "How does understanding the absolute, infinite unity of Nature liberate the human soul from fear, superstition, and bondage?",
@@ -826,6 +1015,7 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     id: "hume",
     name: "DAVID HUME",
     title: "Radical Empiricism, The Problem of Induction & The Passions",
+    tagline: "Why emotion steers our choices—and how to stay humble about certainty.",
     image: "/images/hume.webp",
     era: "1711 – 1776 (The Enlightenment • Scotland)",
     school: "British Empiricism, Skepticism & Naturalism",
@@ -833,6 +1023,30 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     quoteSource: "A Treatise of Human Nature (1739)",
     overview:
       "David Hume was the great champion of British Empiricism and the Scottish Enlightenment. By subjecting human reason, causation, miracles, and the concept of the self to relentless empirical scrutiny, Hume famously awoke Immanuel Kant from his 'dogmatic slumber'.",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "Are our big life decisions purely logical—or do feelings decide first and logic justify later?",
+      simpleSummary:
+        "David Hume challenged the flattering myth that humans are pure logic machines. He showed that feelings and empathy set our goals while reason figures out how to get there—and reminded us that expecting tomorrow to match yesterday is just a helpful habit, not a mathematical guarantee.",
+      modernRelevance:
+        "Long before behavioral psychology, Hume explained cognitive bias: keep expectations flexible, watch how emotions steer judgment, and proportion belief to evidence.",
+      takeaways: [
+        {
+          title: "Empathy drives morality",
+          detail: "Cold logic organizes facts, but human care and sympathy motivate decency.",
+        },
+        {
+          title: "Stay humble about predictions",
+          detail: "Just because something always worked before doesn't guarantee it can never surprise you.",
+        },
+        {
+          title: "Match confidence to evidence",
+          detail: "Holding strong beliefs lightly protects you from arrogance and polarization.",
+        },
+      ],
+      dailyPractice:
+        "Think of one strong opinion you defended recently: did facts come first, or did a gut feeling steer your logic?",
+    },
     biography:
       "Born in Edinburgh in 1711, Hume composed his masterwork 'A Treatise of Human Nature' while in France in his twenties, though it initially 'fell dead-born from the press'. Later gaining widespread fame as a brilliant essayist and historian of England, he lived as a cheerful skeptic and beloved companion of Adam Smith, dying peacefully in Edinburgh in 1776 while calmly maintaining his philosophical skepticism to his final breath.",
     coreQuestion: "What are the true, modest limits of human understanding when stripped of metaphysical fantasies and grounded in sensory experience?",
@@ -937,13 +1151,38 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     id: "kant",
     name: "IMMANUEL KANT",
     title: "Transcendental Idealism, The Categorical Imperative & Pure Reason",
+    tagline: "The courage to think for yourself and treat every person with respect.",
     image: "/images/kant.webp",
     era: "1724 – 1804 (German Idealism • Prussia)",
     school: "Critical Philosophy, Deontology & Transcendental Idealism",
-    quote: "To be is to do.",
-    quoteSource: "Critique of Pure Reason (1781) & Critique of Practical Reason (1788)",
+    quote: "Sapere aude — Dare to use your own understanding.",
+    quoteSource: "An Answer to the Question: What Is Enlightenment? (1784) & Critique of Pure Reason (1781)",
     overview:
       "Immanuel Kant orchestrated a Copernican Revolution in Western philosophy. Synthesizing rationalism and empiricism, Kant demonstrated that while our knowledge begins with experience, the mind actively structures that experience through a priori categories of space, time, and causality.",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "How do you decide what is truly right when doing the right thing feels inconvenient?",
+      simpleSummary:
+        "Kant gave modern philosophy two timeless standards: first, have the courage to think for yourself (*Sapere aude*); second, never bend moral rules just to benefit yourself. Before acting, ask: 'Could I honestly want everyone on Earth to act this way?'—and never treat people merely as tools.",
+      modernRelevance:
+        "From workplace ethics to friendships and AI design, Kant offers a clear shield against hypocrisy, manipulation, and peer pressure.",
+      takeaways: [
+        {
+          title: "Think for yourself",
+          detail: "Maturity starts when you stop outsourcing your judgment to authority or crowds.",
+        },
+        {
+          title: "Apply the universal rule",
+          detail: "If your excuse only works when you make an exception for yourself, it fails the test.",
+        },
+        {
+          title: "Respect human dignity",
+          detail: "Never treat another person solely as a stepping stone for your own convenience.",
+        },
+      ],
+      dailyPractice:
+        "Before making a tough call today, ask: 'Would I be okay if everyone else followed this exact same rule toward me?'",
+    },
     biography:
       "Born in Königsberg, Prussia (now Kaliningrad), Kant led a life of legendary clockwork discipline, never traveling more than a few miles from his home city. After years as a respected university lecturer, he entered a decade of silence to write his revolutionary 'Critique of Pure Reason' at age 57, permanently redefining epistemology, ethics, aesthetics, and political philosophy.",
     coreQuestion: "How does the human mind synthesize experience, and what is our unconditional moral duty as autonomous, rational beings?",
@@ -1048,6 +1287,7 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     id: "hegel",
     name: "GEORG W. F. HEGEL",
     title: "Dialectical Idealism, The Master-Slave Dialectic & Absolute Spirit",
+    tagline: "Why conflict and setbacks are often the hidden engine of real growth.",
     image: "/images/hegel.webp",
     era: "1770 – 1831 (German Idealism • Germany)",
     school: "German Idealism, Dialectical Metaphysics & Historicism",
@@ -1055,6 +1295,30 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     quoteSource: "Phenomenology of Spirit (1807) & Philosophy of History (1837)",
     overview:
       "Georg Wilhelm Friedrich Hegel constructed the most comprehensive and ambitious system in Western idealism. For Hegel, reality is not static substance, but dynamic historical process: the unfolding of Spirit (Geist) through dialectical struggle and self-recognition toward absolute freedom.",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "Why do our biggest breakthroughs often come directly out of disagreement and struggle?",
+      simpleSummary:
+        "Hegel believed neither history nor personal growth moves in a straight line. One idea (Thesis) collides with its opposite (Antithesis), and from that tension emerges a wiser perspective (Synthesis) that keeps what was valuable in both while leaving their flaws behind.",
+      modernRelevance:
+        "When caught in polarized debates, creative blocks, or painful transitions, Hegel teaches you to look past extreme either/or traps toward deeper integration.",
+      takeaways: [
+        {
+          title: "Friction reveals blind spots",
+          detail: "Opposing views challenge stale assumptions we would never question alone.",
+        },
+        {
+          title: "Outgrow without erasing",
+          detail: "Real progress preserves hard-won wisdom from the past while evolving beyond its limits.",
+        },
+        {
+          title: "We grow through recognition",
+          detail: "Self-understanding deepens through genuine respect and dialogue with others.",
+        },
+      ],
+      dailyPractice:
+        "Take a disagreement where two sides feel completely opposed, and write down one genuine truth hidden inside each perspective.",
+    },
     biography:
       "Born in Stuttgart in 1770, Hegel studied theology at the Tübingen Stift alongside poet Friedrich Hölderlin and philosopher Friedrich Schelling. Witnessing Napoleon ride through Jena in 1806—whom he described as the 'world-soul on horseback'—he rushed to finish his masterpiece 'Phenomenology of Spirit'. Appointed rector of the University of Berlin in 1830, he became the intellectual titan of 19th-century European thought.",
     coreQuestion: "How does cosmic Reason (Geist) awaken to its own freedom through the dialectical struggle of human history?",
@@ -1159,6 +1423,7 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     id: "schopenhauer",
     name: "ARTHUR SCHOPENHAUER",
     title: "The World as Will and Representation & The Metaphysics of Art",
+    tagline: "Why chasing endless desires keeps us restless—and how art brings peace.",
     image: "/images/schopenhauer.webp",
     era: "1788 – 1860 (19th Century • Germany)",
     school: "Philosophical Pessimism, Transcendental Idealism & Aesthetics",
@@ -1166,6 +1431,30 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     quoteSource: "The World as Will and Representation (1818)",
     overview:
       "Arthur Schopenhauer was the great contrarian of 19th-century philosophy. Bridging Kantian idealism with Eastern Buddhist and Hindu philosophy, Schopenhauer revealed reality to be a blind, insatiable, irrational metaphysical force—the Will—and championed artistic contemplation and compassion as the only escapes from cosmic suffering.",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "Why does getting the thing you chased so often fade into boredom five minutes later?",
+      simpleSummary:
+        "Schopenhauer argued that human craving works like a pendulum swinging between frustration (wanting what you lack) and boredom (getting it and immediately wanting more). His cure wasn't chasing bigger status symbols, but quieting the ego through music, art, and deep compassion.",
+      modernRelevance:
+        "In a hyper-consumer feed built on comparison and dopamine loops, Schopenhauer explains why 'more' rarely brings lasting peace—and points back to stillness and empathy.",
+      takeaways: [
+        {
+          title: "Notice the craving loop",
+          detail: "Lasting calm doesn't live inside the next purchase; constant wanting creates its own friction.",
+        },
+        {
+          title: "Rest in music and art",
+          detail: "Deeply absorbing beauty quiets the anxious, demanding ego.",
+        },
+        {
+          title: "Lead with compassion",
+          detail: "Seeing that everyone carries hidden struggles turns judgment into kindness.",
+        },
+      ],
+      dailyPractice:
+        "Spend 15 minutes listening to a piece of music or sitting quietly outdoors without checking your phone or chasing a goal.",
+    },
     biography:
       "Born in Danzig in 1788, Schopenhauer inherited financial independence from his merchant father, allowing him to write free of academic dogma. He scheduled his lectures at Berlin at the exact same hour as Hegel to challenge the giant, lecturing to nearly empty halls while Hegel drew crowds. Retiring to Frankfurt, he lived with his beloved poodles, enjoying late-in-life international acclaim as the master of existential pessimism and dark philosophical elegance.",
     coreQuestion: "In a world driven by a blind, insatiable, and suffering cosmic Will, how can the human intellect find lasting liberation and peace?",
@@ -1270,6 +1559,7 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     id: "marx",
     name: "KARL MARX",
     title: "Historical Materialism, Alienation & The Critique of Capital",
+    tagline: "How work and economic conditions quietly shape our daily stress and values.",
     image: "/images/marx.webp",
     era: "1818 – 1883 (19th Century • Germany / UK)",
     school: "Historical Materialism, Political Economy & Critical Theory",
@@ -1277,6 +1567,30 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     quoteSource: "Theses on Feuerbach (1845) & Das Kapital (1867)",
     overview:
       "Karl Marx turned Hegelian idealism on its head, arguing that history is driven not by disembodied Spirit, but by the material conditions of economic production and class struggle. His critique of capitalism, wage labor, and alienation remains one of the most consequential forces in modern global history.",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "How much of your daily burnout comes from personal habits—versus the economic system around you?",
+      simpleSummary:
+        "Marx flipped philosophy from abstract ideas down to real-world material life: how people work, eat, and earn. He warned about 'alienation'—the hollow burnout that hits when people feel disconnected from what they build, from colleagues, and from their own creativity just to pay bills.",
+      modernRelevance:
+        "From hustle-culture exhaustion to gig labor and automation, Marx's lens helps separate structural workplace pressure from self-blame.",
+      takeaways: [
+        {
+          title: "Follow material incentives",
+          detail: "Laws, culture, and stress don't float in thin air—they reflect how society structures work and wealth.",
+        },
+        {
+          title: "Spot work alienation",
+          detail: "Humans thrive when craft feels purposeful rather than mechanical and disposable.",
+        },
+        {
+          title: "Ideas should serve real life",
+          detail: "Philosophy matters most when it improves real conditions for living people.",
+        },
+      ],
+      dailyPractice:
+        "Reflect on your week: where did your effort feel genuinely meaningful, and where did you feel treated like a cog on autopilot?",
+    },
     biography:
       "Born in Trier, Prussia, in 1818, Marx studied law and philosophy in Bonn and Berlin, joining the radical Young Hegelians. Exiled from Germany, France, and Belgium for his revolutionary writings, he settled in London in 1849. Supported by his lifelong friend Friedrich Engels, he spent decades in the Reading Room of the British Museum researching the mechanics of capitalism before dying in London in 1883.",
     coreQuestion: "How do material economic structures condition human consciousness, and how can humanity emancipate itself from alienation?",
@@ -1381,6 +1695,7 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     id: "russell",
     name: "BERTRAND RUSSELL",
     title: "Analytic Philosophy, Mathematical Logic & The Limits of Dogma",
+    tagline: "How clear logic and healthy skepticism protect you from propaganda.",
     image: "/images/russell.webp",
     era: "1872 – 1970 (20th Century • United Kingdom)",
     school: "Analytic Philosophy, Logicism & Scientific Empiricism",
@@ -1388,6 +1703,30 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     quoteSource: "The Triumph of Stupidity (1933) & The Problems of Philosophy (1912)",
     overview:
       "Nobel Laureate, mathematician, and public intellectual, Bertrand Russell co-founded modern Analytic Philosophy. By striving to ground mathematics in formal symbolic logic in 'Principia Mathematica', Russell revolutionized epistemology, language analysis, and secular humanism.",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "How do you stay clear-headed when everyone online speaks with 100% certainty?",
+      simpleSummary:
+        "Mathematician and philosopher Bertrand Russell spent nearly a century fighting sloppy logic and blind fanaticism. His golden rule: never believe an idea just because it sounds comforting or loud—the person making a big claim owes the proof, and true wisdom stays comfortable with healthy doubt.",
+      modernRelevance:
+        "Russell is a practical toolkit for media literacy and calm critical thinking in an age of viral outrage and confident nonsense.",
+      takeaways: [
+        {
+          title: "Check the evidence",
+          detail: "Confidence isn't proof; proportion your belief to what facts actually support.",
+        },
+        {
+          title: "Respect the burden of proof",
+          detail: "Extraordinary claims require real evidence—not just a demand to prove them wrong.",
+        },
+        {
+          title: "Pair clarity with kindness",
+          detail: "Sharp thinking works best when guided by genuine care for human suffering.",
+        },
+      ],
+      dailyPractice:
+        "When you see a viral claim or bold headline today, ask: 'What concrete evidence would actually confirm or disprove this?'",
+    },
     biography:
       "Born into an aristocratic British family (his grandfather was Prime Minister Lord John Russell), Bertrand Russell studied mathematics and philosophy at Trinity College, Cambridge. Over a ninety-seven-year life, he co-authored 'Principia Mathematica' with Alfred North Whitehead, mentored Ludwig Wittgenstein, was imprisoned for pacifism during WWI, won the Nobel Prize in Literature in 1950, and led global campaigns against nuclear weapons.",
     coreQuestion: "How can logical clarity, empirical skepticism, and compassionate humanism free the mind from dogmatism and cruelty?",
@@ -1492,6 +1831,7 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     id: "camus",
     name: "ALBERT CAMUS",
     title: "Absurdism, The Myth of Sisyphus & The Ethics of Rebellion",
+    tagline: "How to live boldly and joyfully even when life offers no grand cosmic script.",
     image: "/images/camus.webp",
     era: "1913 – 1960 (20th Century • France / Algeria)",
     school: "Absurdism, Existential Philosophy & Moral Humanism",
@@ -1499,6 +1839,30 @@ export const PHILOSOPHER_COURSES: PhilosopherCourse[] = [
     quoteSource: "The Myth of Sisyphus (1942) & Return to Tipasa (1952)",
     overview:
       "Awarded the Nobel Prize in Literature at age 44, Albert Camus was the luminous voice of French Absurdism. Confronting an indifferent universe stripped of cosmic meaning, Camus rejected both physical and philosophical suicide, demanding that humanity live with passionate defiance, lucid freedom, and profound solidarity.",
+    simpleWords: {
+      readTime: "3-Min Read",
+      hook: "If the universe doesn't hand you a guaranteed cosmic plan, how do you still live joyfully?",
+      simpleSummary:
+        "Albert Camus called the clash between our deep hunger for meaning and a silent, unpredictable universe 'the Absurd.' Instead of giving up or hiding in illusions, he urged us to face uncertainty wide-eyed and embrace today with fierce presence—imagining Sisyphus smiling as he pushes his stone uphill.",
+      modernRelevance:
+        "When routines feel repetitive or the future feels uncertain, Camus reminds you that joy comes from full presence in the climb and standing with others.",
+      takeaways: [
+        {
+          title: "Accept uncertainty openly",
+          detail: "You don't need every mystery solved before you start living fully today.",
+        },
+        {
+          title: "Own the daily climb",
+          detail: "Even ordinary, repetitive effort becomes meaningful when met with deliberate presence.",
+        },
+        {
+          title: "Choose solidarity",
+          detail: "Facing an indifferent world means treating other people with warmth, decency, and courage.",
+        },
+      ],
+      dailyPractice:
+        "Take one repetitive chore on your list today and meet it intentionally—fully awake in the moment instead of wishing it away.",
+    },
     biography:
       "Born in Mondovi, French Algeria, to a working-class family, Camus lost his father in WWI and was raised in poverty by his illiterate mother. A star athlete whose football career was cut short by tuberculosis, he became an investigative journalist, joined the French Resistance editing the clandestine newspaper Combat during WWII, and wrote iconic novels and essays before tragically dying in an automobile crash in 1960.",
     coreQuestion: "In a silent, indifferent universe where existence has no pre-packaged meaning, how can one live with lucidity, passion, and uncompromising freedom?",

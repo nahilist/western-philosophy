@@ -37,8 +37,8 @@ export default function SocratesSection() {
           <blockquote className="font-serif-classic text-xl sm:text-3xl lg:text-4xl font-normal tracking-[0.14em] text-white leading-relaxed uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] group-hover:text-neutral-200 transition-colors whitespace-pre-line">
             {t.socrates.quote}
           </blockquote>
-          <div className="flex items-center gap-2">
-            <p className="font-serif-classic text-sm sm:text-base tracking-[0.32em] text-neutral-200 uppercase font-semibold group-hover:text-white transition-colors">
+          <div className="flex items-center justify-center sm:justify-start gap-2">
+            <p className="font-serif-classic text-sm sm:text-base tracking-[0.22em] text-neutral-200 font-semibold group-hover:text-white transition-colors">
               {t.socrates.author}
             </p>
             <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-white transition-transform group-hover:translate-x-1" />

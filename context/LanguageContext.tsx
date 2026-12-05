@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { Language, UI_TRANSLATIONS, PHILOSOPHER_TRANSLATIONS, PhilosopherTranslation } from "@/data/translations";
-import { PhilosopherCourse } from "@/data/philosophers";
+import { PhilosopherCourse, SimpleWordsGuide } from "@/data/philosophers";
 
 interface LanguageContextType {
   language: Language;
@@ -12,10 +12,12 @@ interface LanguageContextType {
   getPhilosopherData: (course: PhilosopherCourse) => {
     name: string;
     title: string;
+    tagline: string;
     era: string;
     school: string;
     quote: string;
     overview: string;
+    simpleWords: SimpleWordsGuide;
   };
 }
 
@@ -31,6 +33,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         const savedLang = localStorage.getItem("preferred_language") as Language | null;
         if (savedLang === "hi" || savedLang === "en") {
           setLanguageState(savedLang);
+          document.documentElement.lang = savedLang;
         }
       } catch {
         // Ignore storage errors
@@ -42,6 +45,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
     try {
+      document.documentElement.lang = lang;
       localStorage.setItem("preferred_language", lang);
 
       // Set cookie for both client and potential server/Google hooks
@@ -72,20 +76,24 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
           return {
             name: hiTrans.name,
             title: hiTrans.title,
+            tagline: hiTrans.tagline,
             era: hiTrans.era,
             school: hiTrans.school,
             quote: hiTrans.quote,
             overview: hiTrans.overview,
+            simpleWords: hiTrans.simpleWords,
           };
         }
       }
       return {
         name: course.name,
         title: course.title,
+        tagline: course.tagline,
         era: course.era,
         school: course.school,
         quote: course.quote,
         overview: course.overview,
+        simpleWords: course.simpleWords,
       };
     },
     [language]
