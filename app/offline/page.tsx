@@ -10,7 +10,13 @@ export const metadata: Metadata = {
 export default function OfflinePage() {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black px-6 text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_55%)]" />
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at center, color-mix(in oklab, var(--color-white) 8%, transparent), transparent 55%)",
+        }}
+      />
       <section className="relative mx-auto max-w-xl text-center">
         <div className="mx-auto mb-8 flex h-20 w-20 items-center justify-center rounded-full border border-white/20 font-[family-name:var(--font-cinzel)] text-4xl">
           Φ

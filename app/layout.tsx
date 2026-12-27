@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cinzel, Cormorant_Garamond, Inter, Noto_Sans_Devanagari } from "next/font/google";
 import Script from "next/script";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import MonasticSoundscape from "@/components/MonasticSoundscape";
 import PWAProvider from "@/components/pwa/PWAProvider";
 import JsonLd from "@/components/seo/JsonLd";
@@ -98,10 +99,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
       <body
         className={`${cinzel.variable} ${cormorant.variable} ${inter.variable} ${notoDevanagari.variable} bg-black text-white antialiased min-h-screen selection:bg-white selection:text-black overflow-x-hidden`}
       >
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`
+            try {
+              var savedTheme = localStorage.getItem('preferred_theme');
+              var mode = savedTheme === 'light' ? 'light' : 'dark';
+              var root = document.documentElement;
+              root.dataset.theme = mode;
+              root.classList.toggle('dark', mode === 'dark');
+              root.classList.toggle('light', mode === 'light');
+              root.style.colorScheme = mode;
+            } catch (e) {}
+          `}
+        </Script>
         <JsonLd data={websiteSchema()} />
         {/* Hidden Google Translate Element Anchor (offscreen so script initializes combo) */}
         <div
@@ -132,11 +146,13 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
 
-        <LanguageProvider>
-          {children}
-          <MonasticSoundscape />
-          <PWAProvider />
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            {children}
+            <MonasticSoundscape />
+            <PWAProvider />
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -4,9 +4,12 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import { useTheme } from "@/context/ThemeContext";
 
 export default function CosmicSection() {
   const { t } = useLanguage();
+  const { theme } = useTheme();
+  const isDay = theme === "light";
   return (
     <section className="relative w-full bg-black text-white py-20 sm:py-32 px-6 sm:px-12 overflow-hidden">
       <div className="max-w-6xl mx-auto flex flex-col items-center space-y-28 sm:space-y-36">
@@ -14,7 +17,13 @@ export default function CosmicSection() {
             1. TOP: ANGEL STATUE WITH HALO ARCS & SPOTLIGHT
            ========================================================== */}
         <div className="relative flex flex-col items-center justify-center">
-          <div className="relative w-[320px] sm:w-[420px] md:w-[480px] h-[150px] sm:h-[190px] md:h-[220px]">
+          <div
+            className={`relative w-[320px] sm:w-[420px] md:w-[480px] h-[150px] sm:h-[190px] md:h-[220px] transition-all duration-300 ${
+              isDay
+                ? "theme-preserve-dark bg-black rounded-2xl border border-neutral-300 shadow-xl overflow-hidden"
+                : ""
+            }`}
+          >
             <Image
               src="/design_assets/angel_clear.webp"
               alt="Angel Statue with Halo Arcs"
@@ -35,7 +44,11 @@ export default function CosmicSection() {
           <div className="md:col-span-6 flex justify-center md:justify-end md:pr-12">
             <Link
               href="/course/nietzsche"
-              className="relative w-[220px] sm:w-[260px] md:w-[300px] aspect-square block group cursor-pointer"
+              className={`relative w-[220px] sm:w-[260px] md:w-[300px] aspect-square block group cursor-pointer transition-all duration-300 ${
+                isDay
+                  ? "theme-preserve-dark bg-black rounded-3xl border border-neutral-300 shadow-xl overflow-hidden"
+                  : ""
+              }`}
               title="Open full Friedrich Nietzsche page"
             >
               <Image
@@ -86,7 +99,11 @@ export default function CosmicSection() {
             <div className="md:col-span-6 flex justify-center md:justify-start md:pl-8">
               <Link
                 href="/course/machiavelli"
-                className="relative w-[240px] sm:w-[280px] md:w-[320px] aspect-[1.15/1] block group cursor-pointer"
+                className={`relative w-[240px] sm:w-[280px] md:w-[320px] aspect-[1.15/1] block group cursor-pointer transition-all duration-300 ${
+                  isDay
+                    ? "theme-preserve-dark bg-black rounded-3xl border border-neutral-300 shadow-xl overflow-hidden"
+                    : ""
+                }`}
                 title="Open full Niccolò Machiavelli page"
               >
                 <Image

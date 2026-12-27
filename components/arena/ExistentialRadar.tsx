@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useRef } from "react";
+import { useTheme } from "@/context/ThemeContext";
 
 interface AxisDefinition {
   id: string;
@@ -293,6 +294,16 @@ export default function ExistentialRadar() {
     setActiveDilemmaIndex(0);
   };
 
+  const { theme } = useTheme();
+  const isDay = theme === "light";
+  const svgInk = isDay ? "#0a0a0a" : "#ffffff";
+  const svgRingOuter = isDay ? "rgba(10,10,10,0.28)" : "rgba(255,255,255,0.25)";
+  const svgRingInner = isDay ? "rgba(10,10,10,0.10)" : "rgba(255,255,255,0.07)";
+  const svgSpoke = isDay ? "rgba(10,10,10,0.18)" : "rgba(255,255,255,0.15)";
+  const svgNodeCenter = isDay ? "#ffffff" : "#000000";
+  const svgLabelPrimary = isDay ? "#18181b" : "#d4d4d8";
+  const svgLabelMuted = isDay ? "#52525b" : "#71717a";
+
   const exportBlueprint = () => {
     setExportNotice(true);
     setTimeout(() => setExportNotice(false), 3500);
@@ -403,7 +414,7 @@ INSCRIPTION: "Know thyself, and to thine own nature be uncompromisingly true."
             >
               <defs>
                 <linearGradient id="radarGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.22" />
+                  <stop offset="0%" stopColor={svgInk} stopOpacity="0.22" />
                   <stop offset="100%" stopColor="#71717a" stopOpacity="0.04" />
                 </linearGradient>
                 <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
@@ -427,7 +438,7 @@ INSCRIPTION: "Know thyself, and to thine own nature be uncompromisingly true."
                     key={idx}
                     points={ringPoints}
                     fill="none"
-                    stroke={step === 1.0 ? "rgba(255,255,255,0.25)" : "rgba(255,255,255,0.07)"}
+                    stroke={step === 1.0 ? svgRingOuter : svgRingInner}
                     strokeWidth={step === 1.0 ? "1" : "0.5"}
                     strokeDasharray={step === 1.0 ? "none" : "2,3"}
                   />
@@ -446,7 +457,7 @@ INSCRIPTION: "Know thyself, and to thine own nature be uncompromisingly true."
                     y1={center}
                     x2={x2}
                     y2={y2}
-                    stroke="rgba(255,255,255,0.15)"
+                    stroke={svgSpoke}
                     strokeWidth="0.8"
                   />
                 );
@@ -456,7 +467,7 @@ INSCRIPTION: "Know thyself, and to thine own nature be uncompromisingly true."
               <polygon
                 points={polygonPath}
                 fill="url(#radarGlow)"
-                stroke="#ffffff"
+                stroke={svgInk}
                 strokeWidth="1.5"
                 filter="url(#softGlow)"
                 className="transition-all duration-500 ease-out"
@@ -469,15 +480,15 @@ INSCRIPTION: "Know thyself, and to thine own nature be uncompromisingly true."
                     cx={p.x}
                     cy={p.y}
                     r="4"
-                    fill="#000000"
-                    stroke="#ffffff"
+                    fill={svgNodeCenter}
+                    stroke={svgInk}
                     strokeWidth="1.5"
                   />
                   <circle
                     cx={p.x}
                     cy={p.y}
                     r="1.5"
-                    fill="#ffffff"
+                    fill={svgInk}
                   />
                 </g>
               ))}
@@ -501,7 +512,7 @@ INSCRIPTION: "Know thyself, and to thine own nature be uncompromisingly true."
                       x={lx}
                       y={ly}
                       textAnchor={anchor}
-                      fill="#d4d4d8"
+                      fill={svgLabelPrimary}
                       fontSize="9"
                       fontFamily="monospace"
                       letterSpacing="0.08em"
@@ -513,7 +524,7 @@ INSCRIPTION: "Know thyself, and to thine own nature be uncompromisingly true."
                       x={lx}
                       y={ly + 10}
                       textAnchor={anchor}
-                      fill="#71717a"
+                      fill={svgLabelMuted}
                       fontSize="8"
                       fontFamily="monospace"
                       className="select-none"

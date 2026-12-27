@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
+import ThemeToggle from "@/components/ThemeToggle";
 import { PHILOSOPHER_COURSES } from "@/data/philosophers";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbSchema } from "@/lib/seo/schema";
@@ -41,13 +42,16 @@ export default function PhilosophersPage() {
     <main className="min-h-screen bg-black text-white px-6 sm:px-12 lg:px-20 xl:px-28 py-16 sm:py-24">
       <JsonLd data={collectionSchema} />
       <div className="max-w-7xl mx-auto">
-        <Breadcrumbs items={items} />
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Breadcrumbs items={items} />
+          <ThemeToggle />
+        </div>
         <header className="max-w-4xl mt-12 mb-14">
           <p className="font-mono text-xs tracking-[0.32em] text-neutral-500 uppercase">Entity archive</p>
           <h1 className="font-serif-classic text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-[0.08em] mt-4">
             Western Philosophers
           </h1>
-          <p className="font-garamond text-xl text-neutral-300 leading-relaxed mt-6">
+          <p className="font-sans text-lg sm:text-xl text-neutral-300 leading-relaxed max-w-prose mt-6">
             Explore major thinkers through their biographies, philosophical traditions, defining concepts, primary works, and enduring questions.
           </p>
         </header>

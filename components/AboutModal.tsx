@@ -20,9 +20,9 @@ export default function AboutModal({ isOpen, onClose }: AboutModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 theme-modal-backdrop backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-2xl bg-neutral-950 border border-neutral-800 text-white shadow-[0_30px_90px_rgba(0,0,0,0.98)] overflow-hidden"
+        className="relative w-full max-w-2xl bg-neutral-950 border border-neutral-800 text-white theme-elevation overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}

@@ -135,9 +135,9 @@ export default function AccountModal({ isOpen, onClose }: AccountModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-xl animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 theme-modal-backdrop backdrop-blur-xl animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-5xl h-[92vh] max-h-[850px] bg-neutral-950 border border-neutral-800 text-white shadow-[0_30px_90px_rgba(0,0,0,0.98)] flex flex-col overflow-hidden"
+        className="relative w-full max-w-5xl h-[92vh] max-h-[850px] bg-neutral-950 border border-neutral-800 text-white theme-elevation flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ========================================================

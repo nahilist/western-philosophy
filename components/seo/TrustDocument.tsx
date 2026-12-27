@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Breadcrumbs from "./Breadcrumbs";
 import JsonLd from "./JsonLd";
+import ThemeToggle from "@/components/ThemeToggle";
 import { breadcrumbSchema } from "@/lib/seo/schema";
 import { absoluteUrl, SITE_URL } from "@/lib/seo/site";
 
@@ -35,16 +36,19 @@ export default function TrustDocument({
     <main className="min-h-screen bg-black text-white px-6 sm:px-12 py-16 sm:py-24">
       <JsonLd data={schema} />
       <article className="max-w-4xl mx-auto">
-        <Breadcrumbs items={breadcrumbs} />
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Breadcrumbs items={breadcrumbs} />
+          <ThemeToggle />
+        </div>
         <header className="mt-12 pb-10 border-b border-neutral-800">
           <h1 className="font-serif-classic text-4xl sm:text-6xl font-bold uppercase tracking-[0.08em]">{title}</h1>
-          <p className="font-garamond text-xl text-neutral-300 leading-relaxed mt-6">{intro}</p>
+          <p className="font-sans text-lg sm:text-xl text-neutral-300 leading-relaxed max-w-prose mt-6">{intro}</p>
         </header>
         <div className="py-10 space-y-10">
           {sections.map((section) => (
             <section key={section.heading}>
               <h2 className="font-serif-classic text-2xl font-bold tracking-wide">{section.heading}</h2>
-              <div className="mt-4 space-y-4 font-garamond text-lg leading-relaxed text-neutral-300">
+              <div className="mt-4 space-y-4 font-sans text-base sm:text-lg leading-[1.8] text-neutral-300 max-w-prose">
                 {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
             </section>
