@@ -15,7 +15,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
     <div
       role="group"
       aria-label={isHi ? "थीम मोड बदलें" : "Color theme switcher"}
-      className={`inline-flex items-center rounded-full border border-neutral-800 bg-neutral-950 p-0.5 text-xs font-sans transition-all duration-300 hover:border-neutral-600 ${className}`}
+      className={`inline-flex items-center rounded-full ios-glass-pill p-0.5 text-xs font-sans transition-all duration-300 ${className}`}
       title={
         isDay
           ? isHi
