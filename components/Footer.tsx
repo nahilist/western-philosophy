@@ -131,7 +131,7 @@ export default function Footer({ onOpenAbout }: FooterProps) {
 
           {/* Pill-shaped Newsletter Input matching Screenshot 1 */}
           <form onSubmit={handleSubmit} className="relative w-full max-w-md">
-            <div className="relative flex items-center rounded-full bg-gradient-to-b from-[#3a3a3a] to-[#202020] border border-neutral-700/80 p-1.5 shadow-inner">
+            <div className="relative flex items-center rounded-full bg-gradient-to-b from-[var(--footer-pill-from)] to-[var(--footer-pill-to)] border border-neutral-700/80 p-1.5 shadow-inner">
               <input
                 type="email"
                 required

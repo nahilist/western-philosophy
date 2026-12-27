@@ -186,7 +186,7 @@ function AccountContent() {
         </div>
 
         {/* Hero Identity Banner */}
-        <div className="p-8 sm:p-10 border border-neutral-800 bg-neutral-950 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+        <div className="p-8 sm:p-10 border border-neutral-800 bg-neutral-950 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 theme-elevation">
           <div className="flex items-center gap-5">
             <div className="w-16 h-16 border-2 border-neutral-700 bg-neutral-900 flex items-center justify-center text-white font-serif-classic font-bold text-2xl">
               {profile?.full_name ? profile.full_name.charAt(0).toUpperCase() : "Φ"}

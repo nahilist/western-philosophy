@@ -2,9 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, Volume2, VolumeX } from "lucide-react";
+import { Menu, X, Volume2, VolumeX, Sun, Moon } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useTheme } from "@/context/ThemeContext";
 import { NavbarLanguageTranslator } from "@/components/LanguageTranslator";
+import ThemeToggle from "@/components/ThemeToggle";
 import ScrollGauge from "@/components/ScrollGauge";
 
 interface NavbarProps {
@@ -23,7 +25,9 @@ export default function Navbar({
   void _onOpenDilemma;
 
   const { t, language } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const isHi = language === "hi";
+  const isDay = theme === "light";
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [audioPlaying, setAudioPlaying] = useState(false);
@@ -102,7 +106,7 @@ export default function Navbar({
           ))}
         </nav>
 
-        {/* Right Controls: Single Language Switcher + Ambience + Mobile Drawer Trigger */}
+        {/* Right Controls: Theme Toggle + Language Switcher + Ambience + Mobile Drawer Trigger */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
@@ -117,6 +121,9 @@ export default function Navbar({
               <VolumeX className="w-3.5 h-3.5" />
             )}
           </button>
+
+          {/* Night / Day Mode Switcher */}
+          <ThemeToggle />
 
           {/* Single EN | हिंदी Switcher shared across Desktop & Mobile */}
           <NavbarLanguageTranslator />
@@ -152,8 +159,29 @@ export default function Navbar({
 
           <button
             type="button"
+            onClick={toggleTheme}
+            className="mt-1 flex items-center gap-2.5 text-sm text-neutral-300 hover:text-white py-2 cursor-pointer"
+          >
+            {isDay ? (
+              <Moon className="w-4 h-4 text-neutral-300" />
+            ) : (
+              <Sun className="w-4 h-4 text-neutral-300" />
+            )}
+            <span>
+              {isHi
+                ? isDay
+                  ? "नाइट मोड (काला पृष्ठ) चालू करें"
+                  : "डे मोड (सफ़ेद पृष्ठ) चालू करें"
+                : isDay
+                ? "Switch to Night Mode"
+                : "Switch to Day Mode"}
+            </span>
+          </button>
+
+          <button
+            type="button"
             onClick={toggleSound}
-            className="mt-2 flex items-center gap-2.5 text-sm text-neutral-300 hover:text-white py-2 cursor-pointer"
+            className="flex items-center gap-2.5 text-sm text-neutral-300 hover:text-white py-2 cursor-pointer"
           >
             {audioPlaying ? (
               <Volume2 className="w-4 h-4 text-neutral-200" />

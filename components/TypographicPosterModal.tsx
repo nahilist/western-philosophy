@@ -350,12 +350,12 @@ export default function TypographicPosterModal({
       role="dialog"
       aria-modal="true"
       aria-label="Export Typographic Codex Card"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-xl animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 theme-modal-backdrop backdrop-blur-xl animate-fade-in"
     >
       {/* Hidden high-res canvas used for rasterization */}
       <canvas ref={canvasRef} className="hidden" />
 
-      <div className="relative w-full max-w-5xl bg-neutral-950 border border-neutral-800 text-white shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+      <div className="relative w-full max-w-5xl bg-neutral-950 border border-neutral-800 text-white theme-elevation flex flex-col max-h-[92vh] overflow-hidden">
         {/* Top Minimal Bar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-900 bg-black">
           <div className="flex items-center gap-3">
@@ -422,7 +422,7 @@ export default function TypographicPosterModal({
                         : "border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-white"
                     }`}
                   >
-                    <div className="w-3 h-3 bg-neutral-100 mb-2 border border-white" />
+                    <div className="w-3 h-3 bg-[#f5f5f5] mb-2 border border-neutral-400" />
                     <span className="font-semibold block text-white text-[11px]">Obsidian</span>
                     <span className="text-[9px] text-neutral-500 block">Pure Noir</span>
                   </button>
@@ -436,7 +436,7 @@ export default function TypographicPosterModal({
                         : "border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-white"
                     }`}
                   >
-                    <div className="w-3 h-3 bg-rose-600 mb-2 border border-rose-500" />
+                    <div className="w-3 h-3 bg-[#e11d48] mb-2 border border-rose-500" />
                     <span className="font-semibold block text-white text-[11px]">Monastic</span>
                     <span className="text-[9px] text-neutral-500 block">Crimson Line</span>
                   </button>
@@ -450,7 +450,7 @@ export default function TypographicPosterModal({
                         : "border-neutral-800 bg-neutral-900/40 text-neutral-400 hover:text-white"
                     }`}
                   >
-                    <div className="w-3 h-3 bg-amber-500 mb-2 border border-amber-400" />
+                    <div className="w-3 h-3 bg-[#d97706] mb-2 border border-amber-400" />
                     <span className="font-semibold block text-white text-[11px]">Papyrus</span>
                     <span className="text-[9px] text-neutral-500 block">Amber Ink</span>
                   </button>
@@ -520,7 +520,7 @@ export default function TypographicPosterModal({
           <div className="lg:col-span-7 p-6 sm:p-8 flex items-center justify-center bg-black/90 min-h-[420px]">
             {previewUrl ? (
               <div
-                className={`relative w-full max-w-[340px] sm:max-w-[380px] ${previewAspect} shadow-[0_20px_60px_rgba(0,0,0,0.9)] border border-neutral-800 overflow-hidden transition-all duration-300`}
+                className={`relative w-full max-w-[340px] sm:max-w-[380px] ${previewAspect} theme-elevation border border-neutral-800 overflow-hidden transition-all duration-300`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

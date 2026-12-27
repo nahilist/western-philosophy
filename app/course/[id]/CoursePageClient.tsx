@@ -281,7 +281,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
             <div className="relative group">
               <div className="absolute -top-3 -left-3 sm:-top-5 sm:-left-5 w-56 sm:w-72 lg:w-88 h-72 sm:h-96 lg:h-[430px] border-2 border-white/80 z-0 transition-transform duration-700 ease-out group-hover:-translate-x-2 group-hover:-translate-y-2 pointer-events-none" />
               <div className="absolute inset-0 bg-neutral-900/40 z-0 blur-xl" />
-              <div className="relative z-10 w-56 sm:w-72 lg:w-88 h-72 sm:h-96 lg:h-[430px] overflow-hidden bg-neutral-950 border border-neutral-800 shadow-[0_20px_60px_rgba(0,0,0,0.95)]">
+              <div className="relative z-10 w-56 sm:w-72 lg:w-88 h-72 sm:h-96 lg:h-[430px] overflow-hidden bg-neutral-950 border border-neutral-800 theme-elevation">
                 <Image
                   src={course.image}
                   alt={displayName}
@@ -578,7 +578,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
         <div className="max-w-5xl">
           <p className="font-mono text-[10px] tracking-[0.3em] text-neutral-500 uppercase">Evidence trail</p>
           <h2 id="sources-heading" className="font-serif-classic text-2xl sm:text-3xl font-bold uppercase tracking-wider mt-3">Sources &amp; Further Reading</h2>
-          <p className="font-garamond text-lg text-neutral-300 mt-4 leading-relaxed max-w-prose">
+          <p className="font-sans text-base sm:text-lg text-neutral-300 mt-4 leading-relaxed max-w-prose">
             Begin with the primary works listed in this guide, then consult the academic reference below for scholarly context and bibliography.
           </p>
           <ul className="mt-6 space-y-3 text-sm text-neutral-300">
@@ -648,21 +648,21 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
           </div>
 
           {/* Right Column: Full-Scale Longform Reading Text */}
-          <div className="lg:col-span-7 space-y-10 font-garamond text-lg sm:text-xl text-neutral-200 leading-[1.75] max-w-prose font-light">
+          <div className="lg:col-span-7 space-y-10 font-sans text-base sm:text-lg text-neutral-200 leading-[1.8] max-w-prose">
             <div className="space-y-4 pb-8 border-b border-neutral-900">
-              <span className="text-xs uppercase tracking-[0.3em] text-neutral-400 font-serif-classic block font-semibold">
+              <span className="text-xs uppercase tracking-[0.22em] text-neutral-400 font-mono block font-semibold">
                 {t.coursePage.section01}
               </span>
-              <p className="first-letter:font-serif-classic first-letter:text-6xl first-letter:font-bold first-letter:float-left first-letter:mr-4 first-letter:text-white">
+              <p className="leading-[1.8]">
                 {pData.overview}
               </p>
             </div>
 
             <div className="space-y-4 pt-2">
-              <span className="text-xs uppercase tracking-[0.3em] text-neutral-400 font-serif-classic block font-semibold">
+              <span className="text-xs uppercase tracking-[0.22em] text-neutral-400 font-mono block font-semibold">
                 Historical Life &amp; Context
               </span>
-              <p className="text-neutral-300 leading-[1.75]">
+              <p className="text-neutral-300 leading-[1.8]">
                 {course.biography}
               </p>
             </div>
@@ -710,7 +710,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
                     CONCEPT 0{idx + 1}
                   </span>
                   {concept.latinOrGreek && (
-                    <span className="text-xs italic text-neutral-400 font-garamond">
+                    <span className="text-xs italic text-neutral-400 font-sans">
                       {concept.latinOrGreek}
                     </span>
                   )}
@@ -722,7 +722,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
 
                 <div className="w-10 h-px bg-neutral-800" />
 
-                <p className="font-garamond text-base sm:text-lg lg:text-xl text-neutral-300 leading-relaxed font-light">
+                <p className="font-sans text-base text-neutral-300 leading-relaxed">
                   {concept.explanation}
                 </p>
               </div>
@@ -772,7 +772,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
                     &ldquo;{course.coreQuestion}&rdquo;
                   </h3>
                   <div className="w-12 h-px bg-neutral-800" />
-                  <p className="text-xs text-neutral-400 font-garamond leading-relaxed">
+                  <p className="text-sm text-neutral-400 font-sans leading-relaxed">
                     The ontological axis around which the thinker&apos;s entire intellectual and ethical life rotated.
                   </p>
                 </div>
@@ -787,7 +787,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
                     &ldquo;{course.epistemicParadox}&rdquo;
                   </h3>
                   <div className="w-12 h-px bg-neutral-800" />
-                  <p className="text-xs text-neutral-400 font-garamond leading-relaxed">
+                  <p className="text-sm text-neutral-400 font-sans leading-relaxed">
                     The irreducible contradiction that shatters dogmatic complacency and awakens conscious inquiry.
                   </p>
                 </div>
@@ -807,7 +807,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
                         AXIOM 0{idx + 1}
                       </span>
                       {item.latinOrGreek && (
-                        <span className="text-neutral-400 italic font-garamond text-sm">
+                        <span className="text-neutral-400 italic font-sans text-sm">
                           {item.latinOrGreek}
                         </span>
                       )}
@@ -823,7 +823,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
                       <span className="text-[10px] uppercase tracking-[0.2em] font-mono text-neutral-400 font-semibold block">
                         The Pure Essence
                       </span>
-                      <p className="font-garamond text-base sm:text-lg text-neutral-200 leading-relaxed font-light">
+                      <p className="font-sans text-base text-neutral-200 leading-relaxed">
                         {item.essence}
                       </p>
                     </div>
@@ -902,7 +902,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
               </h2>
             </div>
 
-            <p className="font-garamond text-base sm:text-lg lg:text-xl text-neutral-300 leading-relaxed font-light">
+            <p className="font-sans text-base text-neutral-300 leading-relaxed">
               Structured into four sequential intellectual movements, moving from initial philosophical deconstruction to ontological certainty and ethical mastery.
             </p>
 
@@ -918,7 +918,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
-              <p className="text-xs sm:text-sm text-neutral-300 font-garamond">
+              <p className="text-xs sm:text-sm text-neutral-300 font-sans">
                 {completedLessons.length} of {totalLessonsCount} lectures contemplated.
               </p>
             </div>
@@ -928,7 +928,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
                 <Sparkles className="w-4 h-4 text-neutral-300" />
                 <span>Philosophy Φ Seminars</span>
               </div>
-              <p className="text-xs text-neutral-400 font-garamond leading-relaxed">
+              <p className="text-sm text-neutral-400 font-sans leading-relaxed">
                 Enrollment grants complete access to reading groups, dialectical seminar transcripts, and digital manuscript translations.
               </p>
               <button
@@ -956,7 +956,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
                   </h3>
                 </div>
 
-                <p className="font-garamond text-base sm:text-lg lg:text-xl text-neutral-300 leading-relaxed font-light">
+                <p className="font-sans text-base text-neutral-300 leading-relaxed">
                   {mod.description}
                 </p>
 
@@ -969,7 +969,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
                         type="button"
                         key={lIdx}
                         onClick={() => handleToggleLesson(lesson)}
-                        className={`p-3.5 border text-left flex items-center gap-3 font-garamond text-sm lg:text-base transition-all cursor-pointer group ${
+                        className={`p-3.5 border text-left flex items-center gap-3 font-sans text-sm transition-all cursor-pointer group ${
                           isDone
                             ? "bg-neutral-900 border-neutral-600 text-white"
                             : "border-neutral-900 bg-neutral-950/80 text-neutral-300 hover:border-neutral-700"
@@ -1041,7 +1041,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
 
                 <div className="w-10 h-px bg-neutral-800" />
 
-                <p className="font-garamond text-base sm:text-lg lg:text-xl text-neutral-300 leading-relaxed font-light">
+                <p className="font-sans text-base text-neutral-300 leading-relaxed">
                   {work.summary}
                 </p>
               </div>
@@ -1137,7 +1137,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left: Input Form */}
             <div className="lg:col-span-6 space-y-6">
-              <p className="font-garamond text-base sm:text-lg text-neutral-300 leading-relaxed font-light">
+              <p className="font-sans text-base text-neutral-300 leading-relaxed">
                 Inscribe your critical reflections, questions, or counter-arguments on {pData.name}’s philosophy.
                 Reflections are securely tied to your encrypted account identity.
               </p>
@@ -1150,7 +1150,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
                     value={reflectionInput}
                     onChange={(e) => setReflectionInput(e.target.value)}
                     placeholder={`What is your philosophical judgment on ${pData.name}'s ideas?`}
-                    className="w-full bg-black border border-neutral-800 p-4 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-white transition-colors resize-none font-garamond text-base sm:text-lg leading-relaxed"
+                    className="w-full bg-black border border-neutral-800 p-4 text-white placeholder:text-neutral-500 focus:outline-none focus:border-white transition-colors resize-none font-sans text-base leading-relaxed"
                   />
                   {/* Anti-DDoS safety limit counter */}
                   <div className="absolute bottom-3 right-3 text-xs font-mono text-neutral-400">
@@ -1205,7 +1205,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
 
               {savedReflections.length === 0 ? (
                 <div className="p-8 border border-neutral-900 bg-black/50 text-center space-y-2">
-                  <p className="font-garamond text-neutral-300 italic text-base">
+                  <p className="font-sans text-neutral-300 italic text-base">
                     No reflections recorded yet for this thinker.
                   </p>
                   <p className="text-xs text-neutral-400 font-mono">
@@ -1232,7 +1232,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
                           )}
                         </span>
                       </div>
-                      <p className="font-garamond text-base sm:text-lg text-neutral-200 leading-relaxed">
+                      <p className="font-sans text-base text-neutral-200 leading-relaxed">
                         {item.text}
                       </p>
                     </div>

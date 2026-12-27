@@ -238,9 +238,9 @@ export default function DilemmaModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 md:p-10 theme-modal-backdrop backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-4xl bg-neutral-950 border border-neutral-800 shadow-[0_25px_80px_rgba(0,0,0,0.95)] max-h-[92vh] flex flex-col overflow-hidden text-white"
+        className="relative w-full max-w-4xl bg-neutral-950 border border-neutral-800 theme-elevation max-h-[92vh] flex flex-col overflow-hidden text-white"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}

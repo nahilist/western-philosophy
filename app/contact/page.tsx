@@ -259,7 +259,7 @@ function ContactPageContent() {
           {/* ----------------------------------------------------
               RIGHT COLUMN: LUXURY DISPATCH FORM (7 Cols)
              ---------------------------------------------------- */}
-          <div className="lg:col-span-7 bg-neutral-950 border border-neutral-800 p-8 sm:p-12 shadow-[0_20px_70px_rgba(0,0,0,0.95)]">
+          <div className="lg:col-span-7 bg-neutral-950 border border-neutral-800 p-8 sm:p-12 theme-elevation">
             {!isSubmitted ? (
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2 pb-4 border-b border-neutral-900">

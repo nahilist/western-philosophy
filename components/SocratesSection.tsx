@@ -10,7 +10,7 @@ export default function SocratesSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative w-full min-h-[60vh] sm:min-h-[75vh] lg:min-h-[85vh] flex items-center justify-start bg-black overflow-hidden py-16 sm:py-24">
+    <section className="theme-preserve-dark relative w-full min-h-[60vh] sm:min-h-[75vh] lg:min-h-[85vh] flex items-center justify-start bg-black overflow-hidden py-16 sm:py-24">
       {/* Background Painting: The Death of Socrates by Jacques-Louis David */}
       <div className="absolute inset-0 z-0">
         <Image

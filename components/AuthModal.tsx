@@ -101,9 +101,9 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 theme-modal-backdrop backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-md bg-neutral-950 border border-neutral-800 p-8 sm:p-10 text-white shadow-[0_25px_60px_rgba(0,0,0,0.95)]"
+        className="relative w-full max-w-md bg-neutral-950 border border-neutral-800 p-8 sm:p-10 text-white theme-elevation"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}

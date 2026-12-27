@@ -16,6 +16,7 @@ import {
   Swords,
   BookOpen
 } from "lucide-react";
+import { useTheme } from "@/context/ThemeContext";
 
 // Types
 export type NodeCategory = "all" | "epistemology" | "metaphysics" | "ethics";
@@ -332,6 +333,7 @@ function calculateResponsiveNodes(width: number, height: number): MatrixNode[] {
 }
 
 export default function ThoughtMatrix() {
+  const { theme } = useTheme();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasSizeRef = useRef({ width: 0, height: 0, dpr: 0 });
@@ -451,6 +453,44 @@ export default function ThoughtMatrix() {
     window.addEventListener("resize", handleResize);
 
     // Dynamic Physics & Drawing Engine
+    const isDay = theme === "light";
+    const palette = {
+      axisLine: isDay ? "#e5e5e5" : "#161616",
+      ringLine: isDay ? "#ececec" : "#141414",
+      tickLine: isDay ? "#d4d4d4" : "#262626",
+      conflictHighlight: isDay ? "#e11d48" : "#f43f5e",
+      conflictDim: isDay ? "#ffe4e6" : "#261317",
+      conflictBase: isDay ? "#fda4af" : "#571622",
+      synthesisHighlight: isDay ? "#0284c7" : "#38bdf8",
+      synthesisDim: isDay ? "#e0f2fe" : "#0f2333",
+      synthesisBase: isDay ? "#7dd3fc" : "#1e3a5f",
+      lineageHighlight: isDay ? "#0a0a0a" : "#ffffff",
+      lineageDim: isDay ? "#e5e5e5" : "#1f1f1f",
+      lineageBase: isDay ? "#a3a3a3" : "#333333",
+      badgeBg: isDay ? "#ffffff" : "#0a0a0a",
+      badgeBorder: isDay ? "#d4d4d4" : "#262626",
+      badgeText: isDay ? "#525252" : "#a3a3a3",
+      glowThinker: isDay ? "rgba(10,10,10,0.14)" : "rgba(255,255,255,0.25)",
+      glowConcept: isDay ? "rgba(225,29,72,0.16)" : "rgba(244,63,94,0.25)",
+      nodeBgDim: isDay ? "#fafafa" : "#050505",
+      nodeBgBase: isDay ? "#ffffff" : "#0d0d0d",
+      nodeBorderSelected: isDay ? "#0a0a0a" : "#ffffff",
+      nodeBorderHover: isDay ? "#262626" : "#e5e5e5",
+      nodeBorderDim: isDay ? "#e5e5e5" : "#1c1c1c",
+      nodeBorderThinker: isDay ? "#525252" : "#525252",
+      nodeBorderConcept: isDay ? "#737373" : "#383838",
+      insigniaSelected: isDay ? "#0a0a0a" : "#ffffff",
+      insigniaDim: isDay ? "#a3a3a3" : "#404040",
+      insigniaThinker: isDay ? "#171717" : "#e5e5e5",
+      insigniaConcept: isDay ? "#404040" : "#a3a3a3",
+      tickMarkBase: isDay ? "#737373" : "#525252",
+      labelSelected: isDay ? "#0a0a0a" : "#ffffff",
+      labelHover: isDay ? "#171717" : "#f5f5f5",
+      labelDim: isDay ? "#a3a3a3" : "#383838",
+      labelBase: isDay ? "#262626" : "#d4d4d4",
+      subtext: isDay ? "#525252" : "#8a8a8a",
+    };
+
     let stepCount = 0;
     const render = () => {
       stepCount++;
@@ -468,7 +508,7 @@ export default function ThoughtMatrix() {
       const centerX = w / 2;
       const centerY = h / 2;
 
-      ctx.strokeStyle = "#161616";
+      ctx.strokeStyle = palette.axisLine;
       ctx.lineWidth = 1;
 
       // Coordinate axes
@@ -484,7 +524,7 @@ export default function ThoughtMatrix() {
       rings.forEach((r) => {
         ctx.beginPath();
         ctx.arc(centerX, centerY, r, 0, Math.PI * 2);
-        ctx.strokeStyle = "#141414";
+        ctx.strokeStyle = palette.ringLine;
         ctx.setLineDash([4, 12]);
         ctx.stroke();
         ctx.setLineDash([]);
@@ -503,7 +543,7 @@ export default function ThoughtMatrix() {
         ctx.beginPath();
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
-        ctx.strokeStyle = "#262626";
+        ctx.strokeStyle = palette.tickLine;
         ctx.stroke();
       }
       ctx.restore();
@@ -539,15 +579,27 @@ export default function ThoughtMatrix() {
         ctx.lineTo(tNode.x, tNode.y);
 
         if (edge.type === "conflict") {
-          ctx.strokeStyle = isHighlighted ? "#f43f5e" : isDimmed ? "#261317" : "#571622";
+          ctx.strokeStyle = isHighlighted
+            ? palette.conflictHighlight
+            : isDimmed
+            ? palette.conflictDim
+            : palette.conflictBase;
           ctx.lineWidth = isHighlighted ? 2 : 1;
           ctx.setLineDash([3, 5]);
         } else if (edge.type === "synthesis") {
-          ctx.strokeStyle = isHighlighted ? "#38bdf8" : isDimmed ? "#0f2333" : "#1e3a5f";
+          ctx.strokeStyle = isHighlighted
+            ? palette.synthesisHighlight
+            : isDimmed
+            ? palette.synthesisDim
+            : palette.synthesisBase;
           ctx.lineWidth = isHighlighted ? 2 : 1;
           ctx.setLineDash([6, 6]);
         } else {
-          ctx.strokeStyle = isHighlighted ? "#ffffff" : isDimmed ? "#1f1f1f" : "#333333";
+          ctx.strokeStyle = isHighlighted
+            ? palette.lineageHighlight
+            : isDimmed
+            ? palette.lineageDim
+            : palette.lineageBase;
           ctx.lineWidth = isHighlighted ? 1.8 : 0.8;
           ctx.setLineDash([]);
         }
@@ -559,12 +611,12 @@ export default function ThoughtMatrix() {
         if (isHighlighted) {
           const midX = (sNode.x + tNode.x) / 2;
           const midY = (sNode.y + tNode.y) / 2;
-          ctx.fillStyle = "#0a0a0a";
+          ctx.fillStyle = palette.badgeBg;
           ctx.fillRect(midX - 35, midY - 9, 70, 18);
-          ctx.strokeStyle = "#262626";
+          ctx.strokeStyle = palette.badgeBorder;
           ctx.strokeRect(midX - 35, midY - 9, 70, 18);
 
-          ctx.fillStyle = edge.type === "conflict" ? "#f43f5e" : "#a3a3a3";
+          ctx.fillStyle = edge.type === "conflict" ? palette.conflictHighlight : palette.badgeText;
           ctx.font = "600 8px 'Courier New', monospace";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
@@ -598,7 +650,7 @@ export default function ThoughtMatrix() {
             n.y,
             currentRadius * 2.2
           );
-          glow.addColorStop(0, n.type === "thinker" ? "rgba(255,255,255,0.25)" : "rgba(244,63,94,0.25)");
+          glow.addColorStop(0, n.type === "thinker" ? palette.glowThinker : palette.glowConcept);
           glow.addColorStop(1, "transparent");
           ctx.fillStyle = glow;
           ctx.beginPath();
@@ -609,30 +661,30 @@ export default function ThoughtMatrix() {
         // Base circle
         ctx.beginPath();
         ctx.arc(n.x, n.y, currentRadius, 0, Math.PI * 2);
-        ctx.fillStyle = isDimmed ? "#050505" : "#0d0d0d";
+        ctx.fillStyle = isDimmed ? palette.nodeBgDim : palette.nodeBgBase;
         ctx.fill();
 
         // Border ring
         ctx.lineWidth = isSelected ? 2.5 : isHovered ? 2 : 1;
         ctx.strokeStyle = isSelected
-          ? "#ffffff"
+          ? palette.nodeBorderSelected
           : isHovered
-          ? "#e5e5e5"
+          ? palette.nodeBorderHover
           : isDimmed
-          ? "#1c1c1c"
+          ? palette.nodeBorderDim
           : n.type === "thinker"
-          ? "#525252"
-          : "#383838";
+          ? palette.nodeBorderThinker
+          : palette.nodeBorderConcept;
         ctx.stroke();
 
         // Inner insignia or Latin initials
         ctx.fillStyle = isSelected
-          ? "#ffffff"
+          ? palette.insigniaSelected
           : isDimmed
-          ? "#404040"
+          ? palette.insigniaDim
           : n.type === "thinker"
-          ? "#e5e5e5"
-          : "#a3a3a3";
+          ? palette.insigniaThinker
+          : palette.insigniaConcept;
         ctx.font =
           n.type === "thinker"
             ? `bold ${Math.round(currentRadius * 0.42)}px 'Times New Roman', Georgia, serif`
@@ -650,18 +702,18 @@ export default function ThoughtMatrix() {
         ctx.fillText(label, n.x, n.y);
 
         // Precision corner tick mark
-        ctx.fillStyle = isSelected ? "#ffffff" : "#525252";
+        ctx.fillStyle = isSelected ? palette.nodeBorderSelected : palette.tickMarkBase;
         ctx.font = "8px 'Courier New', monospace";
         ctx.fillText("+", n.x + currentRadius + 3, n.y - currentRadius + 3);
 
         // Name Typography below node
         ctx.fillStyle = isSelected
-          ? "#ffffff"
+          ? palette.labelSelected
           : isHovered
-          ? "#f5f5f5"
+          ? palette.labelHover
           : isDimmed
-          ? "#383838"
-          : "#d4d4d4";
+          ? palette.labelDim
+          : palette.labelBase;
         ctx.font =
           n.type === "thinker"
             ? "600 11px 'Times New Roman', Georgia, serif"
@@ -671,7 +723,7 @@ export default function ThoughtMatrix() {
 
         // Axiom / subtext on selected/hovered
         if (isSelected || isHovered) {
-          ctx.fillStyle = "#8a8a8a";
+          ctx.fillStyle = palette.subtext;
           ctx.font = "italic 9px Georgia, serif";
           ctx.fillText(n.axiom || n.sub, n.x, n.y + currentRadius + 26);
         }
@@ -687,7 +739,7 @@ export default function ThoughtMatrix() {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", handleResize);
     };
-  }, [nodes, selectedNodeId, hoveredNodeId, activeCategory]);
+  }, [nodes, selectedNodeId, hoveredNodeId, activeCategory, theme]);
 
   // Pointer interaction: finding clicked node
   const getNodeAtPos = (clientX: number, clientY: number): MatrixNode | null => {

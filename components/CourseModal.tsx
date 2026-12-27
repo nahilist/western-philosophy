@@ -21,10 +21,10 @@ export default function CourseModal({
   if (!course) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 theme-modal-backdrop backdrop-blur-md animate-in fade-in duration-200">
       {/* Modal Container */}
       <div
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-neutral-950 border border-neutral-800 shadow-[0_30px_90px_rgba(0,0,0,0.95)] text-white p-6 sm:p-10"
+        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-neutral-950 border border-neutral-800 theme-elevation text-white p-6 sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -61,7 +61,7 @@ export default function CourseModal({
             <p className="font-garamond text-base sm:text-lg italic text-neutral-200">
               &ldquo;{course.quote}&rdquo;
             </p>
-            <p className="text-xs text-neutral-400 font-garamond">
+            <p className="text-xs text-neutral-400 font-sans">
               Source: {course.quoteSource}
             </p>
           </div>
@@ -139,7 +139,7 @@ export default function CourseModal({
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Philosophical Mission</span>
               </h4>
-              <p className="font-garamond text-base sm:text-lg text-neutral-200 leading-relaxed">
+              <p className="font-sans text-base text-neutral-200 leading-relaxed">
                 {course.overview}
               </p>
             </div>
@@ -149,7 +149,7 @@ export default function CourseModal({
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>Life &amp; Historical Context</span>
               </h4>
-              <p className="font-garamond text-base sm:text-lg text-neutral-300 leading-relaxed">
+              <p className="font-sans text-base text-neutral-300 leading-relaxed">
                 {course.biography}
               </p>
             </div>
@@ -173,12 +173,12 @@ export default function CourseModal({
                       {concept.name}
                     </span>
                     {concept.latinOrGreek && (
-                      <span className="text-xs italic text-neutral-300 font-garamond">
+                      <span className="text-xs italic text-neutral-300 font-sans">
                         {concept.latinOrGreek}
                       </span>
                     )}
                   </div>
-                  <p className="font-garamond text-sm text-neutral-200 leading-relaxed">
+                  <p className="font-sans text-sm text-neutral-200 leading-relaxed">
                     {concept.explanation}
                   </p>
                 </div>
@@ -210,7 +210,7 @@ export default function CourseModal({
                     {mod.lessons.map((lesson, lIdx) => (
                       <div
                         key={lIdx}
-                        className="text-xs text-neutral-200 font-garamond py-1.5 px-3 bg-black/70 border border-neutral-800"
+                        className="text-xs text-neutral-200 font-sans py-1.5 px-3 bg-black/70 border border-neutral-800"
                       >
                         {lesson}
                       </div>
@@ -240,7 +240,7 @@ export default function CourseModal({
                       <h5 className="font-serif-classic text-sm font-semibold text-white tracking-wider">
                         {work.title}
                       </h5>
-                      <p className="font-garamond text-xs text-neutral-300 mt-1">
+                      <p className="font-sans text-xs text-neutral-300 mt-1">
                         {work.summary}
                       </p>
                     </div>

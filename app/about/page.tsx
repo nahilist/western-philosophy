@@ -708,15 +708,12 @@ function AboutPageContent() {
 
               {/* Literary Lead Paragraph with Classical Styling */}
               <div className="space-y-6 pt-4 text-neutral-200">
-                <p className="font-garamond text-xl sm:text-2xl text-neutral-200 leading-relaxed font-light">
-                  <span className="float-left text-5xl sm:text-6xl font-serif-classic text-white pr-3 pt-1 leading-none font-bold">
-                    W
-                  </span>
+                <p className="font-sans text-lg sm:text-xl text-neutral-200 leading-relaxed">
                   {t.aboutPage?.subtitle ||
                     "Western philosophy began not as an academic dogma, but as humanity’s daring transition from myth to reason. It is the systematic pursuit of truth through critical questioning, logical rigor, and unrelenting skepticism."}
                 </p>
 
-                <p className="font-garamond text-lg sm:text-xl text-neutral-300 leading-relaxed font-light">
+                <p className="font-sans text-base sm:text-lg text-neutral-300 leading-[1.8]">
                   {isHi
                     ? "एथेंस के सार्वजनिक बाजारों से लेकर आधुनिक यूरोपीय विश्वविद्यालयों तक, पश्चिमी दर्शन ने कभी किसी विचार को केवल इसलिए स्वीकार नहीं किया कि वह परंपरा या सत्ता द्वारा समर्थित था। प्रत्येक विचार को निष्पक्ष संवाद, अनुभवजन्य प्रमाण और तार्किक संगति की कसौटी पर परखा जाना अनिवार्य माना गया। यह संशयवाद केवल विनाशकारी नहीं था; यह निश्चितता की खोज में एक बौद्धिक शुद्धि थी।"
                     : "Unlike mythological traditions that explained cosmic phenomena through divine caprice, the Western philosophical lineage originated with a bold metaphysical premise: the universe is inherently rational, intelligible, and governed by underlying principles (Logos) accessible to the disciplined human mind. It demands that assertions survive relentless cross-examination before earning the title of knowledge."}
@@ -735,7 +732,7 @@ function AboutPageContent() {
                   <h3 className="font-serif-classic text-lg font-bold uppercase tracking-wider text-white">
                     {isHi ? "व्युत्पत्ति एवं दार्शनिक आधार" : "Etymology & The Axiomatic Triad"}
                   </h3>
-                  <p className="font-garamond text-lg text-neutral-300 leading-relaxed font-light">
+                  <p className="font-sans text-base sm:text-lg text-neutral-300 leading-[1.8]">
                     {isHi
                       ? "शब्द 'दर्शन' के यूनानी मूल 'फ़िलोस' (φίλος - प्रेम या अनुराग) और 'सोफ़िया' (σοφία - विवेक या गहन ज्ञान) से मिलकर बना है। इसका शाब्दिक अर्थ है 'ज्ञान के प्रति अगाध प्रेम'। पाइथागोरस ने सर्वप्रथम स्वयं को 'सोफ़ोस' (ज्ञानी) कहने के स्थान पर विनम्रतापूर्वक 'फ़िलोसोफ़ोस' (ज्ञान का प्रेमी) कहा।"
                       : "The word philosophy derives from the Ancient Greek compound philosophia (φιλοσοφία)—from phílos (φίλος, beloved or dear) and sophía (σοφία, wisdom). Traditionally attributed to Pythagoras, the title was an act of intellectual humility: humans cannot possess absolute wisdom, but they can dedicate their lives to its perpetual pursuit."}
@@ -758,7 +755,7 @@ function AboutPageContent() {
                   <h2 className="font-serif-classic text-2xl font-bold uppercase tracking-wide text-white">
                     {isHi ? "पाश्चात्य दर्शन" : "Western Philosophy"}
                   </h2>
-                  <p className="font-garamond italic text-sm text-neutral-400">
+                  <p className="font-sans italic text-sm text-neutral-400">
                     Traditio Philosophica Occidentalis
                   </p>
                 </div>
@@ -876,7 +873,7 @@ function AboutPageContent() {
               <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] text-white uppercase">
                 {t.aboutPage?.epochsTitle || "THE FOUR GREAT EPOCHS"}
               </h2>
-              <p className="font-garamond text-lg text-neutral-400 italic">
+              <p className="font-sans text-base sm:text-lg text-neutral-400 italic">
                 {isHi
                   ? "2,500 वर्षों का बौद्धिक संघर्ष: मिथक से लेकर आधुनिक अस्तित्व संकट तक"
                   : "A continuous 2,500-year dialectical trajectory from mythological dawn to existential deconstruction."}
@@ -941,7 +938,7 @@ function AboutPageContent() {
 
                   {/* Right Column: In-depth Narrative & Axiom Pullquote */}
                   <div className="lg:col-span-8 space-y-6 lg:border-l lg:border-neutral-900 lg:pl-12">
-                    <p className="font-garamond text-lg sm:text-xl text-neutral-200 leading-relaxed font-light">
+                    <p className="font-sans text-base sm:text-lg text-neutral-200 leading-[1.8]">
                       {epoch.focus}
                     </p>
 
@@ -997,7 +994,7 @@ function AboutPageContent() {
               <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] text-white uppercase">
                 {t.aboutPage?.branchesTitle || "THE FIVE CARDINAL BRANCHES"}
               </h2>
-              <p className="font-garamond text-lg text-neutral-400 italic">
+              <p className="font-sans text-base sm:text-lg text-neutral-400 italic">
                 {isHi
                   ? "ज्ञान, अस्तित्व और कर्म का वर्गीकरण: दार्शनिक चिंतन के पांच आधार स्तंभ"
                   : "The systemic architecture through which philosophical reason organizes the universe."}
@@ -1035,7 +1032,7 @@ function AboutPageContent() {
                       &ldquo;{pillar.question}&rdquo;
                     </p>
 
-                    <p className="font-garamond text-base sm:text-lg text-neutral-300 leading-relaxed font-light">
+                    <p className="font-sans text-base sm:text-lg text-neutral-300 leading-[1.8]">
                       {pillar.desc}
                     </p>
 
@@ -1081,7 +1078,7 @@ function AboutPageContent() {
               <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] text-white uppercase">
                 {t.aboutPage?.methodsTitle || "THE DIALECTICAL INSTRUMENTS"}
               </h2>
-              <p className="font-garamond text-lg text-neutral-400 italic">
+              <p className="font-sans text-base sm:text-lg text-neutral-400 italic">
                 {isHi
                   ? "विचार करने की कला: चार ऐतिहासिक पद्धतियां जिन्होंने अंधविश्वास को तर्क में बदला"
                   : "The procedural engines of Western skepticism, verification, and conceptual evolution."}
@@ -1122,7 +1119,7 @@ function AboutPageContent() {
                       </p>
                     </div>
 
-                    <p className="font-garamond text-base sm:text-lg text-neutral-300 leading-relaxed font-light">
+                    <p className="font-sans text-base sm:text-lg text-neutral-300 leading-[1.8]">
                       {inst.definition}
                     </p>
 
@@ -1170,7 +1167,7 @@ function AboutPageContent() {
               <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] text-white uppercase">
                 {t.aboutPage?.axiomsTitle || "FOUNDATIONAL AXIOMS & MAXIMS"}
               </h2>
-              <p className="font-garamond text-lg text-neutral-400 italic">
+              <p className="font-sans text-base sm:text-lg text-neutral-400 italic">
                 {isHi
                   ? "शाश्वत दार्शनिक सूत्र: यूनानी एवं लैटिन भाषा के अमर सिद्धांत जिन्होंने सभ्यता को दिशा दी"
                   : "Canonical Greek & Latin maxims encoding humanity’s most profound breakthroughs."}
@@ -1205,7 +1202,7 @@ function AboutPageContent() {
                   </div>
 
                   <div className="lg:col-span-7 space-y-4 lg:border-l lg:border-neutral-900 lg:pl-8 flex flex-col justify-between h-full">
-                    <p className="font-garamond text-base sm:text-lg text-neutral-300 leading-relaxed font-light">
+                    <p className="font-sans text-base sm:text-lg text-neutral-300 leading-[1.8]">
                       {maxim.context}
                     </p>
 
@@ -1273,7 +1270,7 @@ function AboutPageContent() {
               <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] text-white uppercase">
                 {isHi ? "14 महान विचारकों का संग्रह" : "THE FOURTEEN CANONICAL THINKERS"}
               </h2>
-              <p className="font-garamond text-lg text-neutral-400 italic">
+              <p className="font-sans text-base sm:text-lg text-neutral-400 italic">
                 {isHi
                   ? "प्रत्येक विचारक की विस्तृत जीवनी, मूल अवधारणाएं एवं अध्ययन पाठ्यक्रम पढ़ें"
                   : "Explore the comprehensive monographs, life odysseys, and curated modules in our archive."}
@@ -1352,7 +1349,7 @@ function AboutPageContent() {
               <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] text-white uppercase">
                 {isHi ? "दार्शनिक पारिभाषिक शब्दावली" : "GLOSSARY OF CLASSICAL TERMS"}
               </h2>
-              <p className="font-garamond text-lg text-neutral-400 italic">
+              <p className="font-sans text-base sm:text-lg text-neutral-400 italic">
                 {isHi
                   ? "पश्चिमी दर्शन के मूल यूनानी एवं लैटिन शब्दों की सटीक व्याख्या"
                   : "Critical nomenclature foundational to Western dialectics and metaphysics."}
@@ -1369,7 +1366,7 @@ function AboutPageContent() {
                   <p className="font-mono text-xs text-neutral-400 italic">
                     {item.trans}
                   </p>
-                  <p className="font-garamond text-sm text-neutral-300 leading-relaxed font-light">
+                  <p className="font-sans text-sm text-neutral-300 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -1381,7 +1378,7 @@ function AboutPageContent() {
               <span className="uppercase tracking-widest block font-semibold text-neutral-400">
                 {isHi ? "अकादमिक संदर्भ एवं उद्धरण निर्देश:" : "Scholarly Citation & Archive Provenance:"}
               </span>
-              <p className="font-garamond text-sm text-neutral-400 leading-relaxed">
+              <p className="font-sans text-sm text-neutral-400 leading-relaxed">
                 {isHi
                   ? "यह डिजिटल आर्काइव शास्त्रीय ग्रंथों, अकादमिक शोध एवं ऐतिहासिक मूल पाठों पर आधारित है। सुकरात के संवादों के लिए प्लेटो के आरंभिक संवाद, ज्ञानमीमांसा के लिए देकार्त के 'मेडिटेशन्स' एवं कांट की 'क्रिटिक ऑफ प्योर रीज़न', तथा अस्तित्ववाद के लिए नीत्शे एवं कामू के मूल ग्रंथों का उपयोग किया गया है।"
                   : "Curated in accordance with standard classical reference methodology. Primary sources referenced include the Platonic Dialogues, Aristotle's Organon and Nicomachean Ethics, Descartes' Meditationes de Prima Philosophia, Spinoza's Ethica Ordine Geometrico Demonstrata, Kant's Kritik der reinen Vernunft, and the Nietzschean Gesamtausgabe."}
@@ -1403,7 +1400,7 @@ function AboutPageContent() {
               {t.aboutPage?.ctaTitle || "BEGIN YOUR DIALECTICAL INQUIRY"}
             </h2>
 
-            <p className="font-garamond text-lg sm:text-xl text-neutral-300 leading-relaxed font-light">
+            <p className="font-sans text-base sm:text-lg text-neutral-300 leading-relaxed">
               {t.aboutPage?.ctaBody ||
                 "Examine our curated monographs on 14 legendary thinkers spanning from Antiquity to Modernity."}
             </p>
