@@ -268,18 +268,19 @@ export default function MonasticSoundscape() {
         </aside>
       )}
 
-      {/* Floating Ambient Sound Controller (Bottom Left Corner) */}
+      {/* Floating Ambient Sound Controller (Desktop/tablet bottom-left; mobile uses Navbar menu) */}
       <aside
         aria-label="Ambient Sound Controller"
-        className="fixed bottom-6 left-6 z-40 select-none"
+        className="hidden sm:block fixed bottom-6 left-6 z-40 select-none"
       >
         <div className="relative">
           {/* Main Floating Pill Trigger */}
-          <div className="flex items-center gap-1.5 p-1 bg-black/90 border border-neutral-800/90 backdrop-blur-md shadow-xl hover:border-neutral-600 transition-colors">
+          <div className="flex items-center gap-1 sm:gap-1.5 p-1 rounded-full sm:rounded-none bg-black/90 border border-neutral-800/90 backdrop-blur-md shadow-xl hover:border-neutral-600 transition-colors">
             <button
               type="button"
               onClick={togglePlay}
               title={isPlaying ? "Silence Ambience" : "Play Monastic Soundscape"}
+              aria-label={isPlaying ? "Silence Ambience" : "Play Monastic Soundscape"}
               className={`p-2 transition-colors cursor-pointer flex items-center gap-2 ${
                 isPlaying ? "text-white" : "text-neutral-500 hover:text-neutral-300"
               }`}
@@ -288,7 +289,7 @@ export default function MonasticSoundscape() {
                 <>
                   <Volume2 className="w-3.5 h-3.5 text-white" />
                   {/* Subtle animated equalizer bars */}
-                  <span className="flex items-end gap-0.5 h-3 w-3">
+                  <span className="hidden sm:flex items-end gap-0.5 h-3 w-3">
                     <span className="w-0.5 bg-white animate-[bounce_1s_infinite_100ms] h-full" />
                     <span className="w-0.5 bg-white animate-[bounce_1s_infinite_300ms] h-2/3" />
                     <span className="w-0.5 bg-white animate-[bounce_1s_infinite_200ms] h-4/5" />
@@ -302,7 +303,8 @@ export default function MonasticSoundscape() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="py-1.5 px-2 text-[10px] uppercase font-mono tracking-widest text-neutral-400 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+              aria-label="Open ambient sound settings"
+              className="hidden sm:flex py-1.5 px-2 text-[10px] uppercase font-mono tracking-widest text-neutral-400 hover:text-white transition-colors cursor-pointer items-center gap-1.5"
             >
               <span>{isPlaying ? soundType.toUpperCase() : "AMBIENT"}</span>
               <span className="text-[9px] text-neutral-600">•</span>
@@ -312,7 +314,7 @@ export default function MonasticSoundscape() {
 
           {/* Expanded Settings Popover */}
           {isOpen && (
-            <div className="absolute bottom-12 left-0 w-72 p-4 bg-neutral-950 border border-neutral-800 text-white shadow-2xl space-y-4 animate-fade-in backdrop-blur-xl">
+            <div className="absolute bottom-12 right-0 sm:right-auto sm:left-0 w-72 p-4 bg-neutral-950 border border-neutral-800 text-white shadow-2xl space-y-4 animate-fade-in backdrop-blur-xl">
               <div className="flex items-center justify-between pb-2 border-b border-neutral-900">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-neutral-400" />

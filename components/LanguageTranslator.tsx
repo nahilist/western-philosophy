@@ -12,7 +12,7 @@ export function NavbarLanguageTranslator({ className = "" }: { className?: strin
     <div
       role="group"
       aria-label="Language switcher"
-      className={`inline-flex items-center rounded-full border border-neutral-800 bg-neutral-950 p-0.5 text-xs font-serif-classic transition-all duration-300 hover:border-neutral-600 ${className}`}
+      className={`inline-flex items-center rounded-full ios-glass-pill p-0.5 text-xs font-serif-classic transition-all duration-300 ${className}`}
       title={language === "hi" ? "हिंदी सक्रिय है (Switch to English)" : "Switch to Hindi (हिंदी में बदलें)"}
     >
       <button

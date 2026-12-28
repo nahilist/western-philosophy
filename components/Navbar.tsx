@@ -73,9 +73,7 @@ export default function Navbar({
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 w-full ${
-        scrolled
-          ? "bg-black/95 backdrop-blur-md border-b border-neutral-900/90 py-3.5 shadow-2xl"
-          : "bg-black/75 backdrop-blur-sm py-5"
+        scrolled ? "ios-glass-nav-scrolled py-3.5" : "ios-glass-nav py-4 sm:py-5"
       }`}
     >
       <ScrollGauge />
@@ -94,12 +92,12 @@ export default function Navbar({
         </Link>
 
         {/* Desktop Navigation — Title Case */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 lg:gap-10">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-2 lg:gap-4">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium tracking-[0.06em] text-neutral-300 hover:text-white transition-colors"
+              className="px-3.5 py-1.5 rounded-full text-sm font-medium tracking-[0.04em] text-neutral-300 hover:text-white hover:bg-white/10 transition-all duration-200"
             >
               {item.label}
             </Link>
@@ -113,7 +111,7 @@ export default function Navbar({
             onClick={toggleSound}
             title={audioPlaying ? "Silence Ambience" : "Enable Ambient Resonance"}
             aria-label={audioPlaying ? "Silence Ambience" : "Enable Ambient Resonance"}
-            className="hidden sm:inline-flex p-2 rounded-full border border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-600 transition-colors cursor-pointer"
+            className="hidden sm:inline-flex p-2 rounded-full ios-glass-pill text-neutral-300 hover:text-white transition-all cursor-pointer"
           >
             {audioPlaying ? (
               <Volume2 className="w-3.5 h-3.5 text-neutral-200" />
@@ -131,7 +129,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden p-2 text-neutral-300 hover:text-white focus:outline-none cursor-pointer"
+            className="md:hidden p-2 rounded-full ios-glass-pill text-neutral-200 hover:text-white focus:outline-none cursor-pointer"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -140,11 +138,11 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Mobile Drawer — Title Case, No Duplicate Language Switcher or Sign In */}
+      {/* Mobile Drawer — Frosted iOS Glass */}
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden absolute inset-x-0 top-full bg-black/95 backdrop-blur-xl border-b border-neutral-900 px-6 py-6 flex flex-col gap-4 shadow-2xl"
+          className="md:hidden absolute inset-x-0 top-full ios-glass-drawer px-6 py-6 flex flex-col gap-3"
         >
           {navItems.map((item) => (
             <Link
