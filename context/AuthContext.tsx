@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { loginSchema, signupSchema } from "@/lib/validations/auth";
+import { emailSchema, loginSchema, passwordSchema, signupSchema } from "@/lib/validations/auth";
 
 export interface User {
   id: string;
@@ -17,6 +17,9 @@ interface AuthContextType {
   login: (email: string, pass: string) => Promise<{ success: boolean; error?: string }>;
   signUp: (name: string, email: string, pass: string) => Promise<{ success: boolean; error?: string; needsEmailConfirmation?: boolean }>;
   signInWithOAuth: (provider: "google" | "github", forceDemo?: boolean) => Promise<{ success: boolean; error?: string; providerNotConfigured?: boolean }>;
+  resetPassword: (email: string) => Promise<{ success: boolean; error?: string }>;
+  updatePassword: (password: string) => Promise<{ success: boolean; error?: string }>;
+  resendConfirmation: (email: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => Promise<void>;
   openAuthModal: (pendingCourseId?: string) => void;
   closeAuthModal: () => void;
@@ -266,6 +269,75 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return { success: true };
   };
 
+  const resetPassword = async (email: string): Promise<{ success: boolean; error?: string }> => {
+    const validation = emailSchema.safeParse(email);
+    if (!validation.success) {
+      return { success: false, error: validation.error.issues[0]?.message ?? "Enter a valid email address." };
+    }
+    const { isConfigured, client: supabase } = createClient();
+    if (!isConfigured || !supabase) {
+      return { success: false, error: "Password reset requires Supabase Auth configuration." };
+    }
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(validation.data, {
+        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/account?reset=1")}`,
+      });
+      if (error) return { success: false, error: error.message };
+      return { success: true };
+    } catch (err: unknown) {
+      return {
+        success: false,
+        error: err instanceof Error ? err.message : "Unable to send reset link.",
+      };
+    }
+  };
+
+  const updatePassword = async (password: string): Promise<{ success: boolean; error?: string }> => {
+    const validation = passwordSchema.safeParse(password);
+    if (!validation.success) {
+      return { success: false, error: validation.error.issues[0]?.message ?? "Invalid password." };
+    }
+    const { isConfigured, client: supabase } = createClient();
+    if (!isConfigured || !supabase) {
+      return { success: false, error: "Authentication service is not configured." };
+    }
+    try {
+      const { error } = await supabase.auth.updateUser({ password: validation.data });
+      if (error) return { success: false, error: error.message };
+      return { success: true };
+    } catch (err: unknown) {
+      return {
+        success: false,
+        error: err instanceof Error ? err.message : "Unable to update password.",
+      };
+    }
+  };
+
+  const resendConfirmation = async (email: string): Promise<{ success: boolean; error?: string }> => {
+    const validation = emailSchema.safeParse(email);
+    if (!validation.success) {
+      return { success: false, error: validation.error.issues[0]?.message ?? "Enter a valid email address." };
+    }
+    const { isConfigured, client: supabase } = createClient();
+    if (!isConfigured || !supabase) {
+      return { success: false, error: "Authentication service is not configured." };
+    }
+    try {
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: validation.data,
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+      });
+      if (error) return { success: false, error: error.message };
+      return { success: true };
+    } catch (err: unknown) {
+      return {
+        success: false,
+        error: err instanceof Error ? err.message : "Unable to resend confirmation email.",
+      };
+    }
+  };
+
   const logout = async () => {
     const { isConfigured, client: supabase } = createClient();
     if (isConfigured && supabase) {
@@ -293,6 +365,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         login,
         signUp,
         signInWithOAuth,
+        resetPassword,
+        updatePassword,
+        resendConfirmation,
         logout,
         openAuthModal,
         closeAuthModal,
