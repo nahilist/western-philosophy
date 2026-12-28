@@ -450,6 +450,8 @@ grant all on public.dilemma_votes to service_role;
 drop policy if exists "Public profiles are viewable by everyone" on public.profiles;
 drop policy if exists "Users can insert their own profile" on public.profiles;
 drop policy if exists "Users can update only their own profile" on public.profiles;
+drop policy if exists "Users can view their own profile" on public.profiles;
+drop policy if exists "Users can update their own profile" on public.profiles;
 create policy "Users can view their own profile"
   on public.profiles for select to authenticated using ((select auth.uid()) = id);
 create policy "Users can update their own profile"
