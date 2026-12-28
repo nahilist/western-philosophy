@@ -19,6 +19,8 @@ import {
   Edit3,
   Save,
   RefreshCw,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -42,7 +44,7 @@ import {
 type TabType = "overview" | "progress" | "bookmarks" | "reflections" | "settings";
 
 function AccountContent() {
-  const { user, openAuthModal, logout, isSupabaseConnected } = useAuth();
+  const { user, openAuthModal, logout, updatePassword, isSupabaseConnected } = useAuth();
   const { language } = useLanguage();
   const isHi = language === "hi";
 
@@ -58,6 +60,10 @@ function AccountContent() {
   const [editTradition, setEditTradition] = useState("Rationalism");
   const [savingProfile, setSavingProfile] = useState(false);
   const [saveSuccessMsg, setSaveSuccessMsg] = useState<string | null>(null);
+  const [newPassword, setNewPassword] = useState("");
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [passwordStatus, setPasswordStatus] = useState<{ type: "ok" | "err"; msg: string } | null>(null);
+  const [savingPassword, setSavingPassword] = useState(false);
 
   const loadUserData = async () => {
     setLoading(true);
@@ -86,11 +92,34 @@ function AccountContent() {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
+      if (new URLSearchParams(window.location.search).get("reset") === "1") {
+        setActiveTab("settings");
+      }
       if (user) void loadUserData();
       else setLoading(false);
     }, 0);
     return () => window.clearTimeout(timer);
   }, [user]);
+
+  const handleUpdatePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordStatus(null);
+    setSavingPassword(true);
+    const res = await updatePassword(newPassword);
+    setSavingPassword(false);
+    if (res.success) {
+      setNewPassword("");
+      setPasswordStatus({
+        type: "ok",
+        msg: isHi ? "पासवर्ड अपडेट हो गया।" : "Password updated successfully.",
+      });
+    } else {
+      setPasswordStatus({
+        type: "err",
+        msg: res.error || "Unable to update password.",
+      });
+    }
+  };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -621,6 +650,66 @@ function AccountContent() {
                   <span>{isHi ? "बदलाव सहेजें" : "Save Changes"}</span>
                 </button>
               </form>
+
+              {isSupabaseConnected && (
+                <form
+                  onSubmit={handleUpdatePassword}
+                  className="pt-8 border-t border-neutral-900 space-y-4"
+                >
+                  <h3 className="font-serif-classic text-sm uppercase tracking-[0.2em] text-white">
+                    {isHi ? "पासवर्ड बदलें" : "Update Password"}
+                  </h3>
+                  <div>
+                    <label
+                      htmlFor="account-new-password"
+                      className="block text-xs uppercase font-mono tracking-widest text-neutral-400 mb-2"
+                    >
+                      {isHi ? "नया पासवर्ड (कम से कम 8 अक्षर)" : "New Password (min 8 characters)"}
+                    </label>
+                    <div className="relative flex items-center">
+                      <input
+                        id="account-new-password"
+                        type={showNewPassword ? "text" : "password"}
+                        minLength={8}
+                        maxLength={128}
+                        required
+                        autoComplete="new-password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        placeholder="••••••••"
+                        className="w-full bg-black border border-neutral-800 pl-4 pr-11 py-3 text-sm text-white focus:outline-none focus:border-white transition-colors"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowNewPassword((prev) => !prev)}
+                        aria-label={showNewPassword ? "Hide password" : "Show password"}
+                        className="absolute right-3 p-1 text-neutral-400 hover:text-white cursor-pointer"
+                      >
+                        {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
+                  </div>
+                  {passwordStatus && (
+                    <p
+                      role="alert"
+                      className={`text-xs ${
+                        passwordStatus.type === "ok" ? "text-emerald-400" : "text-red-400"
+                      }`}
+                    >
+                      {passwordStatus.msg}
+                    </p>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={savingPassword}
+                    className="px-6 py-3 border border-neutral-700 hover:border-white text-xs uppercase tracking-[0.2em] font-semibold text-white transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    {savingPassword
+                      ? isHi ? "सहेजा जा रहा है..." : "Updating..."
+                      : isHi ? "पासवर्ड अपडेट करें" : "Update Password"}
+                  </button>
+                </form>
+              )}
             </div>
           )}
         </div>
