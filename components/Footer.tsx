@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { joinWaitlist } from "@/lib/supabase/queries";
 
 interface FooterProps {
   onOpenAbout?: () => void;
@@ -9,16 +10,24 @@ interface FooterProps {
 
 export default function Footer({ onOpenAbout }: FooterProps) {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitted">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "submitted" | "error">("idle");
+  const [feedback, setFeedback] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-    setStatus("submitted");
-    setTimeout(() => {
-      setStatus("idle");
+    if (!email || status === "loading") return;
+    setStatus("loading");
+    setFeedback(null);
+
+    const res = await joinWaitlist(email, "footer_newsletter");
+    if (res.success) {
+      setStatus("submitted");
       setEmail("");
-    }, 3000);
+      setTimeout(() => setStatus("idle"), 4000);
+    } else {
+      setStatus("error");
+      setFeedback(res.error ?? "Unable to subscribe right now.");
+    }
   };
 
   return (
@@ -142,14 +151,20 @@ export default function Footer({ onOpenAbout }: FooterProps) {
               />
               <button
                 type="submit"
-                className="rounded-full bg-black/90 border border-neutral-700 px-6 py-2 text-xs font-serif-classic tracking-[0.16em] uppercase font-semibold text-white hover:bg-white hover:text-black transition-all cursor-pointer flex-shrink-0"
+                disabled={status === "loading"}
+                className="rounded-full bg-black/90 border border-neutral-700 px-6 py-2 text-xs font-serif-classic tracking-[0.16em] uppercase font-semibold text-white hover:bg-white hover:text-black transition-all cursor-pointer flex-shrink-0 disabled:opacity-50"
               >
-                {status === "submitted" ? "DONE" : "SUBMIT"}
+                {status === "submitted" ? "DONE" : status === "loading" ? "..." : "SUBMIT"}
               </button>
             </div>
             {status === "submitted" && (
               <p className="text-xs text-neutral-200 mt-2 pl-2 font-garamond">
                 Thank you for subscribing to the weekly dialectic.
+              </p>
+            )}
+            {status === "error" && feedback && (
+              <p className="text-xs text-red-400 mt-2 pl-2 font-garamond">
+                {feedback}
               </p>
             )}
           </form>

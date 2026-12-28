@@ -61,9 +61,10 @@ export async function PATCH(request: Request) {
       .update({ ...validation.data, updated_at: new Date().toISOString() })
       .eq("id", auth.user.id)
       .select("id, email, full_name, avatar_url, favorite_tradition, created_at, updated_at")
-      .single();
+      .maybeSingle();
 
     if (error) return jsonError("Unable to update profile.", "DATABASE_ERROR", 500);
+    if (!data) return jsonError("Profile not found.", "NOT_FOUND", 404);
     return jsonSuccess(data);
   } catch (error) {
     if (error instanceof RequestBodyError) return requestBodyErrorResponse(error);

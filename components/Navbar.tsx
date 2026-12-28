@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, Volume2, VolumeX, Sun, Moon } from "lucide-react";
+import { Menu, X, Volume2, VolumeX, Sun, Moon, User } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { NavbarLanguageTranslator } from "@/components/LanguageTranslator";
@@ -24,6 +25,7 @@ export default function Navbar({
   void _onOpenDailyWisdom;
   void _onOpenDilemma;
 
+  const { user, openAuthModal } = useAuth();
   const { t, language } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const isHi = language === "hi";
@@ -102,6 +104,28 @@ export default function Navbar({
               {item.label}
             </Link>
           ))}
+          {user ? (
+            <Link
+              href="/account"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5 text-sm text-neutral-200 hover:text-white py-2 border-t border-neutral-900/70"
+            >
+              <User className="w-4 h-4 text-neutral-300" />
+              <span>{isHi ? "मेरा खाता" : "Account"}</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openAuthModal();
+              }}
+              className="flex items-center gap-2.5 text-sm text-neutral-200 hover:text-white py-2 border-t border-neutral-900/70 cursor-pointer"
+            >
+              <User className="w-4 h-4 text-neutral-300" />
+              <span>{isHi ? "अकादमी में प्रवेश करें" : "Sign In"}</span>
+            </button>
+          )}
         </nav>
 
         {/* Right Controls: Theme Toggle + Language Switcher + Ambience + Mobile Drawer Trigger */}
@@ -125,6 +149,25 @@ export default function Navbar({
 
           {/* Single EN | हिंदी Switcher shared across Desktop & Mobile */}
           <NavbarLanguageTranslator />
+
+          {user ? (
+            <Link
+              href="/account"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full ios-glass-pill text-xs font-medium tracking-wider text-neutral-200 hover:text-white transition-all"
+            >
+              <User className="w-3.5 h-3.5" />
+              <span>{isHi ? "खाता" : "Account"}</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => openAuthModal()}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full ios-glass-pill text-xs font-medium tracking-wider text-neutral-200 hover:text-white transition-all cursor-pointer"
+            >
+              <User className="w-3.5 h-3.5" />
+              <span>{isHi ? "प्रवेश" : "Sign In"}</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -196,6 +239,28 @@ export default function Navbar({
                 : "Play Ambient Sound"}
             </span>
           </button>
+          {user ? (
+            <Link
+              href="/account"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5 text-sm text-neutral-200 hover:text-white py-2 border-t border-neutral-900/70"
+            >
+              <User className="w-4 h-4 text-neutral-300" />
+              <span>{isHi ? "मेरा खाता" : "Account"}</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openAuthModal();
+              }}
+              className="flex items-center gap-2.5 text-sm text-neutral-200 hover:text-white py-2 border-t border-neutral-900/70 cursor-pointer"
+            >
+              <User className="w-4 h-4 text-neutral-300" />
+              <span>{isHi ? "अकादमी में प्रवेश करें" : "Sign In"}</span>
+            </button>
+          )}
         </nav>
       )}
     </header>

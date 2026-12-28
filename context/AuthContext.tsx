@@ -15,7 +15,7 @@ interface AuthContextType {
   isAuthModalOpen: boolean;
   pendingCourseId: string | null;
   login: (email: string, pass: string) => Promise<{ success: boolean; error?: string }>;
-  signUp: (name: string, email: string, pass: string) => Promise<{ success: boolean; error?: string }>;
+  signUp: (name: string, email: string, pass: string) => Promise<{ success: boolean; error?: string; needsEmailConfirmation?: boolean }>;
   signInWithOAuth: (provider: "google" | "github", forceDemo?: boolean) => Promise<{ success: boolean; error?: string; providerNotConfigured?: boolean }>;
   logout: () => Promise<void>;
   openAuthModal: (pendingCourseId?: string) => void;
@@ -142,7 +142,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return { success: true };
   };
 
-  const signUp = async (name: string, email: string, pass: string): Promise<{ success: boolean; error?: string }> => {
+  const signUp = async (
+    name: string,
+    email: string,
+    pass: string
+  ): Promise<{ success: boolean; error?: string; needsEmailConfirmation?: boolean }> => {
     const validation = signupSchema.safeParse({ full_name: name, email, password: pass });
     if (!validation.success) {
       return { success: false, error: validation.error.issues[0]?.message ?? "Invalid registration." };
@@ -155,6 +159,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           email: validation.data.email,
           password: validation.data.password,
           options: {
+            emailRedirectTo: `${window.location.origin}/auth/callback`,
             data: {
               full_name: validation.data.full_name,
             },
@@ -165,15 +170,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           return { success: false, error: error.message };
         }
 
-        if (data.user) {
+        if (data.session?.user) {
           setUser({
-            id: data.user.id,
+            id: data.session.user.id,
             name: validation.data.full_name,
-            email: data.user.email || "",
+            email: data.session.user.email || "",
           });
+          setIsAuthModalOpen(false);
+          return { success: true };
         }
-        setIsAuthModalOpen(false);
-        return { success: true };
+
+        return { success: true, needsEmailConfirmation: true };
       } catch (networkErr: unknown) {
         return {
           success: false,
