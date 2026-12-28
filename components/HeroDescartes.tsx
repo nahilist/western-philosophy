@@ -12,7 +12,7 @@ export default function HeroDescartes() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-32 pb-20 px-6 sm:px-12 lg:px-20 xl:px-28 2xl:px-36 bg-black overflow-hidden border-b border-neutral-900"
+      className="relative min-h-screen flex items-center justify-center pt-24 pb-24 sm:pt-32 sm:pb-24 px-6 sm:px-12 lg:px-20 xl:px-28 2xl:px-36 bg-black overflow-hidden border-b border-neutral-900"
     >
       {/* Precision Hairline Background Grid (Architectural blueprint aesthetic) */}
       <div 
@@ -20,7 +20,7 @@ export default function HeroDescartes() {
         className="absolute inset-0 pointer-events-none opacity-20 [background-image:linear-gradient(to_right,var(--hero-grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--hero-grid-line)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,#000_70%,transparent_100%)]"
       />
 
-      <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 xl:gap-28 items-center relative z-10">
+      <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-12 lg:gap-20 xl:gap-28 items-center relative z-10">
         {/* Left Side: Museum Archival Plate */}
         <div className="lg:col-span-5 flex justify-center lg:justify-start">
           <Link
@@ -34,10 +34,10 @@ export default function HeroDescartes() {
             <span className="absolute -bottom-3 -right-3 font-mono text-neutral-400 text-xs select-none pointer-events-none">+</span>
 
             {/* Crisp 1px White Architectural Offset Frame */}
-            <div className="absolute -top-4 -left-4 sm:-top-6 sm:-left-6 w-64 sm:w-80 lg:w-88 h-80 sm:h-100 lg:h-112 border border-white/40 z-0 transition-transform duration-700 ease-out group-hover:-translate-x-2 group-hover:-translate-y-2 pointer-events-none" />
+            <div className="absolute -top-3 -left-3 sm:-top-6 sm:-left-6 w-52 sm:w-80 lg:w-88 h-60 sm:h-100 lg:h-112 border border-white/40 z-0 transition-transform duration-700 ease-out group-hover:-translate-x-2 group-hover:-translate-y-2 pointer-events-none" />
 
             {/* Archival Portrait Frame */}
-            <div className="relative z-10 w-64 sm:w-80 lg:w-88 h-80 sm:h-100 lg:h-112 overflow-hidden bg-neutral-950 border border-neutral-800 theme-elevation">
+            <div className="relative z-10 w-52 sm:w-80 lg:w-88 h-60 sm:h-100 lg:h-112 overflow-hidden bg-neutral-950 border border-neutral-800 theme-elevation">
               <Image
                 src="/images/descartes.webp"
                 alt="René Descartes by Frans Hals"
@@ -47,7 +47,7 @@ export default function HeroDescartes() {
               />
 
               {/* Minimal Archival Plate Inscription at bottom of frame */}
-              <div className="theme-preserve-dark absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black via-black/80 to-transparent flex items-end justify-between text-[10px] font-mono text-neutral-300 tracking-widest uppercase">
+              <div className="theme-preserve-dark absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black via-black/80 to-transparent flex items-end justify-between gap-2 text-[9px] sm:text-[10px] font-mono text-neutral-300 tracking-widest uppercase whitespace-nowrap">
                 <span>[ARCHIVE • 01]</span>
                 <span>PARIS 1637</span>
               </div>
@@ -61,7 +61,7 @@ export default function HeroDescartes() {
         </div>
 
         {/* Right Side: Thought-Provoking Hook + Plain-Language Relevance */}
-        <div className="lg:col-span-7 flex flex-col justify-center text-center lg:text-left space-y-6">
+        <div className="lg:col-span-7 flex flex-col justify-center text-center lg:text-left space-y-4 sm:space-y-6">
           <div className="space-y-4">
             {/* Beginner-Friendly Classification Badge */}
             <div className="flex items-center justify-center lg:justify-start gap-3">

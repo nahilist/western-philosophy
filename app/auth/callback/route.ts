@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { getSupabasePublicConfig } from "@/lib/supabase/config";
 
 function getSafeRedirectOrigin(requestOrigin: string) {
   if (process.env.NODE_ENV !== "production") return requestOrigin;
@@ -25,10 +26,9 @@ export async function GET(request: Request) {
       : "/";
 
   if (code) {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+    const { url: supabaseUrl, key: supabaseAnonKey, isConfigured } = getSupabasePublicConfig();
 
-    if (supabaseUrl && supabaseAnonKey) {
+    if (isConfigured) {
       const safeOrigin = getSafeRedirectOrigin(origin);
       const redirectUrl = `${safeOrigin}${next}`;
 
