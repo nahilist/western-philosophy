@@ -1,7 +1,16 @@
 {
   "name": "western-philo",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "description": "Interactive Western philosophy platform built with Next.js 16, Supabase (PostgreSQL + FORCE RLS), and Cloudflare Workers.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nahilist/western-philosophy.git"
+  },
+  "homepage": "https://github.com/nahilist/western-philosophy#readme",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
