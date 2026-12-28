@@ -63,9 +63,9 @@ jobs:
       - name: 📦 Install Project Dependencies
         run: npm ci
 
-      # Step 5: TypeScript type check to verify type safety and catch compiler errors
-      - name: 🔍 Run TypeScript Type Check
-        run: npx tsc --noEmit
+      # Step 5: TypeScript type check, ESLint, and SEO audit
+      - name: 🔍 Run Check Suite (Typecheck, Lint & SEO Audit)
+        run: npm run check
 
       # Step 6: Next.js production build and static site generation for all pages
       - name: 🏗️ Compile & Build Next.js Application
