@@ -662,9 +662,11 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
               <span className="text-xs uppercase tracking-[0.22em] text-neutral-400 font-mono block font-semibold">
                 Historical Life &amp; Context
               </span>
-              <p className="text-neutral-300 leading-[1.8]">
-                {course.biography}
-              </p>
+              <div className="space-y-4 text-neutral-300 leading-[1.8]">
+                {course.biography.split("\n\n").map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
             </div>
           </div>
         </div>

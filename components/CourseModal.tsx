@@ -149,9 +149,11 @@ export default function CourseModal({
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>Life &amp; Historical Context</span>
               </h4>
-              <p className="font-sans text-base text-neutral-300 leading-relaxed">
-                {course.biography}
-              </p>
+              <div className="space-y-3 font-sans text-base text-neutral-300 leading-relaxed">
+                {course.biography.split("\n\n").map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
             </div>
           </div>
         )}
