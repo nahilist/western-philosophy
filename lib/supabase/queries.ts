@@ -43,15 +43,6 @@ async function apiRequest<T>(url: string, init?: RequestInit): Promise<ApiResult
   }
 }
 
-function canUseDevelopmentFallback() {
-  if (process.env.NODE_ENV === "production" || typeof window === "undefined") return false;
-  try {
-    return Boolean(localStorage.getItem("philosophy_user"));
-  } catch {
-    return false;
-  }
-}
-
 export interface UserProfileData {
   id: string;
   email: string;
@@ -91,20 +82,10 @@ export async function getCourseProgress(courseId: string) {
     return { error: "Invalid course identifier format", data: null };
   }
 
-  const result = await apiRequest<Record<string, unknown>>(
+  const result = await apiRequest<CourseProgressData | null>(
     `/api/account/progress?courseId=${encodeURIComponent(safeCourseId)}`
   );
-  if (!result.error) return { data: result.data, error: null };
-
-  if (canUseDevelopmentFallback()) {
-    try {
-      const raw = localStorage.getItem(`wp_progress_${safeCourseId}`);
-      return { data: raw ? JSON.parse(raw) : null, error: null };
-    } catch {
-      return { data: null, error: null };
-    }
-  }
-  return { data: null, error: result.error };
+  return { data: result.data, error: result.error };
 }
 
 export async function saveCourseProgress(
@@ -126,20 +107,7 @@ export async function saveCourseProgress(
     method: "PUT",
     body: JSON.stringify(payload),
   });
-  if (!result.error) return { success: true, error: null };
-
-  if (canUseDevelopmentFallback()) {
-    try {
-      localStorage.setItem(
-        `wp_progress_${safeCourseId}`,
-        JSON.stringify({ ...payload, last_read_at: new Date().toISOString() })
-      );
-      return { success: true, error: null };
-    } catch {
-      return { success: false, error: "Storage failure" };
-    }
-  }
-  return { success: false, error: result.error };
+  return result.error ? { success: false, error: result.error } : { success: true, error: null };
 }
 
 export async function toggleBookmark(courseId: string, quoteText = "", workTitle = "") {
@@ -156,30 +124,9 @@ export async function toggleBookmark(courseId: string, quoteText = "", workTitle
       work_title: workTitle.slice(0, 200).trim(),
     }),
   });
-  if (result.data) return { bookmarked: result.data.bookmarked, error: null };
-
-  if (canUseDevelopmentFallback()) {
-    const key = `wp_bookmark_${safeCourseId}`;
-    try {
-      const bookmarked = !localStorage.getItem(key);
-      if (bookmarked) {
-        localStorage.setItem(
-          key,
-          JSON.stringify({
-            course_id: safeCourseId,
-            quote_text: quoteText.slice(0, 1000).trim(),
-            work_title: workTitle.slice(0, 200).trim(),
-          })
-        );
-      } else {
-        localStorage.removeItem(key);
-      }
-      return { bookmarked, error: null };
-    } catch {
-      return { bookmarked: false, error: "Storage failure" };
-    }
-  }
-  return { bookmarked: false, error: result.error };
+  return result.data
+    ? { bookmarked: result.data.bookmarked, error: null }
+    : { bookmarked: false, error: result.error };
 }
 
 export async function saveReflection(
@@ -202,26 +149,7 @@ export async function saveReflection(
       is_private: Boolean(isPrivate),
     }),
   });
-  if (!result.error) return { success: true, error: null };
-
-  if (canUseDevelopmentFallback()) {
-    try {
-      const key = `wp_reflections_${safeCourseId}`;
-      const list = JSON.parse(localStorage.getItem(key) || "[]") as Array<Record<string, unknown>>;
-      list.unshift({
-        id: `demo-${Date.now()}`,
-        course_id: safeCourseId,
-        reflection_text: trimmedText,
-        is_private: isPrivate,
-        created_at: new Date().toISOString(),
-      });
-      localStorage.setItem(key, JSON.stringify(list.slice(0, 50)));
-      return { success: true, error: null };
-    } catch {
-      return { success: false, error: "Storage failure" };
-    }
-  }
-  return { success: false, error: result.error };
+  return result.error ? { success: false, error: result.error } : { success: true, error: null };
 }
 
 export async function joinWaitlist(email: string, source = "website_hero", honeypot = "") {
@@ -244,31 +172,7 @@ export async function getUserFullProfile(): Promise<{
   error: string | null;
 }> {
   const result = await apiRequest<UserProfileData>("/api/account/profile");
-  if (result.data) return { data: result.data, error: null };
-
-  if (canUseDevelopmentFallback()) {
-    try {
-      const localUser = JSON.parse(localStorage.getItem("philosophy_user") || "null") as {
-        id?: string;
-        email?: string;
-        name?: string;
-      } | null;
-      if (!localUser) return { data: null, error: "Not logged in" };
-      return {
-        data: {
-          id: localUser.id ?? "demo-id",
-          email: localUser.email ?? "scholar@philosophy.org",
-          full_name: localUser.name ?? "Dialectical Scholar",
-          favorite_tradition: localStorage.getItem("wp_user_tradition") ?? "Rationalism",
-          created_at: new Date().toISOString(),
-        },
-        error: null,
-      };
-    } catch {
-      return { data: null, error: "Storage failure" };
-    }
-  }
-  return { data: null, error: result.error };
+  return { data: result.data, error: result.error };
 }
 
 export async function updateUserProfile(updates: {
@@ -285,113 +189,30 @@ export async function updateUserProfile(updates: {
     method: "PATCH",
     body: JSON.stringify(payload),
   });
-  if (!result.error) return { success: true, error: null };
-
-  if (canUseDevelopmentFallback()) {
-    try {
-      const localUser = JSON.parse(localStorage.getItem("philosophy_user") || "{}") as {
-        name?: string;
-      };
-      if (payload.full_name) localUser.name = payload.full_name;
-      localStorage.setItem("philosophy_user", JSON.stringify(localUser));
-      if (payload.favorite_tradition) {
-        localStorage.setItem("wp_user_tradition", payload.favorite_tradition);
-      }
-      return { success: true, error: null };
-    } catch {
-      return { success: false, error: "Storage failure" };
-    }
-  }
-  return { success: false, error: result.error };
+  return result.error ? { success: false, error: result.error } : { success: true, error: null };
 }
 
 export async function getAllUserProgress() {
   const result = await apiRequest<CourseProgressData[]>("/api/account/progress");
-  if (result.data) return { data: result.data, error: null };
-
-  if (canUseDevelopmentFallback()) {
-    const data: CourseProgressData[] = [];
-    try {
-      for (let index = 0; index < localStorage.length; index++) {
-        const key = localStorage.key(index);
-        if (key?.startsWith("wp_progress_")) {
-          data.push(JSON.parse(localStorage.getItem(key) || "{}") as CourseProgressData);
-        }
-      }
-    } catch {
-      return { data: [], error: "Storage failure" };
-    }
-    return { data, error: null };
-  }
-  return { data: [], error: result.error };
+  return { data: result.data ?? [], error: result.error };
 }
 
 export async function getAllUserBookmarks() {
   const result = await apiRequest<BookmarkData[]>("/api/account/bookmarks");
-  if (result.data) return { data: result.data, error: null };
-
-  if (canUseDevelopmentFallback()) {
-    const data: BookmarkData[] = [];
-    try {
-      for (let index = 0; index < localStorage.length; index++) {
-        const key = localStorage.key(index);
-        if (key?.startsWith("wp_bookmark_")) {
-          const item = JSON.parse(localStorage.getItem(key) || "{}") as Omit<BookmarkData, "id" | "created_at">;
-          data.push({ id: key, ...item, created_at: new Date().toISOString() });
-        }
-      }
-    } catch {
-      return { data: [], error: "Storage failure" };
-    }
-    return { data, error: null };
-  }
-  return { data: [], error: result.error };
+  return { data: result.data ?? [], error: result.error };
 }
 
 export async function getAllUserReflections() {
   const result = await apiRequest<ReflectionData[]>("/api/account/reflections");
-  if (result.data) return { data: result.data, error: null };
-
-  if (canUseDevelopmentFallback()) {
-    const data: ReflectionData[] = [];
-    try {
-      for (let index = 0; index < localStorage.length; index++) {
-        const key = localStorage.key(index);
-        if (key?.startsWith("wp_reflections_")) {
-          const list = JSON.parse(localStorage.getItem(key) || "[]") as ReflectionData[];
-          data.push(...list);
-        }
-      }
-      data.sort(
-        (a, b) =>
-          new Date(String(b.created_at)).getTime() - new Date(String(a.created_at)).getTime()
-      );
-    } catch {
-      return { data: [], error: "Storage failure" };
-    }
-    return { data, error: null };
-  }
-  return { data: [], error: result.error };
+  return { data: result.data ?? [], error: result.error };
 }
 
-export async function deleteUserReflection(reflectionId: string, courseId?: string) {
+export async function deleteUserReflection(reflectionId: string) {
   const result = await apiRequest("/api/account/reflections", {
     method: "DELETE",
     body: JSON.stringify({ reflection_id: reflectionId }),
   });
-  if (!result.error) return { success: true, error: null };
-
-  if (canUseDevelopmentFallback() && courseId) {
-    try {
-      const key = `wp_reflections_${courseId}`;
-      const list = JSON.parse(localStorage.getItem(key) || "[]") as Array<{ id?: string }>;
-      localStorage.setItem(key, JSON.stringify(list.filter((item) => item.id !== reflectionId)));
-      return { success: true, error: null };
-    } catch {
-      return { success: false, error: "Storage failure" };
-    }
-  }
-  return { success: false, error: result.error };
+  return result.error ? { success: false, error: result.error } : { success: true, error: null };
 }
 
 export async function submitContactInquiry(inquiry: {
@@ -433,4 +254,3 @@ export async function castDilemmaVote(dilemmaId: string, selectedChoice: string)
     ? { success: true, data: result.data, error: null }
     : { success: false, data: null, error: result.error ?? "Failed to record vote." };
 }
-
