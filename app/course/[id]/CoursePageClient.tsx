@@ -35,11 +35,13 @@ import { useLanguage } from "@/context/LanguageContext";
 import { PhilosopherCourse, PHILOSOPHER_COURSES } from "@/data/philosophers";
 import { PHILOSOPHER_REFERENCES } from "@/lib/seo/references";
 import { cleanPhilosopherName } from "@/lib/seo/site";
-import { 
-  getCourseProgress, 
-  saveCourseProgress, 
-  toggleBookmark, 
-  saveReflection 
+import {
+  getAllUserBookmarks,
+  getAllUserReflections,
+  getCourseProgress,
+  saveCourseProgress,
+  toggleBookmark,
+  saveReflection,
 } from "@/lib/supabase/queries";
 
 function CoursePageContent({ course }: { course: PhilosopherCourse }) {
@@ -104,49 +106,47 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
     { id: "reflections", num: "07", label: "Codex" },
   ];
 
-  // Load progress & reflections on mount or user change
+  // Load progress, bookmarks & reflections on mount or user change
   useEffect(() => {
     let isMounted = true;
 
     async function loadData() {
-      // 1. Fetch user progress
-      const progressRes = await getCourseProgress(course.id);
-      if (isMounted && progressRes.data) {
+      if (!user) {
+        if (isMounted) {
+          setCompletedLessons([]);
+          setProgressPercent(0);
+          setIsBookmarked(false);
+          setSavedReflections([]);
+        }
+        return;
+      }
+
+      const [progressRes, bookmarksRes, reflectionsRes] = await Promise.all([
+        getCourseProgress(course.id),
+        getAllUserBookmarks(),
+        getAllUserReflections(),
+      ]);
+
+      if (!isMounted) return;
+
+      if (progressRes.data) {
         setCompletedLessons(progressRes.data.completed_modules || []);
         setProgressPercent(progressRes.data.progress_percent || 0);
       }
-
-      // 2. Check local bookmark status
-      try {
-        const savedBookmark = localStorage.getItem(`wp_bookmark_${course.id}`);
-        if (isMounted && savedBookmark) {
-          setIsBookmarked(true);
-        }
-      } catch {
-        // ignore
+      if (bookmarksRes.data) {
+        setIsBookmarked(bookmarksRes.data.some((b) => b.course_id === course.id));
       }
-
-      // 3. Check local reflections
-      try {
-        const savedRefls = localStorage.getItem(`wp_reflections_${course.id}`);
-        if (isMounted && savedRefls) {
-          const parsed = JSON.parse(savedRefls) as Array<{
-            id?: string;
-            reflection_text?: string;
-            created_at?: string;
-            is_private?: boolean;
-          }>;
-          setSavedReflections(
-            parsed.map((r, index) => ({
-              id: r.id || `local-${course.id}-${index}`,
-              text: r.reflection_text ?? "",
-              date: r.created_at ? new Date(r.created_at).toLocaleDateString() : "Saved locally",
-              isPrivate: r.is_private ?? true,
+      if (reflectionsRes.data) {
+        setSavedReflections(
+          reflectionsRes.data
+            .filter((r) => r.course_id === course.id)
+            .map((r) => ({
+              id: r.id,
+              text: r.reflection_text,
+              date: r.created_at ? new Date(r.created_at).toLocaleDateString() : "",
+              isPrivate: r.is_private,
             }))
-          );
-        }
-      } catch {
-        // ignore
+        );
       }
     }
 
@@ -162,7 +162,7 @@ function CoursePageContent({ course }: { course: PhilosopherCourse }) {
       return;
     }
     const res = await toggleBookmark(course.id, pData.quote, course.title);
-    setIsBookmarked(res.bookmarked);
+    if (!res.error) setIsBookmarked(res.bookmarked);
   };
 
   const handleToggleLesson = async (lessonName: string) => {

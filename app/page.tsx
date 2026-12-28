@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroDescartes from "@/components/HeroDescartes";
 import SocratesSection from "@/components/SocratesSection";
@@ -14,13 +14,29 @@ import DailyWisdomModal from "@/components/DailyWisdomModal";
 import AboutModal from "@/components/AboutModal";
 import AuthModal from "@/components/AuthModal";
 import DilemmaModal from "@/components/DilemmaModal";
-import { AuthProvider } from "@/context/AuthContext";
+import { AuthProvider, useAuth } from "@/context/AuthContext";
 
 function PhilosophyPlatform() {
+  const { openAuthModal } = useAuth();
   const [joinModalOpen, setJoinModalOpen] = useState(false);
   const [dailyWisdomOpen, setDailyWisdomOpen] = useState(false);
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [dilemmaModalOpen, setDilemmaModalOpen] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("auth") === "required") {
+      openAuthModal();
+      params.delete("auth");
+      const nextSearch = params.toString();
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}${window.location.hash}`
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <main className="min-h-screen bg-black text-white selection:bg-white selection:text-black">

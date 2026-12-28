@@ -26,10 +26,13 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [infoMsg, setInfoMsg] = useState<string | null>(null);
   const [unconfiguredProvider, setUnconfiguredProvider] = useState<"google" | "github" | null>(null);
   const [loading, setLoading] = useState(false);
 
   if (!isAuthModalOpen) return null;
+
+  const showDemoControls = !isSupabaseConnected && process.env.NODE_ENV !== "production";
 
   const handleComplete = () => {
     if (pendingCourseId) {
@@ -41,6 +44,7 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    setInfoMsg(null);
     setUnconfiguredProvider(null);
     setLoading(true);
 
@@ -57,6 +61,10 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
           setErrorMsg(res.error || "Sign up failed. Please check details.");
           return;
         }
+        if (res.needsEmailConfirmation) {
+          setInfoMsg("Account created. Check your email to confirm your address before signing in.");
+          return;
+        }
       }
       handleComplete();
     } catch {
@@ -68,6 +76,7 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
 
   const handleOAuth = async (provider: "google" | "github") => {
     setErrorMsg(null);
+    setInfoMsg(null);
     setUnconfiguredProvider(null);
     setLoading(true);
     try {
@@ -91,9 +100,14 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
 
   const handleDemoLogin = async () => {
     setErrorMsg(null);
+    setInfoMsg(null);
     setLoading(true);
     try {
-      await login("scholar@philosophy-phi.org", "demo12345");
+      const res = await login("scholar@philosophy-phi.org", "demo12345");
+      if (!res.success) {
+        setErrorMsg(res.error || "Demo login failed.");
+        return;
+      }
       handleComplete();
     } finally {
       setLoading(false);
@@ -143,6 +157,14 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
           </p>
         </div>
 
+        {/* Info Alert (e.g. email confirmation pending) */}
+        {infoMsg && (
+          <div className="mb-5 p-4 border border-emerald-800/80 bg-emerald-950/60 text-emerald-200 text-xs flex items-start gap-2.5">
+            <ShieldCheck className="w-4 h-4 flex-shrink-0 text-emerald-400 mt-0.5" />
+            <span className="leading-relaxed font-medium">{infoMsg}</span>
+          </div>
+        )}
+
         {/* Error Alert if any */}
         {errorMsg && (
           <div className="mb-5 p-4 border border-red-900/80 bg-red-950/60 text-red-200 text-xs space-y-3">
@@ -151,14 +173,18 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
               <span className="leading-relaxed font-medium">{errorMsg}</span>
             </div>
 
-            {unconfiguredProvider && (
+            {unconfiguredProvider && showDemoControls && (
               <div className="pt-2 border-t border-red-900/60 space-y-2">
                 <button
                   type="button"
                   onClick={async () => {
                     setLoading(true);
                     try {
-                      await signInWithOAuth(unconfiguredProvider, true);
+                      const res = await signInWithOAuth(unconfiguredProvider, true);
+                      if (!res.success) {
+                        setErrorMsg(res.error || "Demo login failed.");
+                        return;
+                      }
                       handleComplete();
                     } finally {
                       setLoading(false);
@@ -184,6 +210,7 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
             onClick={() => {
               setTab("login");
               setErrorMsg(null);
+              setInfoMsg(null);
             }}
             className={`flex-1 pb-3 text-xs uppercase tracking-[0.2em] font-serif-classic font-semibold transition-colors cursor-pointer text-center ${
               tab === "login"
@@ -198,6 +225,7 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
             onClick={() => {
               setTab("signup");
               setErrorMsg(null);
+              setInfoMsg(null);
             }}
             className={`flex-1 pb-3 text-xs uppercase tracking-[0.2em] font-serif-classic font-semibold transition-colors cursor-pointer text-center ${
               tab === "signup"
@@ -256,7 +284,7 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
               <input
                 type="password"
                 required
-                minLength={6}
+                minLength={8}
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -325,17 +353,19 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
             </button>
           </div>
 
-          {/* Instant Demo Access Button */}
-          <div className="text-center">
-            <button
-              type="button"
-              onClick={handleDemoLogin}
-              className="flex items-center justify-center gap-2 mx-auto text-xs uppercase tracking-[0.15em] text-neutral-300 hover:text-white font-medium transition-colors cursor-pointer py-1"
-            >
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              <span>Instant Demo Access (One Click)</span>
-            </button>
-          </div>
+          {/* Instant Demo Access Button (Dev without Supabase only) */}
+          {showDemoControls && (
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={handleDemoLogin}
+                className="flex items-center justify-center gap-2 mx-auto text-xs uppercase tracking-[0.15em] text-neutral-300 hover:text-white font-medium transition-colors cursor-pointer py-1"
+              >
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <span>Instant Demo Access (One Click)</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
