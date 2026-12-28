@@ -232,7 +232,7 @@ export default function DilemmaModal({
   if (!isOpen) return null;
 
   const getPercentageForChoice = (choiceId: string): number => {
-    if (!stats || !stats.stats || stats.stats.length === 0) return 50;
+    if (!stats || !stats.stats || stats.stats.length === 0) return 0;
     const item = stats.stats.find((s) => s.choice === choiceId);
     return item ? item.percentage : 0;
   };

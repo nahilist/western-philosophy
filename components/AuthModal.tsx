@@ -13,7 +13,6 @@ import {
   EyeOff,
   CheckCircle2,
   AlertCircle,
-  ShieldCheck,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import {
@@ -43,7 +42,6 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
     resetPassword,
     resendConfirmation,
     pendingCourseId,
-    isSupabaseConnected,
   } = useAuth();
 
   const [view, setView] = useState<AuthView>("login");
@@ -55,10 +53,7 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
   const [formError, setFormError] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
   const [pendingConfirmEmail, setPendingConfirmEmail] = useState<string | null>(null);
-  const [unconfiguredProvider, setUnconfiguredProvider] = useState<"google" | "github" | null>(null);
   const [loading, setLoading] = useState(false);
-
-  const showDemoControls = !isSupabaseConnected && process.env.NODE_ENV !== "production";
 
   useEffect(() => {
     if (!isAuthModalOpen) return;
@@ -75,7 +70,6 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
     setFieldErrors({});
     setFormError(null);
     setInfoMsg(null);
-    setUnconfiguredProvider(null);
   };
 
   const switchView = (nextView: AuthView) => {
@@ -121,7 +115,8 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
     e.preventDefault();
     setFormError(null);
     setInfoMsg(null);
-    setUnconfiguredProvider(null);
+    setLoading(true);
+    setLoading(false);
 
     if (view === "forgot") {
       const parsed = resetPasswordEmailSchema.safeParse({ email });
@@ -214,12 +209,7 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
     try {
       const res = await signInWithOAuth(provider);
       if (!res.success) {
-        if (res.providerNotConfigured) {
-          setUnconfiguredProvider(provider);
-        }
         setFormError(res.error || `Failed to continue with ${provider}.`);
-      } else if (!isSupabaseConnected) {
-        handleComplete();
       }
     } catch {
       setFormError(`Failed to connect with ${provider}.`);
@@ -240,21 +230,6 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
         return;
       }
       setInfoMsg(`Confirmation link resent to ${pendingConfirmEmail}.`);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDemoLogin = async () => {
-    resetMessages();
-    setLoading(true);
-    try {
-      const res = await login("scholar@philosophy-phi.org", "demo12345");
-      if (!res.success) {
-        setFormError(res.error || "Demo login failed.");
-        return;
-      }
-      handleComplete();
     } finally {
       setLoading(false);
     }
@@ -328,35 +303,10 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
         {formError && (
           <div
             role="alert"
-            className="mb-5 p-3.5 border border-red-900/80 bg-red-950/60 text-red-200 text-xs space-y-3"
+            className="mb-5 p-3.5 border border-red-900/80 bg-red-950/60 text-red-200 text-xs flex items-start gap-2.5"
           >
-            <div className="flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-400 mt-0.5" />
-              <span className="leading-relaxed">{formError}</span>
-            </div>
-
-            {unconfiguredProvider && showDemoControls && (
-              <button
-                type="button"
-                onClick={async () => {
-                  setLoading(true);
-                  try {
-                    const res = await signInWithOAuth(unconfiguredProvider, true);
-                    if (!res.success) {
-                      setFormError(res.error || "Demo login failed.");
-                      return;
-                    }
-                    handleComplete();
-                  } finally {
-                    setLoading(false);
-                  }
-                }}
-                className="w-full py-2 px-3 bg-red-900/70 hover:bg-red-800 border border-red-600 text-white font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
-              >
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>Continue with {unconfiguredProvider === "google" ? "Google" : "GitHub"} (Demo)</span>
-              </button>
-            )}
+            <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-400 mt-0.5" />
+            <span className="leading-relaxed">{formError}</span>
           </div>
         )}
 
@@ -642,17 +592,6 @@ export default function AuthModal({ onSuccess }: AuthModalProps) {
                       Sign in
                     </button>
                   </p>
-                )}
-
-                {showDemoControls && (
-                  <button
-                    type="button"
-                    onClick={handleDemoLogin}
-                    className="inline-flex items-center gap-1.5 text-neutral-400 hover:text-white transition-colors cursor-pointer"
-                  >
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Use local dev demo account</span>
-                  </button>
                 )}
               </div>
             )}

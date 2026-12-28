@@ -149,8 +149,8 @@ function AccountContent() {
     }
   };
 
-  const handleDeleteReflection = async (id: string, courseId: string) => {
-    await deleteUserReflection(id, courseId);
+  const handleDeleteReflection = async (id: string) => {
+    await deleteUserReflection(id);
     setReflectionsList((prev) => prev.filter((r) => r.id !== id));
   };
 
@@ -202,7 +202,7 @@ function AccountContent() {
           <div className="flex items-center gap-3">
             <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{isSupabaseConnected ? "PostgreSQL Active" : "Local Codex"}</span>
+              <span>{isSupabaseConnected ? "PostgreSQL Active" : "Supabase Offline"}</span>
             </span>
             <button
               onClick={loadUserData}
@@ -576,7 +576,7 @@ function AccountContent() {
                             )}
                           </span>
                           <button
-                            onClick={() => handleDeleteReflection(refl.id, refl.course_id)}
+                            onClick={() => handleDeleteReflection(refl.id)}
                             className="text-neutral-600 hover:text-red-400 transition-colors p-1"
                           >
                             <Trash2 className="w-3.5 h-3.5" />

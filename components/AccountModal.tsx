@@ -129,8 +129,8 @@ export default function AccountModal({ isOpen, onClose }: AccountModalProps) {
     }
   };
 
-  const handleDeleteReflection = async (id: string, courseId: string) => {
-    await deleteUserReflection(id, courseId);
+  const handleDeleteReflection = async (id: string) => {
+    await deleteUserReflection(id);
     setReflectionsList((prev) => prev.filter((r) => r.id !== id));
   };
 
@@ -155,7 +155,7 @@ export default function AccountModal({ isOpen, onClose }: AccountModalProps) {
                   {profile?.full_name || user.name}
                 </h2>
                 <span className="hidden sm:inline-block text-xs tracking-wider uppercase px-2 py-0.5 border border-neutral-800 text-neutral-300 font-mono font-medium">
-                  {isSupabaseConnected ? "PostgreSQL Active" : "Local Codex"}
+                  {isSupabaseConnected ? "PostgreSQL Active" : "Supabase Offline"}
                 </span>
               </div>
               <p className="text-xs text-neutral-300 font-mono tracking-wider">
@@ -704,7 +704,7 @@ export default function AccountModal({ isOpen, onClose }: AccountModalProps) {
                               )}
                             </span>
                             <button
-                              onClick={() => handleDeleteReflection(refl.id, refl.course_id)}
+                              onClick={() => handleDeleteReflection(refl.id)}
                               title={isHi ? "हटाएं" : "Delete Entry"}
                               className="text-neutral-600 hover:text-red-400 transition-colors p-1"
                             >
