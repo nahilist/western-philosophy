@@ -19,7 +19,6 @@ import {
   Trash2,
   Lock,
   ExternalLink,
-  RefreshCw,
   Eye,
   EyeOff,
   Sparkles,
@@ -385,44 +384,9 @@ function AccountContent() {
             <span className="text-neutral-200 font-medium">{activeLabel}</span>
           </nav>
 
-          <div className="flex items-center justify-between gap-4">
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-              {isHi ? "मेरा खाता" : "My Account"}
-            </h1>
-
-            <div className="flex items-center gap-2">
-              <span
-                title={isSupabaseConnected ? "PostgreSQL Active" : "Supabase Offline"}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] text-xs font-medium text-neutral-300"
-              >
-                <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    isSupabaseConnected ? "bg-emerald-400" : "bg-neutral-500"
-                  }`}
-                />
-                <span>
-                  {isSupabaseConnected
-                    ? isHi
-                      ? "सिंक सक्रिय"
-                      : "Synced"
-                    : isHi
-                    ? "ऑफ़लाइन"
-                    : "Offline"}
-                </span>
-              </span>
-
-              <button
-                type="button"
-                onClick={loadUserData}
-                disabled={loading}
-                title={isHi ? "रीफ्रेश करें" : "Refresh account data"}
-                aria-label={isHi ? "रीफ्रेश करें" : "Refresh account data"}
-                className="inline-flex items-center justify-center w-8 h-8 rounded-full text-neutral-400 hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer disabled:opacity-50"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
-              </button>
-            </div>
-          </div>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+            {isHi ? "मेरा खाता" : "My Account"}
+          </h1>
         </div>
 
         {/* Two-Column Google / Meta Workspace */}
