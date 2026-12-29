@@ -3,7 +3,21 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Volume2, VolumeX, Sun, Moon } from "lucide-react";
+import {
+  Menu,
+  X,
+  Volume2,
+  VolumeX,
+  Sun,
+  Moon,
+  ChevronDown,
+  User,
+  BookOpen,
+  Bookmark,
+  PenLine,
+  Settings,
+  LogOut,
+} from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
@@ -26,15 +40,17 @@ export default function Navbar({
   void _onOpenDilemma;
 
   const pathname = usePathname();
-  const { user, openAuthModal } = useAuth();
+  const { user, openAuthModal, logout } = useAuth();
   const { t, language } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const isHi = language === "hi";
   const isDay = theme === "light";
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [audioPlaying, setAudioPlaying] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
+  const accountMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -44,13 +60,25 @@ export default function Navbar({
   }, []);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!mobileMenuOpen && !accountMenuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+        setAccountMenuOpen(false);
+      }
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target as Node)) {
+        setAccountMenuOpen(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [mobileMenuOpen]);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [mobileMenuOpen, accountMenuOpen]);
 
   useEffect(() => {
     return () => {
@@ -187,20 +215,105 @@ export default function Navbar({
           <span aria-hidden="true" className="hidden sm:block h-4 w-px bg-white/[0.12] mx-1" />
 
           {user ? (
-            <Link
-              href="/account"
-              aria-current={pathname === "/account" ? "page" : undefined}
-              className={`hidden sm:inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full border text-[13px] font-medium transition-colors ${
-                pathname === "/account"
-                  ? "bg-white/[0.12] border-white/[0.2] text-white"
-                  : "bg-white/[0.06] border-white/[0.1] text-white hover:bg-white/[0.11]"
-              }`}
-            >
-              <span className="w-6 h-6 rounded-full bg-white text-black text-[11px] font-semibold flex items-center justify-center">
-                {userInitial}
-              </span>
-              <span>{isHi ? "खाता" : "Account"}</span>
-            </Link>
+            <div ref={accountMenuRef} className="relative hidden sm:block">
+              <button
+                type="button"
+                onClick={() => setAccountMenuOpen((prev) => !prev)}
+                aria-haspopup="menu"
+                aria-expanded={accountMenuOpen}
+                className={`inline-flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full border text-[13px] font-medium transition-colors cursor-pointer ${
+                  pathname === "/account" || accountMenuOpen
+                    ? "bg-white/[0.12] border-white/[0.2] text-white"
+                    : "bg-white/[0.06] border-white/[0.1] text-white hover:bg-white/[0.11]"
+                }`}
+              >
+                <span className="w-6 h-6 rounded-full bg-white text-black text-[11px] font-semibold flex items-center justify-center">
+                  {userInitial}
+                </span>
+                <span>{isHi ? "खाता" : "Account"}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-neutral-400 transition-transform duration-200 ${
+                    accountMenuOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {accountMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="Account menu"
+                  className="absolute right-0 top-full mt-2 w-60 rounded-2xl border border-white/[0.1] bg-black/95 backdrop-blur-xl shadow-[0_14px_40px_rgba(0,0,0,0.22)] py-1.5 z-50"
+                >
+                  <div className="px-3.5 py-2.5 border-b border-white/[0.08] flex items-center gap-2.5">
+                    <span className="w-8 h-8 rounded-full bg-white text-black text-xs font-semibold flex items-center justify-center shrink-0">
+                      {userInitial}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-white truncate">{user.name}</p>
+                      <p className="text-[11px] text-neutral-400 truncate">{user.email}</p>
+                    </div>
+                  </div>
+
+                  <div className="py-1 px-1.5 space-y-0.5">
+                    {[
+                      { href: "/account", label: isHi ? "सारांश" : "Overview", icon: User },
+                      {
+                        href: "/account?tab=progress",
+                        label: isHi ? "पाठ्यक्रम प्रगति" : "Course Progress",
+                        icon: BookOpen,
+                      },
+                      {
+                        href: "/account?tab=bookmarks",
+                        label: isHi ? "बुकमार्क" : "Bookmarks",
+                        icon: Bookmark,
+                      },
+                      {
+                        href: "/account?tab=reflections",
+                        label: isHi ? "चिंतन" : "Reflections",
+                        icon: PenLine,
+                      },
+                    ].map(({ href, label, icon: Icon }) => (
+                      <Link
+                        key={href}
+                        href={href}
+                        role="menuitem"
+                        onClick={() => setAccountMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] text-neutral-300 hover:text-white hover:bg-white/[0.07] transition-colors"
+                      >
+                        <Icon className="w-3.5 h-3.5 text-neutral-400" />
+                        <span>{label}</span>
+                      </Link>
+                    ))}
+                  </div>
+
+                  <div className="my-1 border-t border-white/[0.08]" />
+
+                  <div className="py-0.5 px-1.5 space-y-0.5">
+                    <Link
+                      href="/account?tab=settings"
+                      role="menuitem"
+                      onClick={() => setAccountMenuOpen(false)}
+                      className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] text-neutral-300 hover:text-white hover:bg-white/[0.07] transition-colors"
+                    >
+                      <Settings className="w-3.5 h-3.5 text-neutral-400" />
+                      <span>{isHi ? "सेटिंग्स" : "Settings"}</span>
+                    </Link>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        void logout();
+                      }}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] text-neutral-300 hover:text-red-400 hover:bg-red-400/[0.08] transition-colors cursor-pointer"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>{isHi ? "लॉग आउट" : "Sign out"}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
           ) : (
             <button
               type="button"
