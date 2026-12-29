@@ -3,24 +3,15 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowRight,
-  BookOpen,
-  Compass,
-  ScrollText,
-  Quote,
+  ChevronRight,
   Clock,
-  Bookmark,
-  Share2,
+  Copy,
   Check,
   ExternalLink,
-  ChevronRight,
-  Layers,
+  Home,
+  Quote,
   Sparkles,
-  Search,
-  Scale,
-  Brain,
-  Hash,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -79,19 +70,9 @@ function AboutPageContent() {
   const [dailyWisdomOpen, setDailyWisdomOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("overview");
   const [copiedMaxim, setCopiedMaxim] = useState<string | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Scroll listener for reading progress bar and active TOC section
   useEffect(() => {
     const handleScroll = () => {
-      const totalHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const currentProgress = (window.scrollY / totalHeight) * 100;
-        setScrollProgress(Math.min(100, Math.max(0, currentProgress)));
-      }
-
-      // Check section in view
       const sections = [
         "overview",
         "epochs",
@@ -105,7 +86,7 @@ function AboutPageContent() {
         const el = document.getElementById(sectionId);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 150) {
+          if (rect.top <= 200 && rect.bottom >= 140) {
             setActiveSection(sectionId);
             break;
           }
@@ -545,888 +526,623 @@ function AboutPageContent() {
     },
   ];
 
-  return (
-    <div className="min-h-screen w-full bg-black text-neutral-100 selection:bg-neutral-200 selection:text-black">
-      {/* Dynamic Top Reading Progress Indicator */}
-      <div
-        className="fixed top-0 left-0 h-[2px] bg-white z-[9999] transition-[width] duration-150 ease-out"
-        style={{ width: `${scrollProgress}%` }}
-        role="progressbar"
-        aria-valuenow={Math.round(scrollProgress)}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      />
+  const tocSections = [
+    { id: "overview", label: isHi ? "अवधारणा" : "Overview" },
+    { id: "epochs", label: isHi ? "चार युग" : "Four Epochs" },
+    { id: "branches", label: isHi ? "पांच शाखाएं" : "Five Branches" },
+    { id: "instruments", label: isHi ? "चिंतन पद्धतियां" : "Methods" },
+    { id: "maxims", label: isHi ? "शाश्वत सूत्र" : "Maxims" },
+    { id: "thinkers", label: isHi ? "14 दार्शनिक" : "14 Thinkers" },
+    { id: "glossary", label: isHi ? "शब्दावली" : "Glossary" },
+  ];
 
-      {/* Global Navbar */}
+  return (
+    <div className="min-h-screen w-full bg-black text-white selection:bg-white selection:text-black flex flex-col justify-between">
       <Navbar onOpenDailyWisdom={() => setDailyWisdomOpen(true)} />
 
-      {/* Academic Meta Header Bar */}
-      <header className="pt-28 pb-4 border-b border-neutral-900 bg-black">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono tracking-widest text-neutral-400">
-          <div className="flex items-center gap-4">
+      <main className="flex-1 pt-24 sm:pt-28 pb-20 px-4 sm:px-6 lg:px-8 w-full max-w-6xl mx-auto space-y-12">
+        {/* Top Breadcrumb & Quiet Read Time */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-neutral-400">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 uppercase text-neutral-300 hover:text-white transition-colors group"
+              className="inline-flex items-center gap-1 hover:text-white transition-colors"
             >
-              <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
-              <span>{isHi ? "अकादमी मुख्य पृष्ठ" : "Academy Index"}</span>
+              <Home className="w-3.5 h-3.5" />
+              <span>{isHi ? "होम" : "Home"}</span>
             </Link>
-            <span className="text-neutral-700">/</span>
-            <span className="text-neutral-400 uppercase">
-              {isHi ? "पाश्चात्य दर्शन संदर्भ ग्रंथ" : "Compendium • Treatises"}
+            <ChevronRight className="w-3 h-3 text-neutral-600" />
+            <span className="text-neutral-200 font-medium">
+              {isHi ? "परिचय" : "About"}
             </span>
-          </div>
+          </nav>
 
-          <div className="flex items-center gap-4 text-neutral-400">
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-neutral-500" />
-              <span>{isHi ? "अनुमानित पठन: 8 मिनट" : "~8 min reading time"}</span>
-            </span>
-            <span className="text-neutral-700">•</span>
-            <span className="text-neutral-400">EST. 600 BCE</span>
-            <span className="text-neutral-700">•</span>
-            <span className="text-neutral-400 uppercase">
-              {isHi ? "द्विभाषी संस्करण" : "Peer Curated"}
-            </span>
-          </div>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.05] text-xs text-neutral-400">
+            <Clock className="w-3.5 h-3.5" />
+            <span>{isHi ? "अनुमानित पठन: 8 मिनट" : "~8 min read"}</span>
+          </span>
         </div>
-      </header>
 
-      {/* Quick-Jump Section Anchor Bar (Wikipedia Sticky Contents) */}
-      <nav
-        aria-label="Table of contents"
-        className="sticky top-0 z-40 w-full border-b border-neutral-900 bg-black/90 backdrop-blur-md transition-all py-3 px-6 sm:px-10 lg:px-12"
-      >
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 overflow-x-auto no-scrollbar text-xs font-mono uppercase tracking-wider">
-          <div className="flex items-center gap-1.5 text-neutral-500 shrink-0">
-            <ScrollText className="w-3.5 h-3.5 text-neutral-400" />
-            <span className="text-neutral-400 font-semibold">
-              {isHi ? "अनुक्रमणिका:" : "Contents:"}
+        {/* Hero & Quick Reference Summary */}
+        <section
+          id="overview"
+          className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start pb-10 border-b border-white/[0.08]"
+        >
+          <div className="lg:col-span-8 space-y-5">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/[0.06] text-xs font-medium text-neutral-300">
+              {t.aboutPage?.tag || "2,500 Years of Free Inquiry"}
             </span>
-          </div>
 
-          <div className="flex items-center gap-6 shrink-0 text-neutral-400">
-            <a
-              href="#overview"
-              className={`hover:text-white transition-colors ${
-                activeSection === "overview"
-                  ? "text-white underline underline-offset-8 decoration-white font-medium"
-                  : ""
-              }`}
-            >
-              § 01 {isHi ? "अवधारणा" : "Overview"}
-            </a>
-            <a
-              href="#epochs"
-              className={`hover:text-white transition-colors ${
-                activeSection === "epochs"
-                  ? "text-white underline underline-offset-8 decoration-white font-medium"
-                  : ""
-              }`}
-            >
-              § 02 {isHi ? "चार ऐतिहासिक युग" : "Four Epochs"}
-            </a>
-            <a
-              href="#branches"
-              className={`hover:text-white transition-colors ${
-                activeSection === "branches"
-                  ? "text-white underline underline-offset-8 decoration-white font-medium"
-                  : ""
-              }`}
-            >
-              § 03 {isHi ? "ज्ञान की 5 शाखाएं" : "Taxonomy of Reason"}
-            </a>
-            <a
-              href="#instruments"
-              className={`hover:text-white transition-colors ${
-                activeSection === "instruments"
-                  ? "text-white underline underline-offset-8 decoration-white font-medium"
-                  : ""
-              }`}
-            >
-              § 04 {isHi ? "चिंतन पद्धतियां" : "Methods"}
-            </a>
-            <a
-              href="#maxims"
-              className={`hover:text-white transition-colors ${
-                activeSection === "maxims"
-                  ? "text-white underline underline-offset-8 decoration-white font-medium"
-                  : ""
-              }`}
-            >
-              § 05 {isHi ? "शाश्वत सूत्र" : "Maxims"}
-            </a>
-            <a
-              href="#thinkers"
-              className={`hover:text-white transition-colors ${
-                activeSection === "thinkers"
-                  ? "text-white underline underline-offset-8 decoration-white font-medium"
-                  : ""
-              }`}
-            >
-              § 06 {isHi ? "14 दार्शनिक" : "14 Thinkers"}
-            </a>
-            <a
-              href="#glossary"
-              className={`hover:text-white transition-colors ${
-                activeSection === "glossary"
-                  ? "text-white underline underline-offset-8 decoration-white font-medium"
-                  : ""
-              }`}
-            >
-              § 07 {isHi ? "शब्दावली" : "Glossary"}
-            </a>
-          </div>
-        </div>
-      </nav>
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.12]">
+              {t.aboutPage?.title || "What is Western Philosophy?"}
+            </h1>
 
-      {/* Main Encyclopedic Container */}
-      <main className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-12 lg:py-20">
-        {/* ========================================================
-            SECTION 01: HERO & ENCYCLOPEDIC DOSSIER
-           ======================================================== */}
-        <section id="overview" className="scroll-mt-20 pb-20 border-b border-neutral-900">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left 7 Columns: Core Monograph Essay */}
-            <article className="lg:col-span-8 space-y-8">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-neutral-400">
-                  <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                  <span>
-                    {t.aboutPage?.tag || "THE TRADITION OF FREE INQUIRY • 2,500 YEARS OF THOUGHT"}
-                  </span>
-                </div>
+            <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
+              {t.aboutPage?.subtitle ||
+                "Western philosophy began not as an academic dogma, but as humanity’s daring transition from myth to reason. It is the systematic pursuit of truth through critical questioning, logical rigor, and unrelenting skepticism."}
+            </p>
 
-                <h1 className="font-serif-classic text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-[0.06em] text-white leading-[1.05] uppercase">
-                  {t.aboutPage?.title || "WHAT IS WESTERN PHILOSOPHY?"}
-                </h1>
+            <p className="text-[15.5px] text-neutral-400 leading-[1.8] max-w-2xl">
+              {isHi
+                ? "एथेंस के सार्वजनिक बाजारों से लेकर आधुनिक यूरोपीय विश्वविद्यालयों तक, पश्चिमी दर्शन ने कभी किसी विचार को केवल इसलिए स्वीकार नहीं किया कि वह परंपरा या सत्ता द्वारा समर्थित था। प्रत्येक विचार को निष्पक्ष संवाद, अनुभवजन्य प्रमाण और तार्किक संगति की कसौटी पर परखा जाना अनिवार्य माना गया।"
+                : "Unlike mythological traditions that explained cosmic phenomena through divine caprice, the Western philosophical lineage originated with a bold metaphysical premise: the universe is inherently rational, intelligible, and governed by underlying principles (Logos) accessible to the disciplined human mind."}
+            </p>
 
-                <p className="text-xs font-mono text-neutral-400 tracking-widest uppercase">
-                  Philosophia Occidentalis • Φιλοσοφία • The Systematic Pursuit of Truth
-                </p>
-              </div>
+            <blockquote className="rounded-xl border-l-2 border-white/[0.25] bg-white/[0.02] px-5 py-4 space-y-1.5 max-w-2xl">
+              <p className="font-garamond text-xl text-white italic leading-snug">
+                {t.aboutPage?.leadQuote || "“The unexamined life is not worth living.”"}
+              </p>
+              <cite className="block text-xs text-neutral-400 not-italic">
+                {t.aboutPage?.leadQuoteAuthor || "— Socrates (470 – 399 BCE)"}
+              </cite>
+            </blockquote>
 
-              {/* Literary Lead Paragraph with Classical Styling */}
-              <div className="space-y-6 pt-4 text-neutral-200">
-                <p className="font-sans text-lg sm:text-xl text-neutral-200 leading-relaxed">
-                  {t.aboutPage?.subtitle ||
-                    "Western philosophy began not as an academic dogma, but as humanity’s daring transition from myth to reason. It is the systematic pursuit of truth through critical questioning, logical rigor, and unrelenting skepticism."}
-                </p>
-
-                <p className="font-sans text-base sm:text-lg text-neutral-300 leading-[1.8]">
-                  {isHi
-                    ? "एथेंस के सार्वजनिक बाजारों से लेकर आधुनिक यूरोपीय विश्वविद्यालयों तक, पश्चिमी दर्शन ने कभी किसी विचार को केवल इसलिए स्वीकार नहीं किया कि वह परंपरा या सत्ता द्वारा समर्थित था। प्रत्येक विचार को निष्पक्ष संवाद, अनुभवजन्य प्रमाण और तार्किक संगति की कसौटी पर परखा जाना अनिवार्य माना गया। यह संशयवाद केवल विनाशकारी नहीं था; यह निश्चितता की खोज में एक बौद्धिक शुद्धि थी।"
-                    : "Unlike mythological traditions that explained cosmic phenomena through divine caprice, the Western philosophical lineage originated with a bold metaphysical premise: the universe is inherently rational, intelligible, and governed by underlying principles (Logos) accessible to the disciplined human mind. It demands that assertions survive relentless cross-examination before earning the title of knowledge."}
-                </p>
-
-                <blockquote className="my-8 pl-6 border-l-2 border-white py-2 space-y-2">
-                  <p className="font-serif-classic text-lg sm:text-xl text-white italic tracking-wide">
-                    {t.aboutPage?.leadQuote || "“The unexamined life is not worth living.”"}
-                  </p>
-                  <cite className="block text-xs font-mono uppercase tracking-widest text-neutral-400 not-italic">
-                    {t.aboutPage?.leadQuoteAuthor || "— Socrates (470 – 399 BCE)"}
-                  </cite>
-                </blockquote>
-
-                <div className="space-y-4 pt-4">
-                  <h3 className="font-serif-classic text-lg font-bold uppercase tracking-wider text-white">
-                    {isHi ? "व्युत्पत्ति एवं दार्शनिक आधार" : "Etymology & The Axiomatic Triad"}
-                  </h3>
-                  <p className="font-sans text-base sm:text-lg text-neutral-300 leading-[1.8]">
-                    {isHi
-                      ? "शब्द 'दर्शन' के यूनानी मूल 'फ़िलोस' (φίλος - प्रेम या अनुराग) और 'सोफ़िया' (σοφία - विवेक या गहन ज्ञान) से मिलकर बना है। इसका शाब्दिक अर्थ है 'ज्ञान के प्रति अगाध प्रेम'। पाइथागोरस ने सर्वप्रथम स्वयं को 'सोफ़ोस' (ज्ञानी) कहने के स्थान पर विनम्रतापूर्वक 'फ़िलोसोफ़ोस' (ज्ञान का प्रेमी) कहा।"
-                      : "The word philosophy derives from the Ancient Greek compound philosophia (φιλοσοφία)—from phílos (φίλος, beloved or dear) and sophía (σοφία, wisdom). Traditionally attributed to Pythagoras, the title was an act of intellectual humility: humans cannot possess absolute wisdom, but they can dedicate their lives to its perpetual pursuit."}
-                  </p>
-                </div>
-              </div>
-            </article>
-
-            {/* Right 4 Columns: The Next-Gen Encyclopedic Dossier (Infobox) */}
-            <aside className="lg:col-span-4 sticky top-20 border-t lg:border-t-0 lg:border-l border-neutral-900 lg:pl-10 pt-8 lg:pt-0">
-              <div className="space-y-6">
-                <div className="flex items-center justify-between pb-3 border-b border-neutral-900">
-                  <span className="font-mono text-xs uppercase tracking-widest text-neutral-400 font-semibold">
-                    {isHi ? "दार्शनिक सार-संक्षेप" : "Encyclopedia Dossier"}
-                  </span>
-                  <span className="text-xs font-mono text-neutral-400">REF: Φ-600BCE</span>
-                </div>
-
-                <div className="space-y-1">
-                  <h2 className="font-serif-classic text-2xl font-bold uppercase tracking-wide text-white">
-                    {isHi ? "पाश्चात्य दर्शन" : "Western Philosophy"}
-                  </h2>
-                  <p className="font-sans italic text-sm text-neutral-400">
-                    Traditio Philosophica Occidentalis
-                  </p>
-                </div>
-
-                {/* Minimalist Data Rows (No Heavy Box, Pure Hairline Editorial Structure) */}
-                <dl className="divide-y divide-neutral-900 text-xs font-mono">
-                  <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-neutral-400 uppercase tracking-wider">
-                      {isHi ? "ऐतिहासिक उद्गम" : "Historical Origin"}
-                    </dt>
-                    <dd className="text-neutral-200 text-right">
-                      {isHi ? "आयोनिआ एवं एथेंस (लगभग 600 ईसा पूर्व)" : "Miletus & Athens, c. 600 BCE"}
-                    </dd>
-                  </div>
-
-                  <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-neutral-400 uppercase tracking-wider">
-                      {isHi ? "प्रथम दार्शनिक" : "First Thinker"}
-                    </dt>
-                    <dd className="text-neutral-200 text-right">
-                      {isHi ? "थेल्स ऑफ मिलेटस (Thales)" : "Thales of Miletus"}
-                    </dd>
-                  </div>
-
-                  <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-neutral-400 uppercase tracking-wider">
-                      {isHi ? "मुख्य कालखंड" : "Eras"}
-                    </dt>
-                    <dd className="text-neutral-200 text-right">
-                      Antiquity • Scholasticism • Enlightenment • Modernity
-                    </dd>
-                  </div>
-
-                  <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-neutral-400 uppercase tracking-wider">
-                      {isHi ? "मूल भाषाएं" : "Canonical Tongues"}
-                    </dt>
-                    <dd className="text-neutral-200 text-right">
-                      Greek • Latin • French • German • English
-                    </dd>
-                  </div>
-
-                  <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-neutral-400 uppercase tracking-wider">
-                      {isHi ? "प्रमुख शाखाएं" : "Branches"}
-                    </dt>
-                    <dd className="text-neutral-200 text-right">
-                      Metaphysics, Epistemology, Ethics, Logic, Politics
-                    </dd>
-                  </div>
-
-                  <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-neutral-400 uppercase tracking-wider">
-                      {isHi ? "प्राथमिक पद्धति" : "Core Methods"}
-                    </dt>
-                    <dd className="text-neutral-200 text-right">
-                      Socratic Elenchus • Dialectic • Cartesian Doubt
-                    </dd>
-                  </div>
-
-                  <div className="py-3 flex justify-between gap-4">
-                    <dt className="text-neutral-400 uppercase tracking-wider">
-                      {isHi ? "अकादमी संग्रह" : "Academy Catalog"}
-                    </dt>
-                    <dd className="text-neutral-200 text-right">
-                      <Link
-                        href="/#courses"
-                        className="text-white underline hover:text-neutral-300 transition-colors"
-                      >
-                        {isHi ? "14 पूर्ण दार्शनिक पाठ्यक्रम" : "14 Master Dossiers →"}
-                      </Link>
-                    </dd>
-                  </div>
-                </dl>
-
-                {/* Micro Action Buttons */}
-                <div className="pt-2 flex flex-col gap-2.5">
-                  <button
-                    onClick={() => setDailyWisdomOpen(true)}
-                    className="w-full py-2.5 px-4 bg-neutral-900 hover:bg-neutral-800 text-white font-mono text-xs uppercase tracking-widest flex items-center justify-center gap-2 border border-neutral-800 transition-colors"
-                  >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>{isHi ? "आज का दैनिक सुविचार खोलें" : "Consult Daily Aphorism"}</span>
-                  </button>
-
-                  <Link
-                    href="/#courses"
-                    className="w-full py-2.5 px-4 bg-white hover:bg-neutral-200 text-black font-serif-classic text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <span>{isHi ? "14 दार्शनिक देखें" : "Explore The 14 Thinkers"}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        {/* ========================================================
-            SECTION 02: THE FOUR HISTORICAL EPOCHS (Timeline Stream)
-           ======================================================== */}
-        <section id="epochs" className="scroll-mt-20 py-20 border-b border-neutral-900">
-          <div className="space-y-16">
-            {/* Section Heading */}
-            <div className="space-y-3 pb-8 border-b border-neutral-900">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-neutral-400 tracking-widest font-bold">
-                  § 02
-                </span>
-                <span className="text-neutral-700">•</span>
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-neutral-400">
-                  {t.aboutPage?.epochsBadge || "CHRONOLOGICAL REVOLUTION"}
-                </span>
-              </div>
-              <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] text-white uppercase">
-                {t.aboutPage?.epochsTitle || "THE FOUR GREAT EPOCHS"}
+            <div className="pt-2 space-y-2 max-w-2xl">
+              <h2 className="text-base font-semibold text-white">
+                {isHi ? "व्युत्पत्ति एवं दार्शनिक आधार" : "Etymology & Foundations"}
               </h2>
-              <p className="font-sans text-base sm:text-lg text-neutral-400 italic">
+              <p className="text-[15px] text-neutral-400 leading-[1.8]">
                 {isHi
-                  ? "2,500 वर्षों का बौद्धिक संघर्ष: मिथक से लेकर आधुनिक अस्तित्व संकट तक"
-                  : "A continuous 2,500-year dialectical trajectory from mythological dawn to existential deconstruction."}
+                  ? "शब्द 'दर्शन' यूनानी मूल 'फ़िलोस' (φίλος - प्रेम) और 'सोफ़िया' (σοφία - विवेक) से मिलकर बना है, जिसका अर्थ है 'ज्ञान के प्रति प्रेम'। पाइथागोरस ने स्वयं को 'ज्ञानी' कहने के स्थान पर विनम्रतापूर्वक 'फ़िलोसोफ़ोस' (ज्ञान का प्रेमी) कहा।"
+                  : "The word philosophy derives from the Ancient Greek philosophia (φιλοσοφία)—from phílos (beloved) and sophía (wisdom). Attributed to Pythagoras, the title was an act of intellectual humility: humans cannot possess absolute wisdom, but can dedicate their lives to pursuing it."}
               </p>
             </div>
+          </div>
 
-            {/* Continuous Editorial Lineage (No Square Cards!) */}
-            <div className="space-y-16 lg:space-y-24">
-              {epochs.map((epoch, idx) => (
-                <div
-                  key={epoch.num}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start relative group"
+          {/* Right Compact Quick Reference Card */}
+          <aside
+            aria-label="Quick reference"
+            className="lg:col-span-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 sm:p-6 space-y-5 lg:sticky lg:top-24"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-neutral-400">
+                {isHi ? "संक्षिप्त संदर्भ" : "Quick reference"}
+              </span>
+              <span className="text-xs text-neutral-500">c. 600 BCE – Present</span>
+            </div>
+
+            <div>
+              <h2 className="text-lg font-semibold text-white">
+                {isHi ? "पाश्चात्य दर्शन" : "Western Philosophy"}
+              </h2>
+              <p className="text-xs text-neutral-400 italic">Traditio Philosophica Occidentalis</p>
+            </div>
+
+            <dl className="divide-y divide-white/[0.06] text-xs">
+              <div className="py-2.5 flex justify-between gap-4">
+                <dt className="text-neutral-400">{isHi ? "उद्गम" : "Origin"}</dt>
+                <dd className="text-neutral-200 text-right">
+                  {isHi ? "आयोनिआ एवं एथेंस" : "Miletus & Athens"}
+                </dd>
+              </div>
+              <div className="py-2.5 flex justify-between gap-4">
+                <dt className="text-neutral-400">{isHi ? "प्रथम विचारक" : "First thinker"}</dt>
+                <dd className="text-neutral-200 text-right">Thales of Miletus</dd>
+              </div>
+              <div className="py-2.5 flex justify-between gap-4">
+                <dt className="text-neutral-400">{isHi ? "मुख्य कालखंड" : "Eras"}</dt>
+                <dd className="text-neutral-200 text-right">
+                  Antiquity, Medieval, Modern
+                </dd>
+              </div>
+              <div className="py-2.5 flex justify-between gap-4">
+                <dt className="text-neutral-400">{isHi ? "शाखाएं" : "Branches"}</dt>
+                <dd className="text-neutral-200 text-right">
+                  Metaphysics, Ethics, Logic
+                </dd>
+              </div>
+              <div className="py-2.5 flex justify-between gap-4">
+                <dt className="text-neutral-400">{isHi ? "संग्रह" : "Catalog"}</dt>
+                <dd className="text-right">
+                  <Link href="/#courses" className="text-white hover:underline underline-offset-4">
+                    {isHi ? "14 दार्शनिक मार्गदर्शक →" : "14 Master Dossiers →"}
+                  </Link>
+                </dd>
+              </div>
+            </dl>
+
+            <div className="flex flex-col gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setDailyWisdomOpen(true)}
+                className="w-full py-2 px-4 rounded-full border border-white/[0.1] bg-white/[0.04] hover:bg-white/[0.09] text-xs font-medium text-white flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{isHi ? "आज का सुविचार खोलें" : "Daily Aphorism"}</span>
+              </button>
+
+              <Link
+                href="/#courses"
+                className="w-full py-2 px-4 rounded-full bg-white hover:bg-neutral-200 text-black text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <span>{isHi ? "14 दार्शनिक देखें" : "Explore 14 Thinkers"}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </aside>
+        </section>
+
+        {/* Two-Column Compendium: Sticky Contents Rail + Clean Sections */}
+        <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-8 lg:gap-12 items-start">
+          {/* Contents Rail */}
+          <nav
+            aria-label="Table of contents"
+            className="lg:sticky lg:top-24 flex lg:flex-col gap-1 overflow-x-auto scrollbar-none pb-2 lg:pb-0"
+          >
+            <span className="hidden lg:block px-3 pb-2 text-xs font-medium text-neutral-500">
+              {isHi ? "अनुक्रमणिका" : "On this page"}
+            </span>
+            {tocSections.map((sec) => {
+              const active = activeSection === sec.id;
+              return (
+                <a
+                  key={sec.id}
+                  href={`#${sec.id}`}
+                  className={`px-3 py-1.5 rounded-full lg:rounded-xl text-[13px] whitespace-nowrap transition-colors shrink-0 ${
+                    active
+                      ? "bg-white/[0.09] text-white font-medium"
+                      : "text-neutral-400 hover:text-white hover:bg-white/[0.04]"
+                  }`}
                 >
-                  {/* Left Column: Epoch Index & Period */}
-                  <div className="lg:col-span-4 space-y-4">
-                    <div className="flex items-baseline gap-3">
-                      <span className="font-serif-classic text-4xl sm:text-5xl font-bold text-neutral-400 group-hover:text-white transition-colors">
-                        {epoch.roman}
+                  {sec.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Editorial Content Sections */}
+          <div className="min-w-0 space-y-16">
+            {/* SECTION 02: THE FOUR HISTORICAL EPOCHS */}
+            <section id="epochs" className="scroll-mt-24 space-y-6">
+              <div className="space-y-1.5">
+                <span className="text-xs font-medium text-neutral-400">
+                  {t.aboutPage?.epochsBadge || "Chronological lineage"}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                  {t.aboutPage?.epochsTitle || "The Four Great Epochs"}
+                </h2>
+                <p className="text-sm text-neutral-400">
+                  {isHi
+                    ? "2,500 वर्षों का बौद्धिक सफ़र: मिथक से आधुनिक अस्तित्व चिंतन तक।"
+                    : "A continuous 2,500-year trajectory from mythological dawn to modern critique."}
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                {epochs.map((epoch, idx) => (
+                  <article
+                    key={epoch.num}
+                    className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 sm:p-6 space-y-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-xs font-medium text-neutral-300">
+                        {isHi ? `युग ${epoch.roman}` : `Epoch ${epoch.roman}`}
                       </span>
-                      <span className="font-mono text-xs text-neutral-400 uppercase tracking-widest">
-                        Epoch {epoch.num}
-                      </span>
+                      <span className="text-xs text-neutral-400">{epoch.period}</span>
                     </div>
 
-                    <div className="space-y-1">
-                      <h3 className="font-serif-classic text-xl sm:text-2xl font-bold text-white uppercase tracking-wide leading-snug">
-                        {epoch.title}
-                      </h3>
-                      <p className="font-mono text-xs text-neutral-400 tracking-wider">
-                        {epoch.period}
-                      </p>
-                    </div>
+                    <h3 className="text-lg sm:text-xl font-semibold text-white">
+                      {epoch.title}
+                    </h3>
 
-                    {/* Thinkers List with Wikipedia-style Wikilinks */}
-                    <div className="pt-3 border-t border-neutral-900 space-y-2">
-                      <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block font-semibold">
-                        {isHi ? "प्रमुख दार्शनिक एवं प्रभाव:" : "Key Figures in this Era:"}
-                      </span>
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {epoch.thinkers.map((thinker) => (
-                          <span key={thinker.name} className="inline-flex items-center">
-                            {thinker.id ? (
-                              <Link
-                                href={`/course/${thinker.id}`}
-                                className="text-xs font-mono text-neutral-300 hover:text-white underline underline-offset-4 decoration-neutral-700 hover:decoration-white transition-colors inline-flex items-center gap-1 group/link"
-                                title={`Open ${thinker.name} Monograph Dossier`}
-                              >
-                                <span>{thinker.name}</span>
-                                <ExternalLink className="w-2.5 h-2.5 opacity-60 group-hover/link:opacity-100" />
-                              </Link>
-                            ) : (
-                              <span className="text-xs font-mono text-neutral-400">
-                                {thinker.name}
-                              </span>
-                            )}
-                            <span className="text-neutral-800 mx-1.5 last:hidden">•</span>
+                    <p className="text-[15px] text-neutral-300 leading-[1.75]">{epoch.focus}</p>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {epoch.thinkers.map((thinker) =>
+                        thinker.id ? (
+                          <Link
+                            key={thinker.name}
+                            href={`/course/${thinker.id}`}
+                            title={`Open ${thinker.name} Monograph`}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs text-neutral-200 transition-colors"
+                          >
+                            <span>{thinker.name}</span>
+                            <ExternalLink className="w-2.5 h-2.5 text-neutral-400" />
+                          </Link>
+                        ) : (
+                          <span
+                            key={thinker.name}
+                            className="px-2.5 py-1 rounded-full bg-white/[0.03] text-xs text-neutral-400"
+                          >
+                            {thinker.name}
                           </span>
-                        ))}
-                      </div>
+                        )
+                      )}
                     </div>
-                  </div>
 
-                  {/* Right Column: In-depth Narrative & Axiom Pullquote */}
-                  <div className="lg:col-span-8 space-y-6 lg:border-l lg:border-neutral-900 lg:pl-12">
-                    <p className="font-sans text-base sm:text-lg text-neutral-200 leading-[1.8]">
-                      {epoch.focus}
-                    </p>
-
-                    <div className="pt-4 border-t border-neutral-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <div className="flex items-start gap-3">
-                        <Quote className="w-4 h-4 text-neutral-400 shrink-0 mt-1" />
-                        <blockquote className="font-serif-classic text-sm sm:text-base text-neutral-200 italic">
+                    <div className="pt-4 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-start gap-2.5">
+                        <Quote className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" />
+                        <blockquote className="font-garamond text-base sm:text-lg text-neutral-200 italic">
                           {epoch.axiom}
                         </blockquote>
                       </div>
 
                       <button
+                        type="button"
                         onClick={() => handleCopyMaxim(epoch.axiom, `epoch-${idx}`)}
-                        className="text-xs font-mono uppercase tracking-widest text-neutral-400 hover:text-white transition-colors inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto"
-                        title="Copy axiom"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-neutral-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
                       >
                         {copiedMaxim === `epoch-${idx}` ? (
                           <>
-                            <Check className="w-3 h-3 text-emerald-400" />
+                            <Check className="w-3.5 h-3.5 text-emerald-400" />
                             <span className="text-emerald-400">Copied</span>
                           </>
                         ) : (
                           <>
-                            <Share2 className="w-3 h-3" />
-                            <span>Copy Axiom</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================
-            SECTION 03: TAXONOMY OF REASON (Five Cardinal Branches)
-           ======================================================== */}
-        <section id="branches" className="scroll-mt-20 py-20 border-b border-neutral-900">
-          <div className="space-y-16">
-            {/* Section Header */}
-            <div className="space-y-3 pb-8 border-b border-neutral-900">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-neutral-400 tracking-widest font-bold">
-                  § 03
-                </span>
-                <span className="text-neutral-700">•</span>
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-neutral-400">
-                  {t.aboutPage?.branchesBadge || "TAXONOMY OF REASON"}
-                </span>
-              </div>
-              <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] text-white uppercase">
-                {t.aboutPage?.branchesTitle || "THE FIVE CARDINAL BRANCHES"}
-              </h2>
-              <p className="font-sans text-base sm:text-lg text-neutral-400 italic">
-                {isHi
-                  ? "ज्ञान, अस्तित्व और कर्म का वर्गीकरण: दार्शनिक चिंतन के पांच आधार स्तंभ"
-                  : "The systemic architecture through which philosophical reason organizes the universe."}
-              </p>
-            </div>
-
-            {/* Encyclopedic Definition Ledger (No generic square cards) */}
-            <div className="divide-y divide-neutral-900">
-              {pillars.map((pillar) => (
-                <article
-                  key={pillar.code}
-                  className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start group hover:bg-neutral-950/40 transition-colors px-2 sm:px-4"
-                >
-                  {/* Badge & Title */}
-                  <div className="lg:col-span-4 space-y-2">
-                    <div className="flex items-center gap-3 text-xs font-mono">
-                      <span className="border border-neutral-800 px-2 py-0.5 text-neutral-300 font-semibold tracking-widest">
-                        [{pillar.code}]
-                      </span>
-                      <span className="text-neutral-400">BRANCH {pillar.num}</span>
-                    </div>
-
-                    <h3 className="font-serif-classic text-2xl font-bold text-white uppercase tracking-wide">
-                      {pillar.title}
-                    </h3>
-
-                    <p className="font-mono text-xs text-neutral-400 tracking-wide">
-                      {pillar.greekTerm}
-                    </p>
-                  </div>
-
-                  {/* Core Dialectical Problem & Sub-Fields */}
-                  <div className="lg:col-span-8 space-y-4">
-                    <p className="font-garamond text-xl sm:text-2xl text-neutral-100 italic leading-snug">
-                      &ldquo;{pillar.question}&rdquo;
-                    </p>
-
-                    <p className="font-sans text-base sm:text-lg text-neutral-300 leading-[1.8]">
-                      {pillar.desc}
-                    </p>
-
-                    {/* Sub-discipline / Key Problem Badges */}
-                    <div className="pt-2">
-                      <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block mb-2 font-semibold">
-                        {isHi ? "प्रमुख विवाद एवं प्रश्न:" : "Foundational Inquiries:"}
-                      </span>
-                      <div className="flex flex-wrap gap-2">
-                        {pillar.keyProblems.map((prob) => (
-                          <span
-                            key={prob}
-                            className="px-2.5 py-1 text-xs font-mono text-neutral-300 bg-neutral-950 border border-neutral-900"
-                          >
-                            {prob}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================
-            SECTION 04: DIALECTICAL INSTRUMENTS (Methods of Inquiry)
-           ======================================================== */}
-        <section id="instruments" className="scroll-mt-20 py-20 border-b border-neutral-900">
-          <div className="space-y-16">
-            {/* Section Header */}
-            <div className="space-y-3 pb-8 border-b border-neutral-900">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-neutral-400 tracking-widest font-bold">
-                  § 04
-                </span>
-                <span className="text-neutral-700">•</span>
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-neutral-400">
-                  {t.aboutPage?.methodsBadge || "HOW PHILOSOPHY THINKS"}
-                </span>
-              </div>
-              <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] text-white uppercase">
-                {t.aboutPage?.methodsTitle || "THE DIALECTICAL INSTRUMENTS"}
-              </h2>
-              <p className="font-sans text-base sm:text-lg text-neutral-400 italic">
-                {isHi
-                  ? "विचार करने की कला: चार ऐतिहासिक पद्धतियां जिन्होंने अंधविश्वास को तर्क में बदला"
-                  : "The procedural engines of Western skepticism, verification, and conceptual evolution."}
-              </p>
-            </div>
-
-            {/* Editorial Method Breakdown */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
-              {instruments.map((inst, idx) => (
-                <div
-                  key={inst.id}
-                  className="space-y-6 pb-8 border-b border-neutral-900 flex flex-col justify-between"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
-                      <span className="uppercase tracking-widest font-semibold">
-                        INSTRUMENT 0{idx + 1}
-                      </span>
-                      <span>{inst.origin}</span>
-                    </div>
-
-                    <div className="space-y-1">
-                      <h3 className="font-serif-classic text-2xl font-bold text-white uppercase tracking-wide">
-                        {inst.name}
-                      </h3>
-                      <p className="font-mono text-xs text-neutral-400 italic">
-                        {inst.originalName} • Associated with{" "}
-                        {inst.philosopherId ? (
-                          <Link
-                            href={`/course/${inst.philosopherId}`}
-                            className="text-neutral-300 underline underline-offset-4 hover:text-white"
-                          >
-                            {inst.philosopher}
-                          </Link>
-                        ) : (
-                          inst.philosopher
-                        )}
-                      </p>
-                    </div>
-
-                    <p className="font-sans text-base sm:text-lg text-neutral-300 leading-[1.8]">
-                      {inst.definition}
-                    </p>
-
-                    {/* Step-by-Step Dialectical Movement */}
-                    <div className="pt-2 space-y-2">
-                      <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block font-semibold">
-                        {isHi ? "चिंतन की प्रक्रिया:" : "Dialectical Movement:"}
-                      </span>
-                      <ol className="space-y-1.5 text-xs font-mono text-neutral-300">
-                        {inst.steps.map((step, sIdx) => (
-                          <li key={sIdx} className="flex items-start gap-2.5">
-                            <span className="text-neutral-400">0{sIdx + 1}.</span>
-                            <span>{step}</span>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-neutral-900 text-xs font-mono text-neutral-400 flex items-center justify-between">
-                    <span>{inst.impact}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================
-            SECTION 05: IMMORTAL MAXIMS & AXIOMS OF MIND
-           ======================================================== */}
-        <section id="maxims" className="scroll-mt-20 py-20 border-b border-neutral-900">
-          <div className="space-y-16">
-            {/* Section Header */}
-            <div className="space-y-3 pb-8 border-b border-neutral-900">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-neutral-400 tracking-widest font-bold">
-                  § 05
-                </span>
-                <span className="text-neutral-700">•</span>
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-neutral-400">
-                  {t.aboutPage?.axiomsBadge || "TIMELESS PRINCIPLES"}
-                </span>
-              </div>
-              <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] text-white uppercase">
-                {t.aboutPage?.axiomsTitle || "FOUNDATIONAL AXIOMS & MAXIMS"}
-              </h2>
-              <p className="font-sans text-base sm:text-lg text-neutral-400 italic">
-                {isHi
-                  ? "शाश्वत दार्शनिक सूत्र: यूनानी एवं लैटिन भाषा के अमर सिद्धांत जिन्होंने सभ्यता को दिशा दी"
-                  : "Canonical Greek & Latin maxims encoding humanity’s most profound breakthroughs."}
-              </p>
-            </div>
-
-            {/* Archival Maxims Ledger */}
-            <div className="divide-y divide-neutral-900">
-              {maxims.map((maxim, idx) => (
-                <div
-                  key={idx}
-                  className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start hover:bg-neutral-950/30 transition-colors px-2"
-                >
-                  <div className="lg:col-span-5 space-y-2">
-                    <div className="flex items-center gap-3 text-xs font-mono text-neutral-400">
-                      <span>AXIOM 0{idx + 1}</span>
-                      <span>•</span>
-                      <span>{maxim.language}</span>
-                    </div>
-
-                    <h3 className="font-serif-classic text-2xl sm:text-3xl font-bold text-white tracking-wide">
-                      {maxim.original}
-                    </h3>
-
-                    <p className="font-mono text-xs text-neutral-400 italic">
-                      [{maxim.transliteration}]
-                    </p>
-
-                    <p className="font-garamond text-lg text-neutral-200 font-medium italic pt-1">
-                      &ldquo;{maxim.translation}&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="lg:col-span-7 space-y-4 lg:border-l lg:border-neutral-900 lg:pl-8 flex flex-col justify-between h-full">
-                    <p className="font-sans text-base sm:text-lg text-neutral-300 leading-[1.8]">
-                      {maxim.context}
-                    </p>
-
-                    <div className="pt-3 border-t border-neutral-900 flex items-center justify-between text-xs font-mono">
-                      <div className="text-neutral-400">
-                        {maxim.authorId ? (
-                          <Link
-                            href={`/course/${maxim.authorId}`}
-                            className="text-neutral-200 underline hover:text-white transition-colors"
-                          >
-                            {maxim.author}
-                          </Link>
-                        ) : (
-                          <span>{maxim.author}</span>
-                        )}
-                        <span className="text-neutral-700 mx-2">•</span>
-                        <span>{maxim.date}</span>
-                      </div>
-
-                      <button
-                        onClick={() =>
-                          handleCopyMaxim(
-                            `${maxim.original} (${maxim.translation}) — ${maxim.author}`,
-                            `maxim-${idx}`
-                          )
-                        }
-                        className="text-neutral-400 hover:text-white transition-colors inline-flex items-center gap-1.5"
-                        title="Copy Maxim"
-                      >
-                        {copiedMaxim === `maxim-${idx}` ? (
-                          <>
-                            <Check className="w-3 h-3 text-emerald-400" />
-                            <span className="text-emerald-400">Copied</span>
-                          </>
-                        ) : (
-                          <>
-                            <Share2 className="w-3 h-3" />
+                            <Copy className="w-3.5 h-3.5" />
                             <span>Copy</span>
                           </>
                         )}
                       </button>
                     </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            {/* SECTION 03: TAXONOMY OF REASON */}
+            <section id="branches" className="scroll-mt-24 space-y-6">
+              <div className="space-y-1.5">
+                <span className="text-xs font-medium text-neutral-400">
+                  {t.aboutPage?.branchesBadge || "Taxonomy of reason"}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                  {t.aboutPage?.branchesTitle || "The Five Cardinal Branches"}
+                </h2>
+                <p className="text-sm text-neutral-400">
+                  {isHi
+                    ? "ज्ञान, अस्तित्व और कर्म का वर्गीकरण: दार्शनिक चिंतन के पांच आधार स्तंभ।"
+                    : "The core domains through which philosophical inquiry organizes reality."}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] divide-y divide-white/[0.06]">
+                {pillars.map((pillar) => (
+                  <article key={pillar.code} className="p-5 sm:p-6 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span className="px-2 py-0.5 rounded-md bg-white/[0.07] text-[11px] font-medium text-neutral-300">
+                          {pillar.code}
+                        </span>
+                        <h3 className="text-base sm:text-lg font-semibold text-white">
+                          {pillar.title}
+                        </h3>
+                      </div>
+                      <span className="text-xs text-neutral-400">{pillar.greekTerm}</span>
+                    </div>
+
+                    <p className="font-garamond text-lg text-neutral-100 italic">
+                      &ldquo;{pillar.question}&rdquo;
+                    </p>
+
+                    <p className="text-[15px] text-neutral-300 leading-relaxed">{pillar.desc}</p>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {pillar.keyProblems.map((prob) => (
+                        <span
+                          key={prob}
+                          className="px-2.5 py-1 rounded-full bg-white/[0.05] text-xs text-neutral-300"
+                        >
+                          {prob}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            {/* SECTION 04: DIALECTICAL INSTRUMENTS */}
+            <section id="instruments" className="scroll-mt-24 space-y-6">
+              <div className="space-y-1.5">
+                <span className="text-xs font-medium text-neutral-400">
+                  {t.aboutPage?.methodsBadge || "Methods of inquiry"}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                  {t.aboutPage?.methodsTitle || "The Dialectical Instruments"}
+                </h2>
+                <p className="text-sm text-neutral-400">
+                  {isHi
+                    ? "चार ऐतिहासिक पद्धतियां जिन्होंने अंधविश्वास को तर्क में बदला।"
+                    : "Procedural methods of Western skepticism, verification, and synthesis."}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {instruments.map((inst, idx) => (
+                  <article
+                    key={inst.id}
+                    className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 sm:p-6 flex flex-col justify-between gap-5"
+                  >
+                    <div className="space-y-3.5">
+                      <div className="flex items-center justify-between text-xs text-neutral-400">
+                        <span className="px-2 py-0.5 rounded-full bg-white/[0.06] text-neutral-300 font-medium">
+                          Method 0{idx + 1}
+                        </span>
+                        <span>{inst.origin}</span>
+                      </div>
+
+                      <div>
+                        <h3 className="text-lg font-semibold text-white">{inst.name}</h3>
+                        <p className="text-xs text-neutral-400 mt-0.5">
+                          {inst.originalName} •{" "}
+                          {inst.philosopherId ? (
+                            <Link
+                              href={`/course/${inst.philosopherId}`}
+                              className="text-neutral-300 hover:text-white underline underline-offset-4"
+                            >
+                              {inst.philosopher}
+                            </Link>
+                          ) : (
+                            inst.philosopher
+                          )}
+                        </p>
+                      </div>
+
+                      <p className="text-sm text-neutral-300 leading-relaxed">{inst.definition}</p>
+
+                      <ol className="space-y-2 pt-1">
+                        {inst.steps.map((step, sIdx) => (
+                          <li key={sIdx} className="flex items-start gap-2.5 text-xs text-neutral-300">
+                            <span className="w-5 h-5 rounded-full bg-white/[0.06] text-neutral-300 font-medium flex items-center justify-center shrink-0">
+                              {sIdx + 1}
+                            </span>
+                            <span className="pt-0.5">{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+
+                    <p className="pt-3 border-t border-white/[0.06] text-xs text-neutral-400">
+                      {inst.impact}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            {/* SECTION 05: IMMORTAL MAXIMS */}
+            <section id="maxims" className="scroll-mt-24 space-y-6">
+              <div className="space-y-1.5">
+                <span className="text-xs font-medium text-neutral-400">
+                  {t.aboutPage?.axiomsBadge || "Timeless principles"}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                  {t.aboutPage?.axiomsTitle || "Foundational Axioms & Maxims"}
+                </h2>
+                <p className="text-sm text-neutral-400">
+                  {isHi
+                    ? "यूनानी एवं लैटिन भाषा के अमर सिद्धांत जिन्होंने सभ्यता को दिशा दी।"
+                    : "Canonical Greek and Latin maxims encoding foundational breakthroughs."}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {maxims.map((maxim, idx) => (
+                  <article
+                    key={idx}
+                    className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 sm:p-6 flex flex-col justify-between gap-4"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-xs text-neutral-300">
+                          {maxim.language}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopyMaxim(
+                              `${maxim.original} (${maxim.translation}) — ${maxim.author}`,
+                              `maxim-${idx}`
+                            )
+                          }
+                          aria-label={`Copy ${maxim.transliteration}`}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs text-neutral-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+                        >
+                          {copiedMaxim === `maxim-${idx}` ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-emerald-400" />
+                              <span className="text-emerald-400">Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" />
+                              <span>Copy</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+
+                      <h3 className="font-garamond text-2xl font-semibold text-white">
+                        {maxim.original}
+                      </h3>
+                      <p className="text-xs text-neutral-400 italic">
+                        {maxim.transliteration} — &ldquo;{maxim.translation}&rdquo;
+                      </p>
+                      <p className="text-sm text-neutral-300 leading-relaxed pt-1">
+                        {maxim.context}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-white/[0.06] text-xs text-neutral-400 flex items-center justify-between">
+                      {maxim.authorId ? (
+                        <Link
+                          href={`/course/${maxim.authorId}`}
+                          className="text-neutral-200 hover:text-white hover:underline underline-offset-4"
+                        >
+                          {maxim.author}
+                        </Link>
+                      ) : (
+                        <span>{maxim.author}</span>
+                      )}
+                      <span>{maxim.date}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            {/* SECTION 06: 14 CANONICAL THINKERS */}
+            <section id="thinkers" className="scroll-mt-24 space-y-6">
+              <div className="space-y-1.5">
+                <span className="text-xs font-medium text-neutral-400">
+                  {isHi ? "दार्शनिक संग्रह" : "Canonical treatises"}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                  {isHi ? "14 महान विचारकों का संग्रह" : "The Fourteen Canonical Thinkers"}
+                </h2>
+                <p className="text-sm text-neutral-400">
+                  {isHi
+                    ? "प्रत्येक विचारक की जीवनी, मूल अवधारणाएं एवं अध्ययन पाठ्यक्रम पढ़ें।"
+                    : "Explore structured guides, biographies, and concepts across our archive."}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-sm">
+                    <thead>
+                      <tr className="border-b border-white/[0.08] text-xs font-medium text-neutral-400">
+                        <th className="py-3 px-4 w-10">#</th>
+                        <th className="py-3 px-4">{isHi ? "दार्शनिक" : "Thinker"}</th>
+                        <th className="py-3 px-4">{isHi ? "कालखंड" : "Dates & Era"}</th>
+                        <th className="py-3 px-4">{isHi ? "दर्शन धारा" : "Tradition"}</th>
+                        <th className="py-3 px-4 text-right">{isHi ? "पाठ्यक्रम" : "Guide"}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/[0.06]">
+                      {thinkersCatalog.map((thinker, tIdx) => (
+                        <tr key={thinker.id} className="hover:bg-white/[0.03] transition-colors">
+                          <td className="py-3.5 px-4 text-xs text-neutral-500 tabular-nums">
+                            {String(tIdx + 1).padStart(2, "0")}
+                          </td>
+                          <td className="py-3.5 px-4 font-medium text-white whitespace-nowrap">
+                            <Link
+                              href={`/course/${thinker.id}`}
+                              className="hover:underline underline-offset-4"
+                            >
+                              {thinker.name}
+                            </Link>
+                          </td>
+                          <td className="py-3.5 px-4 text-xs text-neutral-400 whitespace-nowrap">
+                            <div className="text-neutral-300">{thinker.dates}</div>
+                            <div>{thinker.era}</div>
+                          </td>
+                          <td className="py-3.5 px-4 text-xs text-neutral-300">
+                            {thinker.school}
+                          </td>
+                          <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                            <Link
+                              href={`/course/${thinker.id}`}
+                              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-xs font-medium text-white transition-colors"
+                            >
+                              <span>{isHi ? "पढ़ें" : "Read"}</span>
+                              <ChevronRight className="w-3 h-3" />
+                            </Link>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            {/* SECTION 07: GLOSSARY */}
+            <section id="glossary" className="scroll-mt-24 space-y-6">
+              <div className="space-y-1.5">
+                <span className="text-xs font-medium text-neutral-400">
+                  {isHi ? "शास्त्रीय शब्दावली" : "Scholarly apparatus"}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                  {isHi ? "दार्शनिक पारिभाषिक शब्दावली" : "Glossary of Classical Terms"}
+                </h2>
+                <p className="text-sm text-neutral-400">
+                  {isHi
+                    ? "पश्चिमी दर्शन के मूल यूनानी एवं लैटिन शब्दों की सटीक व्याख्या।"
+                    : "Core Greek and Latin nomenclature foundational to Western thought."}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {glossaryTerms.map((item, gIdx) => (
+                  <div
+                    key={gIdx}
+                    className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 space-y-1.5"
+                  >
+                    <h3 className="text-base font-semibold text-white">{item.term}</h3>
+                    <p className="text-xs text-neutral-400 italic">{item.trans}</p>
+                    <p className="text-sm text-neutral-300 leading-relaxed pt-1">{item.desc}</p>
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================
-            SECTION 06: THE 14 CANONICAL THINKERS INDEX (Encyclopedic Catalog)
-           ======================================================== */}
-        <section id="thinkers" className="scroll-mt-20 py-20 border-b border-neutral-900">
-          <div className="space-y-12">
-            <div className="space-y-3 pb-8 border-b border-neutral-900">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-neutral-400 tracking-widest font-bold">
-                  § 06
-                </span>
-                <span className="text-neutral-700">•</span>
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-neutral-400">
-                  {isHi ? "दार्शनिक महासंग्रह" : "CANONICAL TREATISES"}
-                </span>
+                ))}
               </div>
-              <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] text-white uppercase">
-                {isHi ? "14 महान विचारकों का संग्रह" : "THE FOURTEEN CANONICAL THINKERS"}
-              </h2>
-              <p className="font-sans text-base sm:text-lg text-neutral-400 italic">
-                {isHi
-                  ? "प्रत्येक विचारक की विस्तृत जीवनी, मूल अवधारणाएं एवं अध्ययन पाठ्यक्रम पढ़ें"
-                  : "Explore the comprehensive monographs, life odysseys, and curated modules in our archive."}
-              </p>
-            </div>
 
-            {/* Encyclopedia Index Table */}
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs font-mono">
-                <thead>
-                  <tr className="border-b border-neutral-800 text-neutral-400 uppercase tracking-widest">
-                    <th className="py-3 px-4">#</th>
-                    <th className="py-3 px-4">{isHi ? "दार्शनिक" : "Thinker"}</th>
-                    <th className="py-3 px-4">{isHi ? "कालखंड" : "Epoch & Dates"}</th>
-                    <th className="py-3 px-4">{isHi ? "दर्शन धारा" : "Tradition & Legacy"}</th>
-                    <th className="py-3 px-4 text-right">{isHi ? "पाठ्यक्रम" : "Dossier"}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-neutral-900">
-                  {thinkersCatalog.map((thinker, tIdx) => (
-                    <tr
-                      key={thinker.id}
-                      className="hover:bg-neutral-950 transition-colors group"
-                    >
-                      <td className="py-3.5 px-4 text-neutral-400">
-                        {String(tIdx + 1).padStart(2, "0")}
-                      </td>
-                      <td className="py-3.5 px-4 font-serif-classic text-base text-white font-bold group-hover:text-neutral-200">
-                        <Link
-                          href={`/course/${thinker.id}`}
-                          className="hover:underline flex items-center gap-1.5"
-                        >
-                          <span>{thinker.name}</span>
-                          <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                        </Link>
-                      </td>
-                      <td className="py-3.5 px-4 text-neutral-400">
-                        <div>{thinker.dates}</div>
-                        <div className="text-neutral-400 text-[11px]">{thinker.era}</div>
-                      </td>
-                      <td className="py-3.5 px-4 text-neutral-300">
-                        {thinker.school}
-                      </td>
-                      <td className="py-3.5 px-4 text-right">
-                        <Link
-                          href={`/course/${thinker.id}`}
-                          className="inline-flex items-center gap-1 px-3 py-1 border border-neutral-800 hover:border-white text-neutral-300 hover:text-white uppercase tracking-wider text-[11px] transition-colors"
-                        >
-                          <span>Read Dossier</span>
-                          <ChevronRight className="w-3 h-3" />
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        {/* ========================================================
-            SECTION 07: SCHOLARLY APPARATUS & GLOSSARY
-           ======================================================== */}
-        <section id="glossary" className="scroll-mt-20 py-20 border-b border-neutral-900">
-          <div className="space-y-12">
-            <div className="space-y-3 pb-8 border-b border-neutral-900">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs text-neutral-400 tracking-widest font-bold">
-                  § 07
+              <div className="rounded-2xl border border-white/[0.06] bg-white/[0.015] p-5 space-y-1.5">
+                <span className="text-xs font-medium text-neutral-300 block">
+                  {isHi ? "अकादमिक संदर्भ एवं उद्धरण निर्देश" : "Scholarly provenance"}
                 </span>
-                <span className="text-neutral-700">•</span>
-                <span className="font-mono text-xs uppercase tracking-[0.3em] text-neutral-400">
-                  {isHi ? "शास्त्रीय शब्दावली" : "SCHOLARLY APPARATUS"}
-                </span>
+                <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                  {isHi
+                    ? "यह डिजिटल आर्काइव शास्त्रीय ग्रंथों, अकादमिक शोध एवं ऐतिहासिक मूल पाठों पर आधारित है। सुकरात के संवादों के लिए प्लेटो के आरंभिक संवाद, ज्ञानमीमांसा के लिए देकार्त के 'मेडिटेशन्स' एवं कांट की 'क्रिटिक ऑफ प्योर रीज़न', तथा अस्तित्ववाद के लिए नीत्शे एवं कामू के मूल ग्रंथों का उपयोग किया गया है।"
+                    : "Curated from primary canonical sources including the Platonic Dialogues, Aristotle's Organon and Nicomachean Ethics, Descartes' Meditationes, Spinoza's Ethica, Kant's Kritik der reinen Vernunft, and Nietzsche's collected works."}
+                </p>
               </div>
-              <h2 className="font-serif-classic text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[0.08em] text-white uppercase">
-                {isHi ? "दार्शनिक पारिभाषिक शब्दावली" : "GLOSSARY OF CLASSICAL TERMS"}
-              </h2>
-              <p className="font-sans text-base sm:text-lg text-neutral-400 italic">
-                {isHi
-                  ? "पश्चिमी दर्शन के मूल यूनानी एवं लैटिन शब्दों की सटीक व्याख्या"
-                  : "Critical nomenclature foundational to Western dialectics and metaphysics."}
-              </p>
-            </div>
+            </section>
 
-            {/* Glossary definition list */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-neutral-300">
-              {glossaryTerms.map((item, gIdx) => (
-                <div key={gIdx} className="space-y-2 border-l border-neutral-800 pl-4 py-1">
-                  <h3 className="font-serif-classic text-lg font-bold text-white uppercase tracking-wider">
-                    {item.term}
-                  </h3>
-                  <p className="font-mono text-xs text-neutral-400 italic">
-                    {item.trans}
-                  </p>
-                  <p className="font-sans text-sm text-neutral-300 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* Citation & Methodology Note */}
-            <div className="pt-8 border-t border-neutral-900 text-xs font-mono text-neutral-400 space-y-2">
-              <span className="uppercase tracking-widest block font-semibold text-neutral-400">
-                {isHi ? "अकादमिक संदर्भ एवं उद्धरण निर्देश:" : "Scholarly Citation & Archive Provenance:"}
+            {/* SECTION 08: CALL TO INQUIRY */}
+            <section className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-8 sm:p-10 text-center space-y-4">
+              <span className="text-xs font-medium text-neutral-400 block">
+                {isHi ? "दार्शनिक परंपरा में प्रवेश" : "Start exploring"}
               </span>
-              <p className="font-sans text-sm text-neutral-400 leading-relaxed">
-                {isHi
-                  ? "यह डिजिटल आर्काइव शास्त्रीय ग्रंथों, अकादमिक शोध एवं ऐतिहासिक मूल पाठों पर आधारित है। सुकरात के संवादों के लिए प्लेटो के आरंभिक संवाद, ज्ञानमीमांसा के लिए देकार्त के 'मेडिटेशन्स' एवं कांट की 'क्रिटिक ऑफ प्योर रीज़न', तथा अस्तित्ववाद के लिए नीत्शे एवं कामू के मूल ग्रंथों का उपयोग किया गया है।"
-                  : "Curated in accordance with standard classical reference methodology. Primary sources referenced include the Platonic Dialogues, Aristotle's Organon and Nicomachean Ethics, Descartes' Meditationes de Prima Philosophia, Spinoza's Ethica Ordine Geometrico Demonstrata, Kant's Kritik der reinen Vernunft, and the Nietzschean Gesamtausgabe."}
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                {t.aboutPage?.ctaTitle || "Begin Your Dialectical Inquiry"}
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-400 max-w-xl mx-auto leading-relaxed">
+                {t.aboutPage?.ctaBody ||
+                  "Examine our curated monographs on 14 legendary thinkers spanning from Antiquity to Modernity."}
               </p>
-            </div>
+              <div className="pt-2 flex flex-wrap justify-center gap-3">
+                <Link
+                  href="/#courses"
+                  className="px-6 py-2.5 rounded-full bg-white text-black text-sm font-medium hover:bg-neutral-200 transition-colors"
+                >
+                  {t.aboutPage?.ctaButton || "Explore 14 Thinkers"}
+                </Link>
+                <Link
+                  href="/"
+                  className="px-6 py-2.5 rounded-full border border-white/[0.12] hover:bg-white/[0.06] text-sm font-medium text-neutral-200 transition-colors"
+                >
+                  {isHi ? "मुख्य पृष्ठ" : "Back to Home"}
+                </Link>
+              </div>
+            </section>
           </div>
-        </section>
-
-        {/* ========================================================
-            SECTION 08: CALL TO INQUIRY (Elegant Monograph Coda)
-           ======================================================== */}
-        <section className="py-24 text-center space-y-8">
-          <div className="max-w-3xl mx-auto space-y-6">
-            <span className="text-xs uppercase font-mono tracking-[0.3em] text-neutral-400 font-semibold block">
-              {isHi ? "दार्शनिक परंपरा में प्रवेश" : "THE CANON AWAITS YOUR INQUIRY"}
-            </span>
-
-            <h2 className="font-serif-classic text-3xl sm:text-5xl font-bold tracking-[0.12em] text-white uppercase leading-tight">
-              {t.aboutPage?.ctaTitle || "BEGIN YOUR DIALECTICAL INQUIRY"}
-            </h2>
-
-            <p className="font-sans text-base sm:text-lg text-neutral-300 leading-relaxed">
-              {t.aboutPage?.ctaBody ||
-                "Examine our curated monographs on 14 legendary thinkers spanning from Antiquity to Modernity."}
-            </p>
-
-            <div className="pt-4 flex flex-wrap justify-center gap-4">
-              <Link
-                href="/#courses"
-                className="px-8 py-3.5 bg-white text-black font-serif-classic text-xs uppercase tracking-[0.25em] font-bold hover:bg-neutral-200 transition-colors shadow-lg"
-              >
-                {t.aboutPage?.ctaButton || "EXPLORE THE 14 THINKERS"}
-              </Link>
-              <Link
-                href="/"
-                className="px-8 py-3.5 border border-neutral-800 hover:border-white text-neutral-300 hover:text-white text-xs uppercase tracking-[0.25em] font-mono transition-colors"
-              >
-                {isHi ? "अकादमी मुख्य पृष्ठ" : "Return to Academy Home"}
-              </Link>
-            </div>
-          </div>
-        </section>
+        </div>
       </main>
 
-      {/* Global Minimalist Footer */}
       <Footer />
 
-      {/* Interactive Modals */}
       <DailyWisdomModal
         isOpen={dailyWisdomOpen}
         onClose={() => setDailyWisdomOpen(false)}
