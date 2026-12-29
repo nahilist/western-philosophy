@@ -390,3 +390,136 @@ html[data-theme="light"] body.focus-monastery-active {
   box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.08);
 }
 
+/* ==========================================================================
+   Animated Western Philosophy Auth Split-Card
+   ========================================================================== */
+@keyframes auth-card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes auth-field-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes auth-kenburns {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.11) translate3d(-1.2%, -1.5%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes auth-eye-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes auth-beam-sweep {
+  0% {
+    transform: translateX(-120%) rotate(18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.28;
+  }
+  65% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translateX(180%) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes auth-mote-rise {
+  0% {
+    transform: translateY(16px) translateX(0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-140px) translateX(12px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes auth-seam-glow {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.auth-card-enter {
+  animation: auth-card-enter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.auth-field-enter {
+  animation: auth-field-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.auth-kenburns {
+  animation: auth-kenburns 18s ease-in-out infinite;
+}
+
+.auth-eye-pulse {
+  animation: auth-eye-pulse 4.8s ease-in-out infinite;
+}
+
+.auth-beam-sweep {
+  animation: auth-beam-sweep 9.5s ease-in-out infinite;
+}
+
+.auth-mote {
+  animation: auth-mote-rise var(--mote-dur, 8s) linear var(--mote-delay, 0s) infinite;
+}
+
+.auth-seam-glow {
+  animation: auth-seam-glow 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card-enter,
+  .auth-field-enter,
+  .auth-kenburns,
+  .auth-eye-pulse,
+  .auth-beam-sweep,
+  .auth-mote,
+  .auth-seam-glow {
+    animation: none !important;
+  }
+}
+
