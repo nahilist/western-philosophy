@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Menu, X, Volume2, VolumeX, Sun, Moon, User } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, X, Volume2, VolumeX, Sun, Moon } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import { NavbarLanguageTranslator } from "@/components/LanguageTranslator";
-import ThemeToggle from "@/components/ThemeToggle";
 import ScrollGauge from "@/components/ScrollGauge";
 
 interface NavbarProps {
@@ -25,6 +25,7 @@ export default function Navbar({
   void _onOpenDailyWisdom;
   void _onOpenDilemma;
 
+  const pathname = usePathname();
   const { user, openAuthModal } = useAuth();
   const { t, language } = useLanguage();
   const { theme, toggleTheme } = useTheme();
@@ -33,234 +34,264 @@ export default function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [audioPlaying, setAudioPlaying] = useState(false);
+  const audioCtxRef = useRef<AudioContext | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    return () => {
+      audioCtxRef.current?.close().catch(() => {});
+    };
+  }, []);
+
   const toggleSound = () => {
     if (audioPlaying) {
+      audioCtxRef.current?.close().catch(() => {});
+      audioCtxRef.current = null;
       setAudioPlaying(false);
-    } else {
-      try {
-        const audioCtx = new (window.AudioContext ||
-          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(108, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        setAudioPlaying(true);
-      } catch {
-        setAudioPlaying(false);
-      }
+      return;
+    }
+
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const audioCtx = new AudioCtx();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(108, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      audioCtxRef.current = audioCtx;
+      setAudioPlaying(true);
+    } catch {
+      setAudioPlaying(false);
     }
   };
 
   const navItems = [
-    { href: "/#home", label: t.nav.home },
-    { href: "/philosophers", label: t.nav.thinkers },
-    { href: "/#matrix", label: t.nav.mindMap },
-    { href: "/about", label: t.nav.about },
-    { href: "/contact", label: t.nav.contact },
+    { href: "/#home", label: t.nav.home, active: pathname === "/" },
+    {
+      href: "/philosophers",
+      label: t.nav.thinkers,
+      active: pathname.startsWith("/philosophers") || pathname.startsWith("/course"),
+    },
+    { href: "/#matrix", label: t.nav.mindMap, active: false },
+    { href: "/about", label: t.nav.about, active: pathname === "/about" },
+    { href: "/contact", label: t.nav.contact, active: pathname === "/contact" },
   ];
+
+  const userInitial = (user?.name?.trim().charAt(0) || "A").toUpperCase();
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 w-full ${
-        scrolled ? "ios-glass-nav-scrolled py-3.5" : "ios-glass-nav py-4 sm:py-5"
+      className={`fixed top-0 left-0 right-0 z-50 h-14 sm:h-16 transition-[background-color,border-color,box-shadow] duration-300 ${
+        scrolled ? "ios-glass-nav-scrolled" : "ios-glass-nav"
       }`}
     >
       <ScrollGauge />
-      <div className="w-full px-4 sm:px-10 lg:px-20 xl:px-28 2xl:px-36 flex items-center justify-between gap-3">
-        {/* Brand Logo */}
+      <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        {/* Brand */}
         <Link
           href="/"
-          className="group flex items-center gap-1.5 sm:gap-2 tracking-[0.2em] sm:tracking-[0.25em] text-sm sm:text-base font-semibold text-white transition-opacity hover:opacity-80 shrink-0"
+          className="group inline-flex items-center gap-1.5 text-white hover:opacity-80 transition-opacity shrink-0"
         >
-          <span className="font-serif-classic font-bold tracking-[0.22em] sm:tracking-[0.3em]">
+          <span className="font-serif-classic text-[15px] font-semibold tracking-[0.2em]">
             PHILOSOPHY
           </span>
-          <span className="text-neutral-400 group-hover:text-white transition-colors text-lg font-light">
+          <span className="text-neutral-400 group-hover:text-white transition-colors text-base font-light">
             Φ
           </span>
         </Link>
 
-        {/* Desktop Navigation — Title Case */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-2 lg:gap-4">
+        {/* Desktop Primary Links */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="px-3.5 py-1.5 rounded-full text-sm font-medium tracking-[0.04em] text-neutral-300 hover:text-white hover:bg-white/10 transition-all duration-200"
+              aria-current={item.active ? "page" : undefined}
+              className={`px-3.5 py-1.5 rounded-full text-[13.5px] font-medium whitespace-nowrap transition-colors ${
+                item.active
+                  ? "text-white bg-white/[0.09]"
+                  : "text-neutral-400 hover:text-white hover:bg-white/[0.05]"
+              }`}
             >
               {item.label}
             </Link>
           ))}
-          {user ? (
-            <Link
-              href="/account"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2.5 text-sm text-neutral-200 hover:text-white py-2 border-t border-neutral-900/70"
-            >
-              <User className="w-4 h-4 text-neutral-300" />
-              <span>{isHi ? "मेरा खाता" : "Account"}</span>
-            </Link>
-          ) : (
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openAuthModal();
-              }}
-              className="flex items-center gap-2.5 text-sm text-neutral-200 hover:text-white py-2 border-t border-neutral-900/70 cursor-pointer"
-            >
-              <User className="w-4 h-4 text-neutral-300" />
-              <span>{isHi ? "अकादमी में प्रवेश करें" : "Sign In"}</span>
-            </button>
-          )}
         </nav>
 
-        {/* Right Controls: Theme Toggle + Language Switcher + Ambience + Mobile Drawer Trigger */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {/* Right Utility Cluster + Identity CTA */}
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={toggleSound}
             title={audioPlaying ? "Silence Ambience" : "Enable Ambient Resonance"}
             aria-label={audioPlaying ? "Silence Ambience" : "Enable Ambient Resonance"}
-            className="hidden sm:inline-flex p-2 rounded-full ios-glass-pill text-neutral-300 hover:text-white transition-all cursor-pointer"
+            aria-pressed={audioPlaying}
+            className={`hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-full transition-colors cursor-pointer ${
+              audioPlaying
+                ? "text-white bg-white/[0.1]"
+                : "text-neutral-400 hover:text-white hover:bg-white/[0.07]"
+            }`}
           >
-            {audioPlaying ? (
-              <Volume2 className="w-3.5 h-3.5 text-neutral-200" />
-            ) : (
-              <VolumeX className="w-3.5 h-3.5" />
-            )}
+            {audioPlaying ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
           </button>
 
-          {/* Night / Day Mode Switcher */}
-          <ThemeToggle />
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title={
+              isDay
+                ? isHi
+                  ? "नाइट मोड चालू करें"
+                  : "Switch to Night Mode"
+                : isHi
+                ? "डे मोड चालू करें"
+                : "Switch to Day Mode"
+            }
+            aria-label={
+              isDay
+                ? isHi
+                  ? "नाइट मोड चालू करें"
+                  : "Switch to Night Mode"
+                : isHi
+                ? "डे मोड चालू करें"
+                : "Switch to Day Mode"
+            }
+            className="inline-flex items-center justify-center w-8 h-8 rounded-full text-neutral-400 hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer"
+          >
+            {isDay ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+          </button>
 
-          {/* Single EN | हिंदी Switcher shared across Desktop & Mobile */}
           <NavbarLanguageTranslator />
+
+          <span aria-hidden="true" className="hidden sm:block h-4 w-px bg-white/[0.12] mx-1" />
 
           {user ? (
             <Link
               href="/account"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full ios-glass-pill text-xs font-medium tracking-wider text-neutral-200 hover:text-white transition-all"
+              aria-current={pathname === "/account" ? "page" : undefined}
+              className={`hidden sm:inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full border text-[13px] font-medium transition-colors ${
+                pathname === "/account"
+                  ? "bg-white/[0.12] border-white/[0.2] text-white"
+                  : "bg-white/[0.06] border-white/[0.1] text-white hover:bg-white/[0.11]"
+              }`}
             >
-              <User className="w-3.5 h-3.5" />
+              <span className="w-6 h-6 rounded-full bg-white text-black text-[11px] font-semibold flex items-center justify-center">
+                {userInitial}
+              </span>
               <span>{isHi ? "खाता" : "Account"}</span>
             </Link>
           ) : (
             <button
               type="button"
               onClick={() => openAuthModal()}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full ios-glass-pill text-xs font-medium tracking-wider text-neutral-200 hover:text-white transition-all cursor-pointer"
+              className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-full bg-white text-black hover:bg-neutral-200 text-[13px] font-medium transition-colors cursor-pointer"
             >
-              <User className="w-3.5 h-3.5" />
-              <span>{isHi ? "प्रवेश" : "Sign In"}</span>
+              {isHi ? "प्रवेश" : "Sign In"}
             </button>
           )}
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-full ios-glass-pill text-neutral-200 hover:text-white focus:outline-none cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full text-neutral-300 hover:text-white hover:bg-white/[0.07] transition-colors cursor-pointer"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer — Frosted iOS Glass */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden absolute inset-x-0 top-full ios-glass-drawer px-6 py-6 flex flex-col gap-3"
+          className="md:hidden absolute inset-x-0 top-full ios-glass-drawer px-4 py-4 flex flex-col gap-1"
         >
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={item.active ? "page" : undefined}
               onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium tracking-[0.06em] text-neutral-200 hover:text-white py-1.5 border-b border-neutral-900/70 last:border-b-0 transition-colors"
+              className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                item.active
+                  ? "text-white bg-white/[0.09]"
+                  : "text-neutral-300 hover:text-white hover:bg-white/[0.05]"
+              }`}
             >
               {item.label}
             </Link>
           ))}
 
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="mt-1 flex items-center gap-2.5 text-sm text-neutral-300 hover:text-white py-2 cursor-pointer"
-          >
-            {isDay ? (
-              <Moon className="w-4 h-4 text-neutral-300" />
-            ) : (
-              <Sun className="w-4 h-4 text-neutral-300" />
-            )}
-            <span>
-              {isHi
-                ? isDay
-                  ? "नाइट मोड (काला पृष्ठ) चालू करें"
-                  : "डे मोड (सफ़ेद पृष्ठ) चालू करें"
-                : isDay
-                ? "Switch to Night Mode"
-                : "Switch to Day Mode"}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleSound}
-            className="flex items-center gap-2.5 text-sm text-neutral-300 hover:text-white py-2 cursor-pointer"
-          >
-            {audioPlaying ? (
-              <Volume2 className="w-4 h-4 text-neutral-200" />
-            ) : (
-              <VolumeX className="w-4 h-4 text-neutral-400" />
-            )}
-            <span>
-              {isHi
-                ? audioPlaying
-                  ? "पार्श्व ध्वनि बंद करें"
-                  : "शांत परिवेश ध्वनि चालू करें"
-                : audioPlaying
-                ? "Mute Ambient Sound"
-                : "Play Ambient Sound"}
-            </span>
-          </button>
-          {user ? (
-            <Link
-              href="/account"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2.5 text-sm text-neutral-200 hover:text-white py-2 border-t border-neutral-900/70"
-            >
-              <User className="w-4 h-4 text-neutral-300" />
-              <span>{isHi ? "मेरा खाता" : "Account"}</span>
-            </Link>
-          ) : (
+          <div className="mt-2 pt-3 border-t border-white/[0.08] flex flex-col gap-2">
             <button
               type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openAuthModal();
-              }}
-              className="flex items-center gap-2.5 text-sm text-neutral-200 hover:text-white py-2 border-t border-neutral-900/70 cursor-pointer"
+              onClick={toggleSound}
+              className="flex items-center justify-between px-3.5 py-2 rounded-xl text-sm text-neutral-300 hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
             >
-              <User className="w-4 h-4 text-neutral-300" />
-              <span>{isHi ? "अकादमी में प्रवेश करें" : "Sign In"}</span>
+              <span className="flex items-center gap-2.5">
+                {audioPlaying ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                <span>
+                  {isHi
+                    ? audioPlaying
+                      ? "पार्श्व ध्वनि बंद करें"
+                      : "शांत ध्वनि चालू करें"
+                    : audioPlaying
+                    ? "Ambient Sound On"
+                    : "Ambient Sound Off"}
+                </span>
+              </span>
+              <span className="text-xs text-neutral-400">
+                {audioPlaying ? (isHi ? "चालू" : "On") : isHi ? "बंद" : "Off"}
+              </span>
             </button>
-          )}
+
+            {user ? (
+              <Link
+                href="/account"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.07] text-sm font-medium text-white hover:bg-white/[0.12] transition-colors"
+              >
+                <span className="w-6 h-6 rounded-full bg-white text-black text-[11px] font-semibold flex items-center justify-center">
+                  {userInitial}
+                </span>
+                <span>{isHi ? "मेरा खाता" : "Account"}</span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openAuthModal();
+                }}
+                className="w-full py-2.5 rounded-full bg-white text-black text-sm font-medium hover:bg-neutral-200 transition-colors cursor-pointer"
+              >
+                {isHi ? "अकादमी में प्रवेश करें" : "Sign In"}
+              </button>
+            )}
+          </div>
         </nav>
       )}
     </header>

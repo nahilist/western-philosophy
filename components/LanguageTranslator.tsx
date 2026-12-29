@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Languages, Check, Globe } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
-// 1. NAVBAR TRANSLATOR BUTTON (Minimalist dark luxury pill)
+// 1. NAVBAR TRANSLATOR BUTTON (Minimal segmented switch)
 export function NavbarLanguageTranslator({ className = "" }: { className?: string }) {
   const { language, setLanguage } = useLanguage();
 
@@ -12,37 +12,33 @@ export function NavbarLanguageTranslator({ className = "" }: { className?: strin
     <div
       role="group"
       aria-label="Language switcher"
-      className={`inline-flex items-center rounded-full ios-glass-pill p-0.5 text-xs font-serif-classic transition-all duration-300 ${className}`}
+      className={`inline-flex items-center h-8 rounded-full bg-white/[0.06] p-0.5 text-xs font-sans ${className}`}
       title={language === "hi" ? "हिंदी सक्रिय है (Switch to English)" : "Switch to Hindi (हिंदी में बदलें)"}
     >
       <button
         type="button"
         onClick={() => setLanguage("en")}
         aria-pressed={language === "en"}
-        className={`flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full uppercase tracking-wider text-xs transition-all duration-300 cursor-pointer ${
+        className={`px-2.5 h-7 rounded-full text-xs font-medium tracking-wide transition-colors cursor-pointer ${
           language === "en"
-            ? "bg-white text-black font-bold shadow-sm"
-            : "text-neutral-300 hover:text-white font-medium"
+            ? "bg-white text-black"
+            : "text-neutral-400 hover:text-white"
         }`}
       >
-        <span>EN</span>
+        EN
       </button>
 
       <button
         type="button"
         onClick={() => setLanguage("hi")}
         aria-pressed={language === "hi"}
-        className={`flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1 rounded-full text-xs transition-all duration-300 cursor-pointer ${
+        className={`px-2.5 h-7 rounded-full text-xs font-medium transition-colors cursor-pointer ${
           language === "hi"
-            ? "bg-white text-black font-bold shadow-sm"
-            : "text-neutral-300 hover:text-white font-medium"
+            ? "bg-white text-black"
+            : "text-neutral-400 hover:text-white"
         }`}
       >
-        <Globe className="w-3.5 h-3.5 hidden sm:block" />
-        <span>हिंदी</span>
-        {language === "hi" && (
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-        )}
+        हिंदी
       </button>
     </div>
   );

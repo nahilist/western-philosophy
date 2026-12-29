@@ -28,10 +28,10 @@ export default function ScrollGauge() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-[60] h-[1.5px] bg-neutral-950 pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-[60] h-[1.5px] bg-transparent pointer-events-none"
     >
       <div
-        className="h-full bg-white transition-[width] duration-150 ease-out will-change-[width] opacity-90"
+        className="h-full bg-white transition-[width] duration-150 ease-out will-change-[width] opacity-85"
         style={{ width: `${progress}%` }}
       />
     </div>
