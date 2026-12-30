@@ -33,13 +33,22 @@ function fallbackFullName(user: User): string {
   return "Philosopher";
 }
 
+function fallbackFavoriteTradition(user: User): string {
+  const raw = user.user_metadata?.favorite_tradition;
+  if (typeof raw === "string") {
+    const trimmed = raw.trim().slice(0, 50);
+    if (trimmed) return trimmed;
+  }
+  return "Rationalism";
+}
+
 function buildFallbackProfile(user: User, now = new Date().toISOString()) {
   return {
     id: user.id,
     email: user.email?.trim() ?? "",
     full_name: fallbackFullName(user),
     avatar_url: sanitizeAvatarUrl(user.user_metadata?.avatar_url ?? user.user_metadata?.picture),
-    favorite_tradition: "Rationalism",
+    favorite_tradition: fallbackFavoriteTradition(user),
     created_at: user.created_at ?? now,
     updated_at: user.updated_at ?? now,
   };
@@ -119,12 +128,21 @@ export async function PATCH(request: Request) {
       .select(PROFILE_COLUMNS)
       .single();
 
-    if (createError || !created) {
-      console.error("[Account Profile] Provisioning failed", createError?.code);
-      return jsonError("Unable to update profile.", "DATABASE_ERROR", 500);
+    if (!createError && created) return jsonSuccess(created);
+
+    // shortcut: when deployed without SUPABASE_SECRET_KEY and before migration 0004 restores INSERT on profiles, persist via Auth user_metadata; remove once 0004/secret key is deployed.
+    if (createError?.code === "42501") {
+      const { data: updatedAuth, error: authError } = await auth.supabase.auth.updateUser({
+        data: validation.data,
+      });
+      if (!authError && updatedAuth.user) {
+        return jsonSuccess(buildFallbackProfile(updatedAuth.user, now));
+      }
+      console.error("[Account Profile] Auth metadata fallback failed", authError?.message);
     }
 
-    return jsonSuccess(created);
+    console.error("[Account Profile] Provisioning failed", createError?.code);
+    return jsonError("Unable to update profile.", "DATABASE_ERROR", 500);
   } catch (error) {
     if (error instanceof RequestBodyError) return requestBodyErrorResponse(error);
     console.error("[Account Profile] PATCH failed", error);

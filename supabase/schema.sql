@@ -433,7 +433,7 @@ create unique index if not exists idx_bookmarks_unique_user_course
   on public.user_bookmarks (user_id, course_id);
 
 revoke all on public.profiles from anon, authenticated;
-grant select, update on public.profiles to authenticated;
+grant select, insert, update on public.profiles to authenticated;
 revoke all on public.user_course_progress from anon, authenticated;
 grant select, insert, update, delete on public.user_course_progress to authenticated;
 revoke all on public.user_bookmarks from anon, authenticated;
@@ -454,6 +454,9 @@ drop policy if exists "Users can view their own profile" on public.profiles;
 drop policy if exists "Users can update their own profile" on public.profiles;
 create policy "Users can view their own profile"
   on public.profiles for select to authenticated using ((select auth.uid()) = id);
+create policy "Users can insert their own profile"
+  on public.profiles for insert to authenticated
+  with check ((select auth.uid()) = id);
 create policy "Users can update their own profile"
   on public.profiles for update to authenticated
   using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
