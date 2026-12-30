@@ -19,6 +19,7 @@ interface AuthContextType {
   signInWithOAuth: (provider: "google" | "github") => Promise<{ success: boolean; error?: string }>;
   resetPassword: (email: string) => Promise<{ success: boolean; error?: string }>;
   updatePassword: (password: string) => Promise<{ success: boolean; error?: string }>;
+  syncUserName: (name: string) => Promise<void>;
   resendConfirmation: (email: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => Promise<void>;
   openAuthModal: (pendingCourseId?: string) => void;
@@ -249,6 +250,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const syncUserName = async (name: string) => {
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    setUser((prev) => (prev ? { ...prev, name: trimmed } : null));
+    const { isConfigured, client: supabase } = createClient();
+    if (!isConfigured || !supabase) return;
+    try {
+      await supabase.auth.updateUser({ data: { full_name: trimmed } });
+    } catch {
+      // Best-effort metadata sync; profiles table remains the saved source of truth.
+    }
+  };
+
   const resendConfirmation = async (email: string): Promise<{ success: boolean; error?: string }> => {
     const validation = emailSchema.safeParse(email);
     if (!validation.success) {
@@ -302,6 +316,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         signInWithOAuth,
         resetPassword,
         updatePassword,
+        syncUserName,
         resendConfirmation,
         logout,
         openAuthModal,

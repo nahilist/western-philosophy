@@ -47,7 +47,7 @@ interface AccountModalProps {
 type TabType = "overview" | "progress" | "bookmarks" | "reflections" | "settings";
 
 export default function AccountModal({ isOpen, onClose }: AccountModalProps) {
-  const { user, logout, isSupabaseConnected } = useAuth();
+  const { user, logout, syncUserName, isSupabaseConnected } = useAuth();
   const { language } = useLanguage();
   const isHi = language === "hi";
 
@@ -64,6 +64,7 @@ export default function AccountModal({ isOpen, onClose }: AccountModalProps) {
   const [editTradition, setEditTradition] = useState("Rationalism");
   const [savingProfile, setSavingProfile] = useState(false);
   const [saveSuccessMsg, setSaveSuccessMsg] = useState<string | null>(null);
+  const [saveErrorMsg, setSaveErrorMsg] = useState<string | null>(null);
 
   // Fetch all user information
   const loadUserData = async () => {
@@ -91,12 +92,14 @@ export default function AccountModal({ isOpen, onClose }: AccountModalProps) {
     }
   };
 
+  const userId = user?.id;
+
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      if (isOpen && user) void loadUserData();
+      if (isOpen && userId) void loadUserData();
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [isOpen, user]);
+  }, [isOpen, userId]);
 
   if (!isOpen || !user) return null;
 
@@ -104,6 +107,7 @@ export default function AccountModal({ isOpen, onClose }: AccountModalProps) {
     e.preventDefault();
     setSavingProfile(true);
     setSaveSuccessMsg(null);
+    setSaveErrorMsg(null);
 
     const res = await updateUserProfile({
       full_name: editName,
@@ -111,21 +115,20 @@ export default function AccountModal({ isOpen, onClose }: AccountModalProps) {
     });
     setSavingProfile(false);
 
-    if (res.success) {
-      setProfile((prev) =>
-        prev
-          ? {
-              ...prev,
-              full_name: editName,
-              favorite_tradition: editTradition,
-            }
-          : null
-      );
+    if (res.success && res.data) {
+      setProfile(res.data);
+      setEditName(res.data.full_name);
+      setEditTradition(res.data.favorite_tradition || "Rationalism");
+      void syncUserName(res.data.full_name);
       setIsEditing(false);
       setSaveSuccessMsg(
         isHi ? "प्रोफ़ाइल सफलतापूर्वक अपडेट हो गई।" : "Profile identity updated successfully."
       );
       setTimeout(() => setSaveSuccessMsg(null), 3500);
+    } else {
+      setSaveErrorMsg(
+        res.error || (isHi ? "प्रोफ़ाइल अपडेट नहीं हो सकी।" : "Unable to update profile.")
+      );
     }
   };
 
@@ -272,6 +275,11 @@ export default function AccountModal({ isOpen, onClose }: AccountModalProps) {
             <div className="p-3.5 bg-neutral-900 border border-neutral-700 text-neutral-200 text-xs flex items-center gap-2">
               <Check className="w-4 h-4 text-emerald-400 flex-shrink-0" />
               <span>{saveSuccessMsg}</span>
+            </div>
+          )}
+          {saveErrorMsg && (
+            <div role="alert" className="p-3.5 bg-red-950/40 border border-red-800/60 text-red-200 text-xs">
+              {saveErrorMsg}
             </div>
           )}
 

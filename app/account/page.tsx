@@ -56,7 +56,7 @@ const VALID_TABS: readonly TabType[] = [
 function AccountContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, openAuthModal, logout, updatePassword, isSupabaseConnected } = useAuth();
+  const { user, openAuthModal, logout, updatePassword, syncUserName, isSupabaseConnected } = useAuth();
   const { language } = useLanguage();
   const isHi = language === "hi";
 
@@ -116,17 +116,18 @@ function AccountContent() {
     }
   };
 
+  const userId = user?.id;
+
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      if (user) {
-        setEditName((prev) => prev || user.name || "");
+      if (userId) {
         void loadUserData();
       } else {
         setLoading(false);
       }
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [user]);
+  }, [userId]);
 
   const handleUpdatePassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -168,16 +169,11 @@ function AccountContent() {
     });
     setSavingProfile(false);
 
-    if (res.success) {
-      setProfile((prev) =>
-        prev
-          ? {
-              ...prev,
-              full_name: editName,
-              favorite_tradition: editTradition,
-            }
-          : null
-      );
+    if (res.success && res.data) {
+      setProfile(res.data);
+      setEditName(res.data.full_name);
+      setEditTradition(res.data.favorite_tradition || "Rationalism");
+      void syncUserName(res.data.full_name);
       setProfileStatus({
         type: "ok",
         msg: isHi ? "प्रोफ़ाइल अपडेट हो गई।" : "Changes saved.",

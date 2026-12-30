@@ -180,16 +180,20 @@ export async function updateUserProfile(updates: {
   favorite_tradition?: string;
 }) {
   const payload = {
-    ...(updates.full_name ? { full_name: updates.full_name.slice(0, 100).trim() } : {}),
-    ...(updates.favorite_tradition
-      ? { favorite_tradition: updates.favorite_tradition.slice(0, 50).trim() }
+    ...(updates.full_name !== undefined
+      ? { full_name: updates.full_name.trim().slice(0, 100) }
+      : {}),
+    ...(updates.favorite_tradition !== undefined
+      ? { favorite_tradition: updates.favorite_tradition.trim().slice(0, 50) }
       : {}),
   };
-  const result = await apiRequest("/api/account/profile", {
+  const result = await apiRequest<UserProfileData>("/api/account/profile", {
     method: "PATCH",
     body: JSON.stringify(payload),
   });
-  return result.error ? { success: false, error: result.error } : { success: true, error: null };
+  return result.data
+    ? { success: true as const, data: result.data, error: null }
+    : { success: false as const, data: null, error: result.error };
 }
 
 export async function getAllUserProgress() {

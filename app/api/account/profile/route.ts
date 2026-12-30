@@ -1,10 +1,49 @@
+import type { User } from "@supabase/supabase-js";
 import { profileUpdateSchema } from "@/lib/validations/account";
 import { requireAuthenticatedUser } from "@/lib/server/auth";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { jsonError, jsonSuccess, requestBodyErrorResponse } from "@/lib/server/http";
 import { readJsonBody, RequestBodyError } from "@/lib/server/request";
 import { checkRateLimit } from "@/lib/security/rate-limit";
 
 export const dynamic = "force-dynamic";
+
+const PROFILE_COLUMNS =
+  "id, email, full_name, avatar_url, favorite_tradition, created_at, updated_at";
+
+function sanitizeAvatarUrl(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 && trimmed.length <= 1000 && /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : null;
+}
+
+function fallbackFullName(user: User): string {
+  for (const candidate of [
+    user.user_metadata?.full_name,
+    user.user_metadata?.name,
+    user.email?.split("@")[0],
+  ]) {
+    if (typeof candidate === "string") {
+      const trimmed = candidate.trim().slice(0, 100).trim();
+      if (trimmed) return trimmed;
+    }
+  }
+  return "Philosopher";
+}
+
+function buildFallbackProfile(user: User, now = new Date().toISOString()) {
+  return {
+    id: user.id,
+    email: user.email?.trim() ?? "",
+    full_name: fallbackFullName(user),
+    avatar_url: sanitizeAvatarUrl(user.user_metadata?.avatar_url ?? user.user_metadata?.picture),
+    favorite_tradition: "Rationalism",
+    created_at: user.created_at ?? now,
+    updated_at: user.updated_at ?? now,
+  };
+}
 
 export async function GET() {
   const auth = await requireAuthenticatedUser();
@@ -12,24 +51,13 @@ export async function GET() {
 
   const { data, error } = await auth.supabase
     .from("profiles")
-    .select("id, email, full_name, avatar_url, favorite_tradition, created_at, updated_at")
+    .select(PROFILE_COLUMNS)
     .eq("id", auth.user.id)
     .maybeSingle();
 
   if (error) return jsonError("Unable to load profile.", "DATABASE_ERROR", 500);
 
-  return jsonSuccess(
-    data ?? {
-      id: auth.user.id,
-      email: auth.user.email ?? "",
-      full_name:
-        auth.user.user_metadata?.full_name ?? auth.user.email?.split("@")[0] ?? "Philosopher",
-      avatar_url: auth.user.user_metadata?.avatar_url ?? null,
-      favorite_tradition: "Rationalism",
-      created_at: auth.user.created_at,
-      updated_at: auth.user.updated_at ?? auth.user.created_at,
-    }
-  );
+  return jsonSuccess(data ?? buildFallbackProfile(auth.user));
 }
 export async function PATCH(request: Request) {
   try {
@@ -56,16 +84,47 @@ export async function PATCH(request: Request) {
       );
     }
 
+    const now = new Date().toISOString();
     const { data, error } = await auth.supabase
       .from("profiles")
-      .update({ ...validation.data, updated_at: new Date().toISOString() })
+      .update({ ...validation.data, updated_at: now })
       .eq("id", auth.user.id)
-      .select("id, email, full_name, avatar_url, favorite_tradition, created_at, updated_at")
+      .select(PROFILE_COLUMNS)
       .maybeSingle();
 
     if (error) return jsonError("Unable to update profile.", "DATABASE_ERROR", 500);
-    if (!data) return jsonError("Profile not found.", "NOT_FOUND", 404);
-    return jsonSuccess(data);
+    if (data) return jsonSuccess(data);
+
+    // Provision missing profile rows (e.g., users created before the auth trigger) via admin client since authenticated lacks INSERT grant.
+    const fallback = buildFallbackProfile(auth.user, now);
+    if (!fallback.email) {
+      return jsonError("Account email is required to create profile.", "VALIDATION_ERROR", 400);
+    }
+
+    const writer = createAdminClient() ?? auth.supabase;
+    const { data: created, error: createError } = await writer
+      .from("profiles")
+      .upsert(
+        {
+          id: auth.user.id,
+          email: fallback.email,
+          full_name: validation.data.full_name ?? fallback.full_name,
+          avatar_url: fallback.avatar_url,
+          favorite_tradition: validation.data.favorite_tradition ?? fallback.favorite_tradition,
+          created_at: fallback.created_at,
+          updated_at: now,
+        },
+        { onConflict: "id" }
+      )
+      .select(PROFILE_COLUMNS)
+      .single();
+
+    if (createError || !created) {
+      console.error("[Account Profile] Provisioning failed", createError?.code);
+      return jsonError("Unable to update profile.", "DATABASE_ERROR", 500);
+    }
+
+    return jsonSuccess(created);
   } catch (error) {
     if (error instanceof RequestBodyError) return requestBodyErrorResponse(error);
     console.error("[Account Profile] PATCH failed", error);
